@@ -1,0 +1,4 @@
+#!/bin/sh
+if command -v python3 >/dev/null 2>&1; then PY=python3; else PY=python; fi
+"$PY" tools/build.py || exit 1
+git add dist docs

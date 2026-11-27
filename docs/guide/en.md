@@ -1,0 +1,116 @@
+# ScoutLink Scripts - How to use ScoutLink
+
+This installer is version 0.0.1 · [Open the download page](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest) · [Norsk](no.md) · [Dansk](da.md) · [Svenska](sv.md)
+
+## What do you want to do?
+
+- [Warn someone](#warn)
+- [Kick someone](#kick)
+- [Keep someone out for 10 minutes](#ban)
+- [Send someone to the right channel](#wrong)
+- [Get the channel talking](#chat)
+- [Go faster with commands](#commands)
+- [Change language, IRCop and auto reply](#settings)
+- [Keep the script up to date](#update)
+- [Use ScoutLink on your phone](#phone)
+- [Install in mIRC without a program](#mirc-line)
+
+<a id="warn"></a>
+
+## Warn someone
+
+1. Right-click the nick in the nick list.
+2. Choose ScoutLink, then Warn.
+3. Pick the reason. The warning is sent in the channel with a link to the rules.
+
+![Warn someone](images/01-menu.png)
+
+<a id="kick"></a>
+
+## Kick someone
+
+1. Right-click the nick, choose ScoutLink and Kick.
+2. Pick the reason. ChanServ kicks the person with that reason.
+3. Reason not listed? Choose Own reason and type it.
+
+![Kick someone](images/01-menu.png)
+
+<a id="ban"></a>
+
+## Keep someone out for 10 minutes
+
+1. Right-click, choose ScoutLink and Ban 10 min.
+2. Pick the reason. The person is banned and kicked.
+3. The ban is removed by itself after 10 minutes. Back with a new name? Use Whole address.
+
+![Keep someone out for 10 minutes](images/03-kickban.png)
+
+<a id="wrong"></a>
+
+## Send someone to the right channel
+
+1. Right-click, choose ScoutLink, Warn and Wrong channel.
+2. Pick the channel for their language, for example #english.
+3. They get a message in their own language telling them where to go.
+
+![Send someone to the right channel](images/01-menu.png)
+
+<a id="chat"></a>
+
+## Get the channel talking
+
+1. Right-click someone who is quiet, choose ScoutLink and Start a chat.
+2. Pick a topic, for example Camping or Food.
+3. You ask them a friendly question in the channel.
+
+![Get the channel talking](images/01-menu.png)
+
+<a id="commands"></a>
+
+## Go faster with commands
+
+1. Type action + reason + language + nick, for example /wcapse Ola.
+2. Action: w = warn, k = kick, kb = ban, kbh = ban whole address.
+3. Language: d = Danish, n = Norwegian, s = Swedish, e = English. Own reason: /koe Ola text.
+
+![Go faster with commands](images/02-commands.png)
+
+<a id="settings"></a>
+
+## Change language, IRCop and auto reply
+
+1. Right-click a nick, choose ScoutLink and Settings.
+2. Choose Language to change the language of the menu and messages.
+3. Turn the IRCop menu and Auto reply on or off. Your choices are kept when updating.
+
+![Change language, IRCop and auto reply](images/04-settings.png)
+
+<a id="update"></a>
+
+## Keep the script up to date
+
+1. The script checks for a new version once a day.
+2. When a new version is out you are asked to update. Press Yes.
+3. Want to check right now? Type /sl update.
+
+![Keep the script up to date](images/05-update.png)
+
+<a id="phone"></a>
+
+## Use ScoutLink on your phone
+
+1. Install HexDroid and download scoutlink.hex from the download page.
+2. In HexDroid: tap the menu, Scripts and Import file, and choose scoutlink.hex.
+3. Type /sl and the nick in a channel to open the panel with buttons.
+
+![Use ScoutLink on your phone](images/06-phone.png)
+
+<a id="mirc-line"></a>
+
+## Install in mIRC without a program
+
+1. Open the download page and copy the mIRC line. No .exe is needed, so Windows shows no warning.
+2. Paste the line into mIRC and press Enter. You need mIRC 7.56 or newer.
+3. Wait until it says ScoutLink OK. Choose language and IRCop under ScoutLink, Settings.
+
+![Install in mIRC without a program](images/07-mirc-line.png)

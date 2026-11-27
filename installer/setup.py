@@ -1,0 +1,1225 @@
+# NO: ScoutLink-installasjon: en tkinter-veiviser som tools/build_installer.py pakker til ett program.
+# SV: ScoutLink-installation: en tkinter-guide som tools/build_installer.py paketerar till ett program.
+# DA: ScoutLink-installation: en tkinter-guide som tools/build_installer.py pakker til ét program.
+# EN: ScoutLink installer: a tkinter wizard bundled into one executable by tools/build_installer.py.
+import codecs
+import getpass
+import json
+import locale
+import os
+import re
+import shutil
+import subprocess
+import sys
+import threading
+import tkinter as tk
+import urllib.request
+import webbrowser
+from pathlib import Path
+from tkinter import filedialog, messagebox
+
+MRC = "scoutlink.mrc"
+PY = "scoutlink.py"
+RFILE = "scripts\\scoutlink.mrc"
+MIN_MIRC = (7, 56)
+
+
+def resource_dir():
+    if getattr(sys, "frozen", False):
+        return Path(sys._MEIPASS) / "payload"
+    return Path(__file__).resolve().parent.parent
+
+
+def resource(name):
+    base = resource_dir()
+    for c in (base / name, base / "dist" / name, base / "dist" / "mirc" / name, base / "dist" / "hexchat" / name,
+              base / "docs" / "guide" / "images" / name):
+        if c.exists():
+            return c
+    raise FileNotFoundError(name)
+
+
+CONFIG = json.loads(resource("installer-config.json").read_text(encoding="utf-8"))
+SCRIPTS = CONFIG["scripts"]
+
+PALETTES = {
+    "light": {"bg": "#f6f7f9", "surface": "#ffffff", "text": "#1f2328", "muted": "#5f6b7a", "border": "#d0d7de",
+              "accent": "#2e7d32", "accent_hover": "#256b29", "accent_soft": "#e8f5e9", "accent_text": "#ffffff",
+              "side": "#1b5e20", "side_text": "#ffffff", "side_muted": "#a5d6a7", "ok": "#2e7d32", "warn": "#b26a00",
+              "err": "#c62828", "chat": "#f1f3f5"},
+    "dark": {"bg": "#15181c", "surface": "#1e2227", "text": "#e6e8eb", "muted": "#9aa3ad", "border": "#343a40",
+             "accent": "#66bb6a", "accent_hover": "#81c784", "accent_soft": "#203524", "accent_text": "#0d1f10",
+             "side": "#0f2412", "side_text": "#e8f5e9", "side_muted": "#6fa874", "ok": "#81c784", "warn": "#ffb74d",
+             "err": "#ef5350", "chat": "#252a30"},
+}
+
+
+def version_tuple(v):
+    try:
+        return tuple(int(x) for x in str(v).strip().lstrip("v").split(".")[:3])
+    except ValueError:
+        return (0, 0, 0)
+
+
+def fetch(url, timeout=20):
+    req = urllib.request.Request(url, headers={"User-Agent": "ScoutLink-Setup"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def system_language():
+    names = []
+    for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+        if os.environ.get(var):
+            names.append(os.environ[var])
+    try:
+        names.append(locale.getlocale()[0] or "")
+    except ValueError:
+        pass
+    if os.name == "nt":
+        try:
+            import ctypes
+            lcid = ctypes.windll.kernel32.GetUserDefaultUILanguage()
+            names.append(locale.windows_locale.get(lcid, ""))
+        except Exception:
+            pass
+    for n in names:
+        n = n.lower()
+        if n.startswith(("nb", "nn", "no")) or "norw" in n:
+            return "no"
+        if n.startswith("da") or "danish" in n:
+            return "da"
+        if n.startswith("sv") or "swed" in n:
+            return "sv"
+        if n.startswith("en"):
+            return "en"
+    return "no"
+
+
+def system_dark():
+    try:
+        if os.name == "nt":
+            import winreg
+            key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize")
+            return winreg.QueryValueEx(key, "AppsUseLightTheme")[0] == 0
+        if "dark" in os.environ.get("GTK_THEME", "").lower():
+            return True
+        out = subprocess.run(["gsettings", "get", "org.gnome.desktop.interface", "color-scheme"],
+                             capture_output=True, text=True, timeout=2).stdout
+        return "dark" in out
+    except Exception:
+        return False
+
+
+def read_ini(path):
+    sections = {}
+    order = []
+    if not path.exists():
+        return sections, order
+    current = None
+    for line in path.read_text(encoding="utf-8-sig", errors="replace").splitlines():
+        s = line.strip()
+        if s.startswith("[") and s.endswith("]"):
+            current = s[1:-1]
+            if current not in sections:
+                sections[current] = {}
+                order.append(current)
+        elif current is not None and "=" in line:
+            k, v = line.split("=", 1)
+            sections[current][k.strip()] = v
+    return sections, order
+
+
+def write_ini(path, sections, order):
+    lines = []
+    for name in order:
+        if name not in sections:
+            continue
+        lines.append("[{}]".format(name))
+        for k, v in sections[name].items():
+            lines.append("{}={}".format(k, v))
+        lines.append("")
+    path.write_text("\r\n".join(lines), encoding="utf-8")
+
+
+class Client:
+    def __init__(self, kind, label, path, flavor=None):
+        self.kind = kind
+        self.label = label
+        self.path = Path(path)
+        self.flavor = flavor or kind
+
+    @property
+    def script_file(self):
+        if self.kind == "mirc":
+            return self.path / "scripts" / MRC
+        return self.path / "addons" / PY
+
+    def installed_version(self):
+        f = self.script_file
+        if not f.exists():
+            return None
+        text = f.read_text(encoding="utf-8", errors="replace")
+        m = re.search(r"alias -l sl\.ver return (\S+)", text) or re.search(r"__module_version__ = ['\"]([^'\"]+)", text)
+        return m.group(1) if m else "?"
+
+    def settings(self):
+        if self.kind == "mirc":
+            sections, _ = read_ini(self.path / "scripts" / "scoutlink.ini")
+            s = sections.get("settings", {})
+            items = sorted(sections.get("autoreply", {}).items(), key=lambda kv: int(re.sub(r"\D", "", kv[0]) or 0))
+            return {"ircop": s.get("ircop") == "1", "lang": s.get("lang"), "autoreply": s.get("autoreply", "1") != "0",
+                    "autoreply_lines": [v for _, v in items]}
+        try:
+            return json.loads((self.path / "scoutlink.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+
+
+def candidate_dirs():
+    home = Path.home()
+    out = []
+    if os.name == "nt":
+        appdata = Path(os.environ.get("APPDATA", home / "AppData" / "Roaming"))
+        out.append(("mirc", "mIRC", appdata / "mIRC", "mirc"))
+        out.append(("hexchat", "ZoiteChat", appdata / "ZoiteChat", "zoitechat"))
+        out.append(("hexchat", "HexChat", appdata / "HexChat", "hexchat"))
+    else:
+        cfg = Path(os.environ.get("XDG_CONFIG_HOME", home / ".config"))
+        out.append(("hexchat", "ZoiteChat", cfg / "zoitechat", "zoitechat"))
+        out.append(("hexchat", "HexChat", cfg / "hexchat", "hexchat"))
+        out.append(("hexchat", "HexChat (Flatpak)", home / ".var" / "app" / "io.github.Hexchat" / "config" / "hexchat", "flatpak"))
+        wine = Path(os.environ.get("WINEPREFIX", home / ".wine"))
+        out.append(("mirc", "mIRC (Wine)", wine / "drive_c" / "users" / getpass.getuser() / "AppData" / "Roaming" / "mIRC", "wine"))
+    return out
+
+
+def detect_clients():
+    found = []
+    for kind, label, path, flavor in candidate_dirs():
+        if kind == "mirc" and (path / "mirc.ini").exists():
+            found.append(Client(kind, label, path, flavor))
+        elif kind == "hexchat" and path.is_dir():
+            found.append(Client(kind, label, path, flavor))
+    return found
+
+
+def client_from_folder(path):
+    path = Path(path)
+    if (path / "mirc.ini").exists():
+        return Client("mirc", "mIRC ({})".format(path.name), path, "wine" if os.name != "nt" else "mirc")
+    if any((path / n).exists() for n in ("hexchat.conf", "zoitechat.conf", "addons")):
+        flavor = "zoitechat" if (path / "zoitechat.conf").exists() else "hexchat"
+        return Client("hexchat", "{} ({})".format("ZoiteChat" if flavor == "zoitechat" else "HexChat", path.name), path, flavor)
+    return None
+
+
+def mirc_running():
+    try:
+        if os.name == "nt":
+            out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq mirc.exe", "/NH"], capture_output=True, text=True,
+                                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout
+            return "mirc.exe" in out.lower()
+        out = subprocess.run(["pgrep", "-fi", "mirc.exe"], capture_output=True, text=True).stdout
+        return bool(out.strip())
+    except OSError:
+        return False
+
+
+def windows_uninstall_entries():
+    entries = []
+    try:
+        import winreg
+    except ImportError:
+        return entries
+    roots = [(winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall"),
+             (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall"),
+             (winreg.HKEY_CURRENT_USER, r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall")]
+    for hive, sub in roots:
+        try:
+            key = winreg.OpenKey(hive, sub)
+        except OSError:
+            continue
+        for i in range(winreg.QueryInfoKey(key)[0]):
+            try:
+                k = winreg.OpenKey(key, winreg.EnumKey(key, i))
+            except OSError:
+                continue
+            vals = {}
+            for name in ("DisplayName", "DisplayVersion", "InstallLocation", "DisplayIcon"):
+                try:
+                    vals[name] = str(winreg.QueryValueEx(k, name)[0])
+                except OSError:
+                    pass
+            entries.append(vals)
+    return entries
+
+
+# NO: Wine lagrer Windows-registeret som ren tekst i system.reg og user.reg
+# SV: Wine sparar Windows-registret som vanlig text i system.reg och user.reg
+# DA: Wine gemmer Windows-registreringsdatabasen som ren tekst i system.reg og user.reg
+# EN: Wine keeps the Windows registry as plain text in system.reg and user.reg
+def wine_uninstall_entries():
+    prefix = Path(os.environ.get("WINEPREFIX", Path.home() / ".wine"))
+    entries = []
+    for reg in (prefix / "system.reg", prefix / "user.reg"):
+        if not reg.exists():
+            continue
+        text = reg.read_text(encoding="utf-8", errors="replace")
+        for block in text.split("\n\n"):
+            if "\\\\Uninstall\\\\" not in block:
+                continue
+            vals = dict(re.findall(r'^"(DisplayName|DisplayVersion|InstallLocation|DisplayIcon)"="(.*)"$', block, re.M))
+            if vals:
+                entries.append({k: v.replace("\\\\", "\\") for k, v in vals.items()})
+    return entries
+
+
+def find_program(name):
+    entries = windows_uninstall_entries() if os.name == "nt" else wine_uninstall_entries()
+    for e in entries:
+        if e.get("DisplayName", "").lower().startswith(name.lower()):
+            return e
+    return None
+
+
+def wine_path(p):
+    if os.name != "nt" and re.match(r"^[A-Za-z]:\\", p):
+        prefix = Path(os.environ.get("WINEPREFIX", Path.home() / ".wine"))
+        return str(prefix / ("drive_" + p[0].lower()) / p[3:].replace("\\", "/"))
+    return p
+
+
+def mirc_exe():
+    entry = find_program("mIRC")
+    candidates = []
+    if entry:
+        if entry.get("DisplayIcon"):
+            candidates.append(entry["DisplayIcon"].split(",")[0].strip('"'))
+        if entry.get("InstallLocation"):
+            candidates.append(entry["InstallLocation"].rstrip("\\") + "\\mirc.exe")
+    if os.name == "nt":
+        for pf in (os.environ.get("ProgramFiles"), os.environ.get("ProgramFiles(x86)")):
+            if pf:
+                candidates.append(str(Path(pf) / "mIRC" / "mirc.exe"))
+    else:
+        prefix = Path(os.environ.get("WINEPREFIX", Path.home() / ".wine"))
+        for pf in ("Program Files", "Program Files (x86)"):
+            candidates.append(str(prefix / "drive_c" / pf / "mIRC" / "mirc.exe"))
+    for c in candidates:
+        c = wine_path(c)
+        if Path(c).exists():
+            return c
+    return None
+
+
+def check_client(client):
+    results = []
+    if client.kind == "mirc":
+        entry = find_program("mIRC")
+        ver = entry.get("DisplayVersion") if entry else None
+        if ver:
+            if version_tuple(ver)[:2] >= MIN_MIRC:
+                results.append(("ok", "chk_mirc_ok", {"v": ver}, None))
+            else:
+                results.append(("warn", "chk_mirc_old", {"v": ver}, None))
+        else:
+            results.append(("warn", "chk_mirc_unknown", {}, None))
+        if mirc_running():
+            results.append(("err", "chk_mirc_running", {}, None))
+        return results
+    if os.name == "nt":
+        names = ["ZoiteChat", "HexChat"] if client.flavor == "zoitechat" else ["HexChat", "ZoiteChat"]
+        entry = None
+        for n in names:
+            entry = find_program(n)
+            if entry:
+                break
+        loc = Path(entry["InstallLocation"]) if entry and entry.get("InstallLocation") else None
+        if loc and (loc / "plugins").is_dir():
+            ok = any("python" in f.name.lower() for f in (loc / "plugins").iterdir())
+            results.append(("ok", "chk_py_ok", {}, None) if ok else ("err", "chk_py_missing", {}, "chk_py_win"))
+        else:
+            results.append(("warn", "chk_py_unknown", {}, "chk_py_win"))
+        return results
+    if client.flavor == "flatpak":
+        out = ""
+        try:
+            out = subprocess.run(["flatpak", "list", "--columns=application"], capture_output=True, text=True, timeout=10).stdout
+        except Exception:
+            pass
+        fix = "$flatpak install flathub io.github.Hexchat.Plugin.Python"
+        if "Hexchat.Plugin.Python" in out:
+            results.append(("ok", "chk_py_ok", {}, None))
+        else:
+            results.append(("err", "chk_py_missing", {}, fix) if out else ("warn", "chk_py_unknown", {}, fix))
+        return results
+    app = "zoitechat" if client.flavor == "zoitechat" else "hexchat"
+    plugin_dirs = [Path(p) / app / "plugins" for p in ("/usr/lib", "/usr/lib64", "/usr/local/lib", "/usr/lib/x86_64-linux-gnu")]
+    has_plugin = any(d.is_dir() and any("python" in f.name.lower() for f in d.iterdir()) for d in plugin_dirs)
+    cffi_ok = True
+    fix = None
+    if shutil.which("pacman"):
+        cffi_ok = subprocess.run(["pacman", "-Q", "python-cffi"], capture_output=True).returncode == 0
+        fix = "$sudo pacman -S --needed python-cffi"
+    elif shutil.which("apt"):
+        fix = "$sudo apt install {}-python3".format(app)
+    elif shutil.which("dnf"):
+        fix = "$sudo dnf install {}-python3".format(app)
+    if has_plugin and cffi_ok:
+        results.append(("ok", "chk_py_ok", {}, None))
+    elif any(d.is_dir() for d in plugin_dirs):
+        results.append(("err", "chk_py_missing", {}, fix))
+    else:
+        results.append(("warn", "chk_py_unknown", {}, fix))
+    return results
+
+
+def start_command(client):
+    if client.kind == "mirc":
+        exe = mirc_exe()
+        if not exe:
+            return None
+        if os.name == "nt":
+            return [exe]
+        return ["wine", exe] if shutil.which("wine") else None
+    if client.flavor == "flatpak":
+        return ["flatpak", "run", "io.github.Hexchat"] if shutil.which("flatpak") else None
+    if os.name == "nt":
+        name = "ZoiteChat" if client.flavor == "zoitechat" else "HexChat"
+        entry = find_program(name)
+        if entry and entry.get("InstallLocation"):
+            exe = Path(entry["InstallLocation"]) / "{}.exe".format(name.lower())
+            if exe.exists():
+                return [str(exe)]
+        return None
+    exe = shutil.which("zoitechat" if client.flavor == "zoitechat" else "hexchat")
+    return [exe] if exe else None
+
+
+def read_ini_lines(path):
+    raw = path.read_bytes()
+    bom = raw.startswith(codecs.BOM_UTF8)
+    text = raw.decode("utf-8-sig", errors="surrogateescape")
+    nl = "\r\n" if "\r\n" in text else "\n"
+    return text.split(nl), nl, bom
+
+
+def write_ini_lines(path, lines, nl, bom):
+    path.write_bytes((codecs.BOM_UTF8 if bom else b"") + nl.join(lines).encode("utf-8", errors="surrogateescape"))
+
+
+def section_bounds(lines, name):
+    start = None
+    for i, line in enumerate(lines):
+        s = line.strip()
+        if s.lower() == "[{}]".format(name):
+            start = i
+        elif start is not None and s.startswith("[") and s.endswith("]"):
+            return start, i
+    return (start, len(lines)) if start is not None else (None, None)
+
+
+# NO: mIRC laster remote-scriptene som står under [rfiles] i mirc.ini
+# SV: mIRC laddar remote-skripten som står under [rfiles] i mirc.ini
+# DA: mIRC indlæser de remote-scripts der står under [rfiles] i mirc.ini
+# EN: mIRC loads the remote scripts listed under [rfiles] in mirc.ini
+def register_rfile(ini, rel):
+    lines, nl, bom = read_ini_lines(ini)
+    start, end = section_bounds(lines, "rfiles")
+    if start is None:
+        while lines and not lines[-1].strip():
+            lines.pop()
+        lines += ["", "[rfiles]", "n0={}".format(rel), ""]
+        write_ini_lines(ini, lines, nl, bom)
+        return
+    nums = []
+    for line in lines[start + 1:end]:
+        m = re.match(r"\s*n(\d+)=(.*)", line, re.I)
+        if m:
+            nums.append(int(m.group(1)))
+            if m.group(2).strip().lower().endswith("scoutlink.mrc"):
+                return
+    insert_at = end
+    while insert_at > start + 1 and not lines[insert_at - 1].strip():
+        insert_at -= 1
+    lines.insert(insert_at, "n{}={}".format(max(nums) + 1 if nums else 0, rel))
+    write_ini_lines(ini, lines, nl, bom)
+
+
+def unregister_rfile(ini):
+    if not ini.exists():
+        return
+    lines, nl, bom = read_ini_lines(ini)
+    start, end = section_bounds(lines, "rfiles")
+    if start is None:
+        return
+    lines[start + 1:end] = [l for l in lines[start + 1:end] if not re.match(r"\s*n\d+=.*scoutlink\.mrc\s*$", l, re.I)]
+    write_ini_lines(ini, lines, nl, bom)
+
+
+def install(client, files, settings):
+    custom = settings.get("autoreply_lines") or []
+    if client.kind == "mirc":
+        scripts = client.path / "scripts"
+        scripts.mkdir(parents=True, exist_ok=True)
+        (scripts / MRC).write_bytes(files[MRC])
+        ini = scripts / "scoutlink.ini"
+        sections, order = read_ini(ini)
+        if "settings" not in sections:
+            sections["settings"] = {}
+            order.append("settings")
+        sections["settings"]["ircop"] = "1" if settings["ircop"] else "0"
+        sections["settings"]["lang"] = settings["lang"]
+        sections["settings"]["autoreply"] = "1" if settings["autoreply"] else "0"
+        if custom:
+            if "autoreply" not in order:
+                order.append("autoreply")
+            sections["autoreply"] = {"n{}".format(i): line for i, line in enumerate(custom)}
+        else:
+            sections.pop("autoreply", None)
+        write_ini(ini, sections, order)
+        register_rfile(client.path / "mirc.ini", RFILE)
+        return
+    addons = client.path / "addons"
+    addons.mkdir(parents=True, exist_ok=True)
+    (addons / PY).write_bytes(files[PY])
+    f = client.path / "scoutlink.json"
+    try:
+        current = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        current = {}
+    current.update({"ircop": settings["ircop"], "lang": settings["lang"], "autoreply": settings["autoreply"]})
+    if custom:
+        current["autoreply_lines"] = custom
+    else:
+        current.pop("autoreply_lines", None)
+    f.write_text(json.dumps(current, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def uninstall(client):
+    if client.kind == "mirc":
+        for f in (client.path / "scripts" / MRC, client.path / "scripts" / "scoutlink.ini"):
+            if f.exists():
+                f.unlink()
+        unregister_rfile(client.path / "mirc.ini")
+    else:
+        for f in (client.path / "addons" / PY, client.path / "scoutlink.json"):
+            if f.exists():
+                f.unlink()
+
+
+def fmt_menu(lang, key):
+    return SCRIPTS["menu"][lang][key].replace("{minutes}", str(SCRIPTS["kickban"]["minutes"]))
+
+
+def practice_result(action, item, lang, nick, chan="#scandinavia"):
+    short = SCRIPTS["languages"][lang]["short"]
+    endings = SCRIPTS["endings"][lang]
+    mins = SCRIPTS["kickban"]["minutes"]
+
+    def fill(s):
+        return s.replace("{nick}", nick).replace("{chan}", chan)
+
+    if action in ("warn", "kick", "ban", "ban_wide"):
+        r = next(x for x in SCRIPTS["reasons"] if x["id"] == item)
+        label = r["label"][lang]
+        if action == "warn":
+            body = fill(r["warn"][lang])
+            if r.get("warn_pm"):
+                msg = ("pm", "{} ( {} )".format(body, endings["rules"]))
+            else:
+                msg = ("say", "{} - {} ( {} )".format(nick, body, endings["rules"]))
+            return msg, "/w{}{} {}".format(item, short, nick), [fmt_menu(lang, "warn"), label]
+        if action == "kick":
+            msg = ("kick", "{} ( {} )".format(fill(r["kick"][lang]), endings["rules"]))
+            return msg, "/k{}{} {}".format(item, short, nick), [fmt_menu(lang, "kick"), label]
+        wide = action == "ban_wide"
+        msg = ("ban", "{} ( {} )".format(fill(r["kick"][lang]), endings["ban"]), wide, mins)
+        path = [fmt_menu(lang, "ban")] + ([fmt_menu(lang, "ban_wide")] if wide else []) + [label]
+        return msg, "/{}{}{} {}".format("kbh" if wide else "kb", item, short, nick), path
+    if action == "wrong":
+        w = next(x for x in SCRIPTS["wrong_channel"] if x["id"] == item)
+        return (("say", "{} - {}".format(nick, fill(w["say"]))), "/wc{} {}".format(item, nick),
+                [fmt_menu(lang, "warn"), fmt_menu(lang, "wrong"), w["label"]])
+    keys = list(SCRIPTS["starters"][lang])
+    key = keys[int(item)] if int(item) < len(keys) else keys[0]
+    return ("say", "{}, {}".format(nick, fill(SCRIPTS["starters"][lang][key]))), None, [fmt_menu(lang, "chat"), key]
+
+
+class Btn(tk.Label):
+    def __init__(self, master, app, text, command, kind="primary", **kw):
+        self.app = app
+        self.kind = kind
+        self.command = command
+        self.enabled = True
+        super().__init__(master, text=text, padx=18, pady=8, font=app.font(11, kind == "primary"), **kw)
+        self.bind("<Button-1>", lambda e: self.enabled and self.command and self.command())
+        self.bind("<Enter>", lambda e: self.paint(True))
+        self.bind("<Leave>", lambda e: self.paint(False))
+        self.paint(False)
+
+    def paint(self, hover):
+        p = self.app.p
+        if not self.enabled:
+            self.configure(bg=p["border"], fg=p["muted"], cursor="arrow")
+        elif self.kind == "primary":
+            self.configure(bg=p["accent_hover"] if hover else p["accent"], fg=p["accent_text"], cursor="hand2")
+        elif self.kind == "link":
+            self.configure(bg=self.master["bg"], fg=p["accent"], cursor="hand2", padx=0, pady=2,
+                           font=self.app.font(10, False, underline=hover))
+        else:
+            self.configure(bg=p["accent_soft"] if hover else p["surface"], fg=p["text"], cursor="hand2",
+                           highlightthickness=1, highlightbackground=p["border"])
+
+    def set_enabled(self, on):
+        self.enabled = on
+        self.paint(False)
+
+
+class Card(tk.Frame):
+    def __init__(self, master, app, title, desc, selected, command, mark="radio"):
+        self.app = app
+        self.selected = selected
+        self.mark = mark
+        p = app.p
+        super().__init__(master, bg=p["surface"], highlightthickness=2, cursor="hand2", padx=16, pady=12)
+        self.icon = tk.Label(self, font=app.font(14, True), bg=p["surface"])
+        self.icon.grid(row=0, column=0, rowspan=2, sticky="n", padx=(0, 12))
+        self.title = tk.Label(self, text=title, font=app.font(12, True), bg=p["surface"], fg=p["text"], anchor="w", justify="left")
+        self.title.grid(row=0, column=1, sticky="w")
+        self.desc = tk.Label(self, text=desc, font=app.font(10), bg=p["surface"], fg=p["muted"], anchor="w", justify="left",
+                             wraplength=620)
+        self.desc.grid(row=1, column=1, sticky="w")
+        self.columnconfigure(1, weight=1)
+        for w in (self, self.icon, self.title, self.desc):
+            w.bind("<Button-1>", lambda e: command())
+        self.paint()
+
+    def paint(self):
+        p = self.app.p
+        on = self.selected()
+        symbol = {"radio": ("●", "○"), "check": ("☑", "☐")}[self.mark][0 if on else 1]
+        self.configure(highlightbackground=p["accent"] if on else p["border"], highlightcolor=p["accent"])
+        self.icon.configure(text=symbol, fg=p["accent"] if on else p["muted"])
+
+
+class Wizard(tk.Tk):
+    def __init__(self):
+        super().__init__()
+        guess = system_language()
+        self.lang = guess if guess in CONFIG["texts"] else next(iter(CONFIG["texts"]))
+        self.mode = "dark" if system_dark() else "light"
+        self.p = PALETTES[self.mode]
+        self.title("{} {}".format(CONFIG["title"], CONFIG["version"]))
+        self.geometry("1080x760")
+        self.minsize(960, 660)
+        self.files = {MRC: resource(MRC).read_bytes(), PY: resource(PY).read_bytes()}
+        self.files_version = CONFIG["version"]
+        self.clients = detect_clients()
+        self.chosen = {str(c.path): True for c in self.clients}
+        self.checks = {}
+        self.action = "update" if any(c.installed_version() for c in self.clients) else "install"
+        existing = next((c.settings() for c in self.clients if c.installed_version()), {})
+        lang = existing.get("lang")
+        if lang not in SCRIPTS["languages"]:
+            lang = self.lang if self.lang in SCRIPTS["languages"] else SCRIPTS["default_language"]
+        self.settings = {"ircop": bool(existing.get("ircop", False)), "lang": lang,
+                         "autoreply": bool(existing.get("autoreply", True)),
+                         "autoreply_lines": existing.get("autoreply_lines") or []}
+        self.latest = None
+        self.notes = None
+        self.images = []
+        self.step = "welcome"
+        self.return_to = "welcome"
+        self.guide_index = None
+        self.practice_state = {"action": "warn", "item": SCRIPTS["reasons"][0]["id"], "lang": lang, "nick": "Ola"}
+        self.run_done = False
+        self.run_ok = True
+        self.last_log = ""
+        self.render()
+        threading.Thread(target=self.check_latest, daemon=True).start()
+        threading.Thread(target=self.run_checks, daemon=True).start()
+
+    def t(self, key, **kw):
+        text = CONFIG["texts"][self.lang].get(key, key)
+        return text.format(**kw) if kw else text
+
+    def font(self, size, bold=False, underline=False):
+        f = ["Segoe UI" if os.name == "nt" else "TkDefaultFont", size]
+        if bold:
+            f.append("bold")
+        if underline:
+            f.append("underline")
+        return tuple(f)
+
+    def steps(self):
+        if self.action == "uninstall":
+            return ["welcome", "client", "install"]
+        return ["welcome", "client", "role", "settings", "install", "guide"]
+
+    def render(self):
+        for w in self.winfo_children():
+            w.destroy()
+        p = self.p
+        self.configure(bg=p["bg"])
+        side = tk.Frame(self, bg=p["side"], width=240)
+        side.pack(side="left", fill="y")
+        side.pack_propagate(False)
+        tk.Label(side, text=CONFIG["title"], font=self.font(16, True), bg=p["side"], fg=p["side_text"],
+                 anchor="w", justify="left", wraplength=200).pack(anchor="w", padx=22, pady=(26, 2))
+        tk.Label(side, text="v" + self.files_version, font=self.font(10), bg=p["side"], fg=p["side_muted"]).pack(anchor="w", padx=22)
+        steps = self.steps()
+        shown = self.return_to if self.step == "practice" else self.step
+        current = steps.index(shown) if shown in steps else -1
+        box = tk.Frame(side, bg=p["side"])
+        box.pack(anchor="w", padx=22, pady=30, fill="x")
+        for i, s in enumerate(steps):
+            done = i < current or (self.run_done and s == "install")
+            now = i == current
+            mark = "✓" if done and not now else ("●" if now else "○")
+            tk.Label(box, text="{}  {}".format(mark, self.t("step_" + s)), font=self.font(12, now), bg=p["side"],
+                     fg=p["side_text"] if (now or done) else p["side_muted"], anchor="w").pack(anchor="w", pady=7)
+        bottom = tk.Frame(side, bg=p["side"])
+        bottom.pack(side="bottom", anchor="w", padx=22, pady=22, fill="x")
+        tk.Label(bottom, text=self.t("ui_language"), font=self.font(9), bg=p["side"], fg=p["side_muted"]).pack(anchor="w")
+        row = tk.Frame(bottom, bg=p["side"])
+        row.pack(anchor="w", pady=(4, 12))
+        for code in CONFIG["texts"]:
+            on = code == self.lang
+            lbl = tk.Label(row, text=code.upper(), font=self.font(10, on), padx=6, pady=2, cursor="hand2",
+                           bg=p["side_text"] if on else p["side"], fg=p["side"] if on else p["side_text"])
+            lbl.pack(side="left", padx=(0, 4))
+            lbl.bind("<Button-1>", lambda e, c=code: self.set_lang(c))
+        dark = tk.Label(bottom, text=("☾  " if self.mode == "light" else "☀  ") + self.t("dark"), font=self.font(10),
+                        bg=p["side"], fg=p["side_text"], cursor="hand2")
+        dark.pack(anchor="w")
+        dark.bind("<Button-1>", lambda e: self.toggle_dark())
+        main = tk.Frame(self, bg=p["bg"])
+        main.pack(side="left", fill="both", expand=True)
+        bar = tk.Frame(main, bg=p["bg"])
+        bar.pack(side="bottom", fill="x", padx=32, pady=(0, 22))
+        self.body = tk.Frame(main, bg=p["bg"])
+        self.body.pack(fill="both", expand=True, padx=32, pady=(28, 12))
+        self.back_btn = Btn(bar, self, self.t("back"), self.back, kind="secondary")
+        self.back_btn.pack(side="left")
+        self.next_btn = Btn(bar, self, self.t("next"), self.next)
+        self.next_btn.pack(side="right")
+        getattr(self, "page_" + self.step)()
+
+    def set_lang(self, code):
+        self.save_inputs()
+        self.lang = code
+        self.render()
+
+    def toggle_dark(self):
+        self.save_inputs()
+        self.mode = "dark" if self.mode == "light" else "light"
+        self.p = PALETTES[self.mode]
+        self.render()
+
+    def save_inputs(self):
+        if self.step == "settings":
+            self.save_autoreply_text()
+        if self.step == "practice" and hasattr(self, "nick_var"):
+            self.practice_state["nick"] = self.nick_var.get().strip() or "Ola"
+
+    def go(self, step):
+        self.save_inputs()
+        self.step = step
+        self.render()
+
+    def next(self):
+        steps = self.steps()
+        if self.step == "client" and not self.selected_clients():
+            messagebox.showwarning(CONFIG["title"], self.t("pick_one"))
+            return
+        i = steps.index(self.step)
+        if i + 1 < len(steps):
+            self.go(steps[i + 1])
+
+    def back(self):
+        if self.step == "practice":
+            self.go(self.return_to)
+            return
+        steps = self.steps()
+        i = steps.index(self.step) if self.step in steps else 0
+        if i > 0:
+            self.go(steps[i - 1])
+
+    def heading(self, title, sub=None):
+        p = self.p
+        tk.Label(self.body, text=title, font=self.font(22, True), bg=p["bg"], fg=p["text"], anchor="w").pack(anchor="w")
+        if sub:
+            tk.Label(self.body, text=sub, font=self.font(11), bg=p["bg"], fg=p["muted"], wraplength=760, justify="left",
+                     anchor="w").pack(anchor="w", pady=(6, 18))
+
+    def label(self, parent, text, size=11, bold=False, color="text", wrap=760, **kw):
+        bg = kw.pop("bg", parent["bg"])
+        return tk.Label(parent, text=text, font=self.font(size, bold), bg=bg, fg=self.p[color], wraplength=wrap,
+                        justify="left", anchor="w", **kw)
+
+    def page_welcome(self):
+        p = self.p
+        self.heading(self.t("welcome_title"), self.t("welcome_text"))
+        status = tk.Frame(self.body, bg=p["surface"], highlightthickness=1, highlightbackground=p["border"], padx=16, pady=8)
+        status.pack(fill="x")
+        self.label(status, self.t("this_version", v=CONFIG["version"]), bold=True, bg=p["surface"]).pack(anchor="w")
+        self.latest_frame = tk.Frame(status, bg=p["surface"])
+        self.latest_frame.pack(fill="x")
+        self.render_latest()
+        self.label(self.body, self.t("what_todo"), 13, True).pack(anchor="w", pady=(14, 6))
+        installed = [c for c in self.clients if c.installed_version()]
+        options = []
+        if installed:
+            options.append(("update", self.t("act_update"), self.t("act_update_desc", v=installed[0].installed_version())))
+        options.append(("install", self.t("act_install"), self.t("act_install_desc")))
+        if installed:
+            options.append(("uninstall", self.t("act_uninstall"), self.t("act_uninstall_desc")))
+        self.action_cards = []
+        for value, title, desc in options:
+            c = Card(self.body, self, title, desc, lambda v=value: self.action == v, lambda v=value: self.set_action(v))
+            c.configure(pady=5)
+            c.pack(fill="x", pady=2)
+            self.action_cards.append(c)
+        links = tk.Frame(self.body, bg=p["bg"])
+        links.pack(anchor="w", fill="x", pady=(12, 0))
+        Btn(links, self, "▶  " + self.t("practice"), self.open_practice, kind="secondary").pack(side="left")
+        mobile = tk.Frame(links, bg=p["bg"])
+        mobile.pack(side="left", padx=18)
+        self.label(mobile, self.t("mobile"), 10, color="muted", wrap=480).pack(anchor="w")
+        Btn(mobile, self, self.t("open_release"), lambda: webbrowser.open(CONFIG["release_url"]), kind="link").pack(anchor="w")
+        self.back_btn.set_enabled(False)
+
+    def set_action(self, value):
+        self.action = value
+        self.render()
+
+    def render_latest(self):
+        if not hasattr(self, "latest_frame") or not self.latest_frame.winfo_exists():
+            return
+        for w in self.latest_frame.winfo_children():
+            w.destroy()
+        p = self.p
+        f = self.latest_frame
+        if self.latest is None:
+            self.label(f, self.t("checking"), 10, color="muted", bg=p["surface"]).pack(anchor="w")
+        elif self.latest == "error":
+            self.label(f, self.t("check_failed"), 10, color="warn", bg=p["surface"]).pack(anchor="w")
+        elif version_tuple(self.latest) > version_tuple(self.files_version):
+            self.label(f, "★ " + self.t("newer", v=self.latest), 11, True, color="accent", bg=p["surface"]).pack(anchor="w", pady=(4, 0))
+            if self.notes:
+                self.label(f, self.t("whats_new", v=self.latest), 10, True, bg=p["surface"]).pack(anchor="w", pady=(6, 0))
+                notes = tk.Text(f, height=2, wrap="word", relief="flat", font=self.font(10), bg=p["chat"], fg=p["text"],
+                                highlightthickness=0, padx=8, pady=6)
+                notes.insert("1.0", self.notes)
+                notes.configure(state="disabled")
+                notes.pack(fill="x", pady=4)
+            Btn(f, self, self.t("use_latest", v=self.latest), self.use_latest).pack(anchor="w", pady=(6, 0))
+        elif version_tuple(self.files_version) > version_tuple(CONFIG["version"]):
+            self.label(f, "✓ " + self.t("using_latest", v=self.files_version), 10, color="ok", bg=p["surface"]).pack(anchor="w")
+        else:
+            self.label(f, "✓ " + self.t("latest"), 10, color="ok", bg=p["surface"]).pack(anchor="w")
+
+    def check_latest(self):
+        try:
+            latest = fetch(CONFIG["base_url"] + "/version.txt").decode().strip().lstrip("v")
+        except Exception:
+            latest = "error"
+        notes = None
+        if latest != "error" and version_tuple(latest) > version_tuple(CONFIG["version"]):
+            try:
+                info = json.loads(fetch(CONFIG["api_latest"]).decode("utf-8"))
+                notes = re.sub(r"\*\*|__|`", "", (info.get("body") or "").strip())[:2000] or None
+            except Exception:
+                notes = None
+        self.latest, self.notes = latest, notes
+        self.after(0, self.render_latest)
+
+    def use_latest(self):
+        try:
+            self.files = {MRC: fetch(CONFIG["base_url"] + "/" + MRC), PY: fetch(CONFIG["base_url"] + "/" + PY)}
+            self.files_version = self.latest
+            self.render()
+        except Exception as e:
+            messagebox.showerror(CONFIG["title"], str(e))
+
+    def run_checks(self):
+        results = {}
+        for c in list(self.clients):
+            try:
+                results[str(c.path)] = check_client(c)
+            except Exception:
+                results[str(c.path)] = []
+        self.checks.update(results)
+        self.after(0, lambda: self.step == "client" and self.render())
+
+    def visible_clients(self):
+        if self.action in ("update", "uninstall"):
+            installed = [c for c in self.clients if c.installed_version()]
+            return installed or self.clients
+        return self.clients
+
+    def selected_clients(self):
+        return [c for c in self.visible_clients() if self.chosen.get(str(c.path))]
+
+    def page_client(self):
+        p = self.p
+        self.heading(self.t("client_title"), self.t("client_text"))
+        clients = self.visible_clients()
+        if not clients:
+            self.label(self.body, self.t("none_found"), color="warn").pack(anchor="w", pady=8)
+        self.client_cards = []
+        for c in clients:
+            key = str(c.path)
+            ver = c.installed_version()
+            title = c.label + ("   ·   " + self.t("has_version", v=ver) if ver else "")
+
+            def toggle(k=key):
+                self.chosen[k] = not self.chosen.get(k, False)
+                for card in self.client_cards:
+                    card.paint()
+            card = Card(self.body, self, title, key, lambda k=key: self.chosen.get(k, False), toggle, mark="check")
+            card.pack(fill="x", pady=5)
+            self.client_cards.append(card)
+            for status, msg, kw, fix in self.checks.get(key, []):
+                sym = {"ok": "✓", "warn": "!", "err": "✕"}[status]
+                self.label(card, "{}  {}".format(sym, self.t(msg, **kw)), 10, color=status, bg=p["surface"], wrap=640).grid(
+                    column=1, sticky="w", pady=(4, 0))
+                if fix and fix.startswith("$"):
+                    cmd = fix[1:]
+                    row = tk.Frame(card, bg=p["surface"])
+                    row.grid(column=1, sticky="w", pady=(4, 0))
+                    tk.Label(row, text=cmd, font=("Courier", 10), bg=p["chat"], fg=p["text"], padx=8, pady=3).pack(side="left")
+                    b = Btn(row, self, self.t("copy"), None, kind="secondary")
+                    b.command = lambda c=cmd, btn=b: self.copy(c, btn)
+                    b.configure(padx=8, pady=2, font=self.font(9))
+                    b.pack(side="left", padx=8)
+                elif fix:
+                    self.label(card, self.t(fix), 10, color="muted", bg=p["surface"], wrap=640).grid(column=1, sticky="w")
+        Btn(self.body, self, "+  " + self.t("add_folder"), self.add_folder, kind="secondary").pack(anchor="w", pady=14)
+
+    def copy(self, text, btn):
+        self.clipboard_clear()
+        self.clipboard_append(text)
+        btn.configure(text=self.t("copied"))
+
+    def add_folder(self):
+        path = filedialog.askdirectory(title=self.t("add_folder_title"))
+        if not path:
+            return
+        c = client_from_folder(path)
+        if c is None:
+            messagebox.showwarning(CONFIG["title"], self.t("not_a_client"))
+            return
+        self.clients.append(c)
+        self.chosen[str(c.path)] = True
+        try:
+            self.checks[str(c.path)] = check_client(c)
+        except Exception:
+            pass
+        self.render()
+
+    def page_role(self):
+        self.heading(self.t("role_title"), self.t("role_text"))
+        cards = []
+
+        def pick(v):
+            self.settings["ircop"] = v
+            for c in cards:
+                c.paint()
+        for value, key in ((False, "chanop"), (True, "ircop")):
+            c = Card(self.body, self, self.t(key), self.t(key + "_desc"), lambda v=value: self.settings["ircop"] == v,
+                     lambda v=value: pick(v))
+            c.pack(fill="x", pady=6)
+            cards.append(c)
+
+    def default_autoreply(self):
+        return "\n".join(SCRIPTS["autoreply"]["lines"])
+
+    def save_autoreply_text(self):
+        if hasattr(self, "ar_text") and self.ar_text.winfo_exists():
+            text = self.ar_text.get("1.0", "end").strip()
+            lines = [l.strip() for l in text.splitlines() if l.strip()]
+            self.settings["autoreply_lines"] = [] if "\n".join(lines) == self.default_autoreply() else lines
+
+    def page_settings(self):
+        p = self.p
+        self.heading(self.t("settings_title"), self.t("settings_text"))
+        self.label(self.body, self.t("default_lang"), 12, True).pack(anchor="w")
+        row = tk.Frame(self.body, bg=p["bg"])
+        row.pack(anchor="w", pady=(6, 18))
+        lang_cards = []
+
+        def pick(l):
+            self.settings["lang"] = l
+            for c in lang_cards:
+                c.paint()
+        for l, info in SCRIPTS["languages"].items():
+            c = Card(row, self, info["label"], "", lambda l=l: self.settings["lang"] == l, lambda l=l: pick(l))
+            c.desc.grid_remove()
+            c.configure(padx=12, pady=8)
+            c.pack(side="left", padx=(0, 8))
+            lang_cards.append(c)
+
+        def toggle_ar():
+            self.settings["autoreply"] = not self.settings["autoreply"]
+            ar_card.paint()
+            self.ar_text.configure(state="normal" if self.settings["autoreply"] else "disabled")
+        ar_card = Card(self.body, self, self.t("autoreply"), self.t("autoreply_desc"), lambda: self.settings["autoreply"],
+                       toggle_ar, mark="check")
+        ar_card.pack(fill="x")
+        self.label(self.body, self.t("autoreply_text"), 10, color="muted").pack(anchor="w", pady=(14, 4))
+        self.ar_text = tk.Text(self.body, height=5, wrap="word", font=self.font(10), bg=p["surface"], fg=p["text"],
+                               insertbackground=p["text"], relief="flat", highlightthickness=1, highlightbackground=p["border"],
+                               padx=10, pady=8)
+        self.ar_text.insert("1.0", "\n".join(self.settings["autoreply_lines"]) or self.default_autoreply())
+        self.ar_text.pack(fill="x")
+        if not self.settings["autoreply"]:
+            self.ar_text.configure(state="disabled")
+
+        def reset():
+            self.ar_text.configure(state="normal")
+            self.ar_text.delete("1.0", "end")
+            self.ar_text.insert("1.0", self.default_autoreply())
+        Btn(self.body, self, self.t("reset"), reset, kind="link").pack(anchor="w", pady=6)
+        self.next_btn.configure(text=self.t("install"))
+
+    def page_install(self):
+        p = self.p
+        self.heading(self.t("run_uninstall" if self.action == "uninstall" else "run_install"))
+        bar_bg = tk.Frame(self.body, bg=p["border"], height=8)
+        bar_bg.pack(fill="x", pady=(0, 14))
+        self.bar_fg = tk.Frame(bar_bg, bg=p["accent"], height=8)
+        self.bar_fg.place(x=0, y=0, relheight=1, relwidth=0)
+        self.log = tk.Text(self.body, height=10, wrap="word", font=self.font(10), bg=p["surface"], fg=p["text"], relief="flat",
+                           highlightthickness=1, highlightbackground=p["border"], padx=10, pady=8)
+        self.log.pack(fill="both", expand=True)
+        self.start_row = tk.Frame(self.body, bg=p["bg"])
+        self.start_row.pack(anchor="w", pady=10)
+        self.back_btn.set_enabled(False)
+        self.next_btn.set_enabled(False)
+        if self.run_done:
+            self.log.insert("end", self.last_log)
+            self.bar_fg.place(relwidth=1)
+            self.finish_install()
+        else:
+            self.after(150, self.run_tasks)
+
+    def say(self, text):
+        self.log.insert("end", text + "\n")
+        self.log.see("end")
+        self.update_idletasks()
+
+    def run_tasks(self):
+        uninstalling = self.action == "uninstall"
+        chosen = self.selected_clients()
+        self.run_ok = True
+        for i, c in enumerate(chosen, 1):
+            skip = False
+            while c.kind == "mirc" and mirc_running():
+                if not messagebox.askretrycancel(CONFIG["title"], self.t("mirc_running")):
+                    self.say("!  " + self.t("skipped", c=c.label))
+                    self.run_ok = False
+                    skip = True
+                    break
+            if not skip:
+                try:
+                    if uninstalling:
+                        uninstall(c)
+                        self.say("✓  " + self.t("removed_from", c=c.label))
+                    else:
+                        install(c, self.files, self.settings)
+                        self.say("✓  {}  (v{})".format(self.t("installed_in", c=c.label), self.files_version))
+                except OSError as e:
+                    self.run_ok = False
+                    self.say("✕  " + self.t("error_in", c=c.label, e=e))
+            self.bar_fg.place(relwidth=i / max(1, len(chosen)))
+        if uninstalling:
+            self.say("\n" + self.t("done_uninstall"))
+        else:
+            self.say("\n" + self.t("done_install" if self.run_ok else "failed"))
+        self.run_done = True
+        self.last_log = self.log.get("1.0", "end").rstrip("\n")
+        self.render()
+
+    def finish_install(self):
+        if self.action == "uninstall":
+            self.next_btn.configure(text=self.t("close"))
+            self.next_btn.command = self.destroy
+        else:
+            for c in self.selected_clients():
+                cmd = start_command(c)
+                if cmd:
+                    Btn(self.start_row, self, "▶  " + self.t("start_client", c=c.label),
+                        lambda cmd=cmd: self.start_client(cmd), kind="secondary").pack(side="left", padx=(0, 8))
+            self.next_btn.configure(text=self.t("show_guide"))
+            self.next_btn.command = lambda: self.go("guide")
+        self.next_btn.set_enabled(True)
+
+    def start_client(self, cmd):
+        try:
+            subprocess.Popen(cmd, cwd=str(Path(cmd[-1]).parent) if cmd[-1].lower().endswith(".exe") else None)
+        except OSError as e:
+            messagebox.showerror(CONFIG["title"], str(e))
+
+    def scaled_image(self, name, width):
+        try:
+            img = tk.PhotoImage(file=str(resource(name)))
+        except (tk.TclError, FileNotFoundError):
+            return None
+        best = (1, max(1, -(-img.width() // width)))
+        for s in range(1, 6):
+            for z in range(1, s + 1):
+                w = img.width() * z / s
+                if w <= width and w > img.width() * best[0] / best[1]:
+                    best = (z, s)
+        z, s = best
+        if z > 1:
+            img = img.zoom(z)
+        if s > 1:
+            img = img.subsample(s)
+        self.images.append(img)
+        return img
+
+    def page_guide(self):
+        p = self.p
+        self.images = []
+        tasks = CONFIG["guide"]
+        if self.guide_index is None:
+            self.heading(self.t("guide_title"), self.t("guide_pick"))
+            grid = tk.Frame(self.body, bg=p["bg"])
+            grid.pack(fill="x")
+            for i, task in enumerate(tasks):
+                c = Card(grid, self, task["title"][self.lang], task["steps"][self.lang][0], lambda: False,
+                         lambda i=i: self.open_task(i))
+                c.icon.configure(text=str(i + 1), fg=p["accent"])
+                c.desc.configure(wraplength=300)
+                c.configure(pady=8)
+                c.grid(row=i // 2, column=i % 2, sticky="nsew", padx=(0, 10), pady=4)
+            grid.columnconfigure(0, weight=1, uniform="g")
+            grid.columnconfigure(1, weight=1, uniform="g")
+            links = tk.Frame(self.body, bg=p["bg"])
+            links.pack(anchor="w", pady=12)
+            Btn(links, self, "▶  " + self.t("practice"), self.open_practice, kind="secondary").pack(side="left")
+            Btn(links, self, self.t("open_online"), lambda: webbrowser.open(CONFIG["guide_url"].format(lang=self.lang)),
+                kind="link").pack(side="left", padx=16)
+            self.back_btn.set_enabled(not self.run_done)
+            self.next_btn.configure(text=self.t("finish"))
+            self.next_btn.command = self.destroy
+            return
+        task = tasks[self.guide_index]
+        self.heading("{}  ·  {} / {}".format(task["title"][self.lang], self.guide_index + 1, len(tasks)))
+        steps = tk.Frame(self.body, bg=p["bg"])
+        steps.pack(fill="x", pady=(14, 12))
+        count = len(task["steps"][self.lang])
+        for i, s in enumerate(task["steps"][self.lang], 1):
+            box = tk.Frame(steps, bg=p["surface"], highlightthickness=1, highlightbackground=p["border"], padx=10, pady=8)
+            box.grid(row=0, column=i - 1, sticky="nsew", padx=(0, 8))
+            steps.columnconfigure(i - 1, weight=1, uniform="s")
+            tk.Label(box, text=str(i), font=self.font(12, True), bg=p["accent"], fg=p["accent_text"], width=2).pack(side="left", anchor="n")
+            self.label(box, s, 10, wrap=int(760 / max(1, count)) - 90, bg=p["surface"]).pack(side="left", padx=8, anchor="n")
+        img = self.scaled_image(task["image"], 640)
+        if img:
+            tk.Label(self.body, image=img, bg=p["bg"]).pack(anchor="w")
+        self.back_btn.set_enabled(True)
+        self.back_btn.command = lambda: self.open_task(None)
+        last = self.guide_index == len(tasks) - 1
+        self.next_btn.configure(text=self.t("next"))
+        self.next_btn.command = (lambda: self.open_task(None)) if last else (lambda: self.open_task(self.guide_index + 1))
+
+    def open_task(self, i):
+        self.guide_index = i
+        self.render()
+
+    def open_practice(self):
+        self.save_inputs()
+        self.return_to = self.step
+        self.step = "practice"
+        self.render()
+
+    def page_practice(self):
+        p = self.p
+        st = self.practice_state
+        lang = st["lang"]
+        self.heading(self.t("practice_title"), self.t("practice_text"))
+        top = tk.Frame(self.body, bg=p["bg"])
+        top.pack(fill="x")
+        self.label(top, self.t("nick"), 10, True).pack(side="left")
+        self.nick_var = tk.StringVar(value=st["nick"])
+        entry = tk.Entry(top, textvariable=self.nick_var, font=self.font(11), width=16, bg=p["surface"], fg=p["text"],
+                         insertbackground=p["text"], relief="flat", highlightthickness=1, highlightbackground=p["border"])
+        entry.pack(side="left", padx=(8, 24), ipady=4)
+        entry.bind("<Return>", lambda e: self.practice_set())
+        self.label(top, self.t("language"), 10, True).pack(side="left")
+        for l, info in SCRIPTS["languages"].items():
+            on = l == lang
+            b = tk.Label(top, text=info["label"], font=self.font(10, on), padx=10, pady=4, cursor="hand2",
+                         bg=p["accent"] if on else p["surface"], fg=p["accent_text"] if on else p["text"])
+            b.pack(side="left", padx=(8, 0))
+            b.bind("<Button-1>", lambda e, l=l: self.practice_set(lang=l))
+        cols = tk.Frame(self.body, bg=p["bg"])
+        cols.pack(fill="x", pady=14)
+        actions = [(a, fmt_menu(lang, a)) for a in ("warn", "kick", "ban", "ban_wide", "wrong", "chat")]
+        if st["action"] in ("warn", "kick", "ban", "ban_wide"):
+            items = [(r["id"], r["label"][lang]) for r in SCRIPTS["reasons"]]
+        elif st["action"] == "wrong":
+            items = [(w["id"], w["label"]) for w in SCRIPTS["wrong_channel"]]
+        else:
+            items = [(str(i), k) for i, k in enumerate(SCRIPTS["starters"][lang])]
+        if st["item"] not in [i for i, _ in items]:
+            st["item"] = items[0][0]
+        for title, options, key in ((self.t("action"), actions, "action"), (self.t("reason"), items, "item")):
+            col = tk.Frame(cols, bg=p["surface"], highlightthickness=1, highlightbackground=p["border"], padx=6, pady=6)
+            col.pack(side="left", fill="y", padx=(0, 12), anchor="n")
+            self.label(col, title, 10, True, color="muted", bg=p["surface"]).pack(anchor="w", padx=6, pady=(0, 4))
+            inner = tk.Frame(col, bg=p["surface"])
+            inner.pack(anchor="w")
+            for n, (value, text) in enumerate(options):
+                on = st[key] == value
+                b = tk.Label(inner, text=text, font=self.font(10, on), anchor="w", padx=10, pady=3, cursor="hand2", width=20,
+                             bg=p["accent_soft"] if on else p["surface"], fg=p["accent"] if on else p["text"])
+                b.grid(row=n % 6, column=n // 6, sticky="w")
+                b.bind("<Button-1>", lambda e, k=key, v=value: self.practice_set(**{k: v}))
+        nick = st["nick"] or "Ola"
+        msg, cmd, path = practice_result(st["action"], st["item"], lang, nick)
+        out = tk.Frame(self.body, bg=p["surface"], highlightthickness=1, highlightbackground=p["border"], padx=14, pady=10)
+        out.pack(fill="x")
+        self.label(out, self.t("preview"), 10, True, color="muted", bg=p["surface"]).pack(anchor="w")
+        chat = tk.Frame(out, bg=p["chat"], padx=10, pady=8)
+        chat.pack(fill="x", pady=6)
+        me = "<{}>".format(self.t("you"))
+        if msg[0] == "say":
+            line = "{}  {}".format(me, msg[1])
+        elif msg[0] == "pm":
+            line = "{}  [{}]  {}".format(me, self.t("pm_to", n=nick), msg[1])
+        elif msg[0] == "kick":
+            line = "*  " + self.t("kicked", n=nick, r=msg[1])
+        else:
+            mask = "*!*@host" if msg[2] else "*!ident@host"
+            line = "*  {}\n*  {}".format(self.t("banned", m=mask, t=msg[3]), self.t("kicked", n=nick, r=msg[1]))
+        self.label(chat, line, 11, bg=p["chat"], wrap=700).pack(anchor="w")
+        self.label(out, "{}:  ScoutLink › {}".format(self.t("menu_path"), " › ".join(path)), 10, bg=p["surface"]).pack(anchor="w")
+        if cmd:
+            self.label(out, "{}:  {}".format(self.t("command"), cmd), 10, True, color="accent", bg=p["surface"]).pack(anchor="w", pady=(2, 0))
+        self.back_btn.set_enabled(True)
+        self.next_btn.pack_forget()
+
+    def practice_set(self, **kw):
+        self.practice_state["nick"] = self.nick_var.get().strip() or "Ola"
+        self.practice_state.update(kw)
+        self.render()
+
+
+def main():
+    if os.name == "nt":
+        try:
+            import ctypes
+            ctypes.windll.shcore.SetProcessDpiAwareness(1)
+        except Exception:
+            pass
+    Wizard().mainloop()
+
+
+if __name__ == "__main__":
+    main()

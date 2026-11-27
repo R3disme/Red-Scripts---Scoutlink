@@ -1,0 +1,6 @@
+build/
+artifacts/
+notes.md
+__pycache__/
+*.pyc
+*.spec

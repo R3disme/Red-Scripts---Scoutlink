@@ -1,0 +1,271 @@
+# NO: repository bestemmer hvor installasjonen og scriptene henter oppdateringer fra
+# SV: repository avgör varifrån installationen och skripten hämtar uppdateringar
+# DA: repository afgør hvor installationen og scripts henter opdateringer fra
+# EN: repository decides where installers and scripts download updates from
+repository: R3disme/Red-Scripts---Scoutlink
+version: 0.0.1
+
+release:
+  auto: true
+  # NO: Vises i release-tittelen og notatene. Tøm feltet for en stabil versjon.
+  # SV: Visas i release-titeln och anteckningarna. Töm fältet för en stabil version.
+  # DA: Vises i release-titlen og noterne. Tøm feltet for en stabil version.
+  # EN: Shown in the release title and notes. Leave empty for a stable release.
+  stage: Alpha/Dev
+  watch:
+    - scripts.yaml
+    - installer.yml
+    - tools
+    - installer
+    - docs/guide/images
+
+updates:
+  check_every_hours: 24
+  mode: ask
+
+installer:
+  title: ScoutLink Scripts
+  publisher: ScoutLink Scandinavia
+  exe_name: ScoutLink-Setup
+
+guide:
+  - id: warn
+    image: docs/guide/images/01-menu.png
+    title:
+      "no": Advare noen
+      da: Advare nogen
+      sv: Varna någon
+      en: Warn someone
+    steps:
+      "no":
+        - "Høyreklikk på nicket i nicklisten."
+        - "Velg ScoutLink, så Advar."
+        - "Velg årsak. Advarselen sendes i kanalen med en lenke til reglene."
+      da:
+        - "Højreklik på nicket i nicklisten."
+        - "Vælg ScoutLink, så Advar."
+        - "Vælg årsag. Advarslen sendes i kanalen med et link til reglerne."
+      sv:
+        - "Högerklicka på nicket i nicklistan."
+        - "Välj ScoutLink, sedan Varna."
+        - "Välj anledning. Varningen skickas i kanalen med en länk till reglerna."
+      en:
+        - "Right-click the nick in the nick list."
+        - "Choose ScoutLink, then Warn."
+        - "Pick the reason. The warning is sent in the channel with a link to the rules."
+  - id: kick
+    image: docs/guide/images/01-menu.png
+    title:
+      "no": Kaste ut noen
+      da: Smide nogen ud
+      sv: Kasta ut någon
+      en: Kick someone
+    steps:
+      "no":
+        - "Høyreklikk på nicket, velg ScoutLink og Kick."
+        - "Velg årsak. ChanServ kaster personen ut med begrunnelsen."
+        - "Finnes ikke årsaken? Velg Egen grunn og skriv den selv."
+      da:
+        - "Højreklik på nicket, vælg ScoutLink og Kick."
+        - "Vælg årsag. ChanServ smider personen ud med begrundelsen."
+        - "Findes årsagen ikke? Vælg Egen grund og skriv den selv."
+      sv:
+        - "Högerklicka på nicket, välj ScoutLink och Kicka."
+        - "Välj anledning. ChanServ kastar ut personen med anledningen."
+        - "Finns inte anledningen? Välj Egen anledning och skriv den själv."
+      en:
+        - "Right-click the nick, choose ScoutLink and Kick."
+        - "Pick the reason. ChanServ kicks the person with that reason."
+        - "Reason not listed? Choose Own reason and type it."
+  - id: ban
+    image: docs/guide/images/03-kickban.png
+    title:
+      "no": Stenge noen ute i 10 minutter
+      da: Lukke nogen ude i 10 minutter
+      sv: Stänga ute någon i 10 minuter
+      en: Keep someone out for 10 minutes
+    steps:
+      "no":
+        - "Høyreklikk, velg ScoutLink og Ban 10 min."
+        - "Velg årsak. Personen bannes og kastes ut."
+        - "Bannet fjernes av seg selv etter 10 minutter. Kommer de tilbake med nytt navn? Bruk Hele adressen."
+      da:
+        - "Højreklik, vælg ScoutLink og Ban 10 min."
+        - "Vælg årsag. Personen bannes og smides ud."
+        - "Bannet fjernes af sig selv efter 10 minutter. Kommer de tilbage med nyt navn? Brug Hele adressen."
+      sv:
+        - "Högerklicka, välj ScoutLink och Banna 10 min."
+        - "Välj anledning. Personen bannas och kastas ut."
+        - "Bannet tas bort av sig självt efter 10 minuter. Kommer de tillbaka med nytt namn? Använd Hela adressen."
+      en:
+        - "Right-click, choose ScoutLink and Ban 10 min."
+        - "Pick the reason. The person is banned and kicked."
+        - "The ban is removed by itself after 10 minutes. Back with a new name? Use Whole address."
+  - id: wrong
+    image: docs/guide/images/01-menu.png
+    title:
+      "no": Sende noen til riktig kanal
+      da: Sende nogen til den rigtige kanal
+      sv: Skicka någon till rätt kanal
+      en: Send someone to the right channel
+    steps:
+      "no":
+        - "Høyreklikk, velg ScoutLink, Advar og Feil kanal."
+        - "Velg kanalen for språket de skriver på, for eksempel #english."
+        - "De får en melding på sitt eget språk om hvor de skal gå."
+      da:
+        - "Højreklik, vælg ScoutLink, Advar og Forkert kanal."
+        - "Vælg kanalen for det sprog de skriver på, for eksempel #english."
+        - "De får en besked på deres eget sprog om hvor de skal gå hen."
+      sv:
+        - "Högerklicka, välj ScoutLink, Varna och Fel kanal."
+        - "Välj kanalen för språket de skriver på, till exempel #english."
+        - "De får ett meddelande på sitt eget språk om vart de ska gå."
+      en:
+        - "Right-click, choose ScoutLink, Warn and Wrong channel."
+        - "Pick the channel for their language, for example #english."
+        - "They get a message in their own language telling them where to go."
+  - id: chat
+    image: docs/guide/images/01-menu.png
+    title:
+      "no": Få liv i kanalen
+      da: Få gang i kanalen
+      sv: Få liv i kanalen
+      en: Get the channel talking
+    steps:
+      "no":
+        - "Høyreklikk på noen som er stille, velg ScoutLink og Start en prat."
+        - "Velg et tema, for eksempel Leir eller Mat."
+        - "Du spør dem et vennlig spørsmål i kanalen."
+      da:
+        - "Højreklik på en der er stille, vælg ScoutLink og Start en snak."
+        - "Vælg et emne, for eksempel Lejr eller Mad."
+        - "Du stiller dem et venligt spørgsmål i kanalen."
+      sv:
+        - "Högerklicka på någon som är tyst, välj ScoutLink och Starta ett samtal."
+        - "Välj ett ämne, till exempel Läger eller Mat."
+        - "Du ställer en vänlig fråga till dem i kanalen."
+      en:
+        - "Right-click someone who is quiet, choose ScoutLink and Start a chat."
+        - "Pick a topic, for example Camping or Food."
+        - "You ask them a friendly question in the channel."
+  - id: commands
+    image: docs/guide/images/02-commands.png
+    title:
+      "no": Gjøre det raskere med kommandoer
+      da: Gøre det hurtigere med kommandoer
+      sv: Gå snabbare med kommandon
+      en: Go faster with commands
+    steps:
+      "no":
+        - "Skriv handling + årsak + språk + nick, for eksempel /wcapsn Ola."
+        - "Handling: w = advar, k = kick, kb = ban, kbh = ban hele adressen."
+        - "Språk: d = dansk, n = norsk, s = svensk, e = engelsk. Egen grunn: /kon Ola tekst."
+      da:
+        - "Skriv handling + årsag + sprog + nick, for eksempel /wcapsd Ola."
+        - "Handling: w = advar, k = kick, kb = ban, kbh = ban hele adressen."
+        - "Sprog: d = dansk, n = norsk, s = svensk, e = engelsk. Egen grund: /kod Ola tekst."
+      sv:
+        - "Skriv åtgärd + anledning + språk + nick, till exempel /wcapss Ola."
+        - "Åtgärd: w = varna, k = kick, kb = ban, kbh = ban hela adressen."
+        - "Språk: d = danska, n = norska, s = svenska, e = engelska. Egen anledning: /kos Ola text."
+      en:
+        - "Type action + reason + language + nick, for example /wcapse Ola."
+        - "Action: w = warn, k = kick, kb = ban, kbh = ban whole address."
+        - "Language: d = Danish, n = Norwegian, s = Swedish, e = English. Own reason: /koe Ola text."
+  - id: settings
+    image: docs/guide/images/04-settings.png
+    title:
+      "no": Bytte språk, IRCop og autosvar
+      da: Skifte sprog, IRCop og autosvar
+      sv: Byta språk, IRCop och autosvar
+      en: Change language, IRCop and auto reply
+    steps:
+      "no":
+        - "Høyreklikk på et nick, velg ScoutLink og Innstillinger."
+        - "Velg Språk for å bytte språk på menyen og meldingene."
+        - "Slå IRCop-meny og Autosvar av eller på. Det du velger, beholdes ved oppdateringer."
+      da:
+        - "Højreklik på et nick, vælg ScoutLink og Indstillinger."
+        - "Vælg Sprog for at skifte sprog på menuen og beskederne."
+        - "Slå IRCop-menu og Autosvar til eller fra. Dine valg beholdes ved opdateringer."
+      sv:
+        - "Högerklicka på ett nick, välj ScoutLink och Inställningar."
+        - "Välj Språk för att byta språk på menyn och meddelandena."
+        - "Slå på eller av IRCop-meny och Autosvar. Dina val behålls vid uppdateringar."
+      en:
+        - "Right-click a nick, choose ScoutLink and Settings."
+        - "Choose Language to change the language of the menu and messages."
+        - "Turn the IRCop menu and Auto reply on or off. Your choices are kept when updating."
+  - id: update
+    image: docs/guide/images/05-update.png
+    title:
+      "no": Holde scriptet oppdatert
+      da: Holde scriptet opdateret
+      sv: Hålla skriptet uppdaterat
+      en: Keep the script up to date
+    steps:
+      "no":
+        - "Scriptet ser etter ny versjon én gang i døgnet."
+        - "Når en ny versjon er ute, får du spørsmål om å oppdatere. Trykk Ja."
+        - "Vil du sjekke med en gang? Skriv /sl update."
+      da:
+        - "Scriptet leder efter en ny version én gang i døgnet."
+        - "Når en ny version er ude, bliver du spurgt om at opdatere. Tryk Ja."
+        - "Vil du tjekke med det samme? Skriv /sl update."
+      sv:
+        - "Skriptet letar efter en ny version en gång per dygn."
+        - "När en ny version finns får du en fråga om att uppdatera. Tryck Ja."
+        - "Vill du kolla direkt? Skriv /sl update."
+      en:
+        - "The script checks for a new version once a day."
+        - "When a new version is out you are asked to update. Press Yes."
+        - "Want to check right now? Type /sl update."
+  - id: phone
+    image: docs/guide/images/06-phone.png
+    title:
+      "no": Bruke ScoutLink på mobilen
+      da: Bruge ScoutLink på mobilen
+      sv: Använda ScoutLink i mobilen
+      en: Use ScoutLink on your phone
+    steps:
+      "no":
+        - "Installer HexDroid og last ned scoutlink.hex fra nedlastingssiden."
+        - "I HexDroid: trykk menyen, Scripts og Import file, og velg scoutlink.hex."
+        - "Skriv /sl og nicket i en kanal for å åpne panelet med knapper."
+      da:
+        - "Installer HexDroid og hent scoutlink.hex fra downloadsiden."
+        - "I HexDroid: tryk på menuen, Scripts og Import file, og vælg scoutlink.hex."
+        - "Skriv /sl og nicket i en kanal for at åbne panelet med knapper."
+      sv:
+        - "Installera HexDroid och hämta scoutlink.hex från nedladdningssidan."
+        - "I HexDroid: tryck på menyn, Scripts och Import file, och välj scoutlink.hex."
+        - "Skriv /sl och nicket i en kanal för att öppna panelen med knappar."
+      en:
+        - "Install HexDroid and download scoutlink.hex from the download page."
+        - "In HexDroid: tap the menu, Scripts and Import file, and choose scoutlink.hex."
+        - "Type /sl and the nick in a channel to open the panel with buttons."
+  - id: mirc-line
+    image: docs/guide/images/07-mirc-line.png
+    title:
+      "no": Installere i mIRC uten program
+      da: Installere i mIRC uden program
+      sv: Installera i mIRC utan program
+      en: Install in mIRC without a program
+    steps:
+      "no":
+        - "Åpne nedlastingssiden og kopier mIRC-linjen. Det trengs ingen .exe, så Windows viser ingen advarsel."
+        - "Lim linjen inn i mIRC og trykk Enter. Du trenger mIRC 7.56 eller nyere."
+        - "Vent til det står ScoutLink OK. Velg språk og IRCop under ScoutLink, Innstillinger."
+      da:
+        - "Åbn downloadsiden og kopier mIRC-linjen. Der skal ikke bruges nogen .exe, så Windows viser ingen advarsel."
+        - "Indsæt linjen i mIRC og tryk Enter. Du skal bruge mIRC 7.56 eller nyere."
+        - "Vent til der står ScoutLink OK. Vælg sprog og IRCop under ScoutLink, Indstillinger."
+      sv:
+        - "Öppna nedladdningssidan och kopiera mIRC-raden. Ingen .exe behövs, så Windows visar ingen varning."
+        - "Klistra in raden i mIRC och tryck Enter. Du behöver mIRC 7.56 eller nyare."
+        - "Vänta tills det står ScoutLink OK. Välj språk och IRCop under ScoutLink, Inställningar."
+      en:
+        - "Open the download page and copy the mIRC line. No .exe is needed, so Windows shows no warning."
+        - "Paste the line into mIRC and press Enter. You need mIRC 7.56 or newer."
+        - "Wait until it says ScoutLink OK. Choose language and IRCop under ScoutLink, Settings."

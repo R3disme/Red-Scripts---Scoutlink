@@ -1,0 +1,116 @@
+# ScoutLink Scripts - Sådan bruger du ScoutLink
+
+Denne installation er version 0.0.1 · [Åbn downloadsiden](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest) · [Norsk](no.md) · [Svenska](sv.md) · [English](en.md)
+
+## Hvad vil du gøre?
+
+- [Advare nogen](#warn)
+- [Smide nogen ud](#kick)
+- [Lukke nogen ude i 10 minutter](#ban)
+- [Sende nogen til den rigtige kanal](#wrong)
+- [Få gang i kanalen](#chat)
+- [Gøre det hurtigere med kommandoer](#commands)
+- [Skifte sprog, IRCop og autosvar](#settings)
+- [Holde scriptet opdateret](#update)
+- [Bruge ScoutLink på mobilen](#phone)
+- [Installere i mIRC uden program](#mirc-line)
+
+<a id="warn"></a>
+
+## Advare nogen
+
+1. Højreklik på nicket i nicklisten.
+2. Vælg ScoutLink, så Advar.
+3. Vælg årsag. Advarslen sendes i kanalen med et link til reglerne.
+
+![Advare nogen](images/01-menu.png)
+
+<a id="kick"></a>
+
+## Smide nogen ud
+
+1. Højreklik på nicket, vælg ScoutLink og Kick.
+2. Vælg årsag. ChanServ smider personen ud med begrundelsen.
+3. Findes årsagen ikke? Vælg Egen grund og skriv den selv.
+
+![Smide nogen ud](images/01-menu.png)
+
+<a id="ban"></a>
+
+## Lukke nogen ude i 10 minutter
+
+1. Højreklik, vælg ScoutLink og Ban 10 min.
+2. Vælg årsag. Personen bannes og smides ud.
+3. Bannet fjernes af sig selv efter 10 minutter. Kommer de tilbage med nyt navn? Brug Hele adressen.
+
+![Lukke nogen ude i 10 minutter](images/03-kickban.png)
+
+<a id="wrong"></a>
+
+## Sende nogen til den rigtige kanal
+
+1. Højreklik, vælg ScoutLink, Advar og Forkert kanal.
+2. Vælg kanalen for det sprog de skriver på, for eksempel #english.
+3. De får en besked på deres eget sprog om hvor de skal gå hen.
+
+![Sende nogen til den rigtige kanal](images/01-menu.png)
+
+<a id="chat"></a>
+
+## Få gang i kanalen
+
+1. Højreklik på en der er stille, vælg ScoutLink og Start en snak.
+2. Vælg et emne, for eksempel Lejr eller Mad.
+3. Du stiller dem et venligt spørgsmål i kanalen.
+
+![Få gang i kanalen](images/01-menu.png)
+
+<a id="commands"></a>
+
+## Gøre det hurtigere med kommandoer
+
+1. Skriv handling + årsag + sprog + nick, for eksempel /wcapsd Ola.
+2. Handling: w = advar, k = kick, kb = ban, kbh = ban hele adressen.
+3. Sprog: d = dansk, n = norsk, s = svensk, e = engelsk. Egen grund: /kod Ola tekst.
+
+![Gøre det hurtigere med kommandoer](images/02-commands.png)
+
+<a id="settings"></a>
+
+## Skifte sprog, IRCop og autosvar
+
+1. Højreklik på et nick, vælg ScoutLink og Indstillinger.
+2. Vælg Sprog for at skifte sprog på menuen og beskederne.
+3. Slå IRCop-menu og Autosvar til eller fra. Dine valg beholdes ved opdateringer.
+
+![Skifte sprog, IRCop og autosvar](images/04-settings.png)
+
+<a id="update"></a>
+
+## Holde scriptet opdateret
+
+1. Scriptet leder efter en ny version én gang i døgnet.
+2. Når en ny version er ude, bliver du spurgt om at opdatere. Tryk Ja.
+3. Vil du tjekke med det samme? Skriv /sl update.
+
+![Holde scriptet opdateret](images/05-update.png)
+
+<a id="phone"></a>
+
+## Bruge ScoutLink på mobilen
+
+1. Installer HexDroid og hent scoutlink.hex fra downloadsiden.
+2. I HexDroid: tryk på menuen, Scripts og Import file, og vælg scoutlink.hex.
+3. Skriv /sl og nicket i en kanal for at åbne panelet med knapper.
+
+![Bruge ScoutLink på mobilen](images/06-phone.png)
+
+<a id="mirc-line"></a>
+
+## Installere i mIRC uden program
+
+1. Åbn downloadsiden og kopier mIRC-linjen. Der skal ikke bruges nogen .exe, så Windows viser ingen advarsel.
+2. Indsæt linjen i mIRC og tryk Enter. Du skal bruge mIRC 7.56 eller nyere.
+3. Vent til der står ScoutLink OK. Vælg sprog og IRCop under ScoutLink, Indstillinger.
+
+![Installere i mIRC uden program](images/07-mirc-line.png)

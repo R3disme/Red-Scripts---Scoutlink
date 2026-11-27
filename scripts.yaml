@@ -1,0 +1,318 @@
+# NO: Endre denne filen og kjør så: python tools/build.py. Ikke bruk | ; { } $ % i meldinger. {nick} og {chan} fylles inn automatisk.
+# SV: Ändra den här filen och kör sedan: python tools/build.py. Använd inte | ; { } $ % i meddelanden. {nick} och {chan} fylls i automatiskt.
+# DA: Ret denne fil og kør så: python tools/build.py. Brug ikke | ; { } $ % i beskeder. {nick} og {chan} udfyldes automatisk.
+# EN: Edit this file, then run: python tools/build.py. Do not use | ; { } $ % in messages. {nick} and {chan} are filled in automatically.
+default_language: "no"
+
+languages:
+  da: { label: Dansk,   short: d }
+  "no": { label: Norsk,   short: n }
+  sv: { label: Svenska, short: s }
+  en: { label: English, short: e }
+
+menu:
+  da:
+    root: ScoutLink
+    warn: Advar
+    kick: Kick
+    ban: Ban {minutes} min
+    ban_wide: Hele adressen (*!*@host)
+    other: Egen grund...
+    other_prompt: Grund
+    wrong: Forkert kanal
+    chat: Start en snak
+    chanserv: ChanServ
+    ircop: IRCop
+    languages: Andet sprog
+    settings: Indstillinger
+    language: Sprog
+    ircop_toggle: IRCop-menu
+    autoreply: Autosvar
+    update: Søg efter opdatering
+    version: Version
+    "on": til
+    "off": fra
+  "no":
+    root: ScoutLink
+    warn: Advar
+    kick: Kick
+    ban: Ban {minutes} min
+    ban_wide: Hele adressen (*!*@host)
+    other: Egen grunn...
+    other_prompt: Grunn
+    wrong: Feil kanal
+    chat: Start en prat
+    chanserv: ChanServ
+    ircop: IRCop
+    languages: Annet språk
+    settings: Innstillinger
+    language: Språk
+    ircop_toggle: IRCop-meny
+    autoreply: Autosvar
+    update: Se etter oppdatering
+    version: Versjon
+    "on": på
+    "off": av
+  sv:
+    root: ScoutLink
+    warn: Varna
+    kick: Kicka
+    ban: Banna {minutes} min
+    ban_wide: Hela adressen (*!*@host)
+    other: Egen anledning...
+    other_prompt: Anledning
+    wrong: Fel kanal
+    chat: Starta ett samtal
+    chanserv: ChanServ
+    ircop: IRCop
+    languages: Annat språk
+    settings: Inställningar
+    language: Språk
+    ircop_toggle: IRCop-meny
+    autoreply: Autosvar
+    update: Sök efter uppdatering
+    version: Version
+    "on": på
+    "off": av
+  en:
+    root: ScoutLink
+    warn: Warn
+    kick: Kick
+    ban: Ban {minutes} min
+    ban_wide: Whole address (*!*@host)
+    other: Own reason...
+    other_prompt: Reason
+    wrong: Wrong channel
+    chat: Start a chat
+    chanserv: ChanServ
+    ircop: IRCop
+    languages: Other language
+    settings: Settings
+    language: Language
+    ircop_toggle: IRCop menu
+    autoreply: Auto reply
+    update: Check for update
+    version: Version
+    "on": "on"
+    "off": "off"
+
+endings:
+  da: { rules: "Læs vores regler på www.scoutlink.net/rules", ban: "For mere information, se www.scoutlink.net/banned" }
+  "no": { rules: "Les reglene våre på www.scoutlink.net/rules",  ban: "For mer informasjon, se www.scoutlink.net/banned" }
+  sv: { rules: "Läs reglerna på www.scoutlink.net/rules",      ban: "För mer information, se www.scoutlink.net/banned" }
+  en: { rules: "Read our rules at www.scoutlink.net/rules",    ban: "For more information go to www.scoutlink.net/banned" }
+
+kickban:
+  minutes: 10
+
+reasons:
+  - id: swear
+    label: { da: "Bande", "no": "Banning", sv: "Svordomar", en: "Swearing" }
+    warn:
+      da: "Vær venlig at lade være med at bande."
+      "no": "Vær så snill og IKKE bann!"
+      sv: "Svär inte här."
+      en: "Please do NOT swear in here."
+    kick:
+      da: "Det er ikke tilladt at bande på ScoutLink!"
+      "no": "Stygt språk er ikke tillatt i kanalen!"
+      sv: "Det är inte tillåtet att svära på ScoutLink!"
+      en: "No swearing allowed on ScoutLink!"
+
+  - id: spam
+    label: { da: "Spam", "no": "Spam", sv: "Spam", en: "Spam" }
+    warn:
+      da: "Vær venlig ikke at floode."
+      "no": "Ikke flood kanalen! (ikke send masse unødvendige meldinger)"
+      sv: "Översvämma inte kanalen med skräp och struntprat."
+      en: "Please don't flood the channel with rubbish."
+    kick:
+      da: "Vær venlig ikke at floode kanalen."
+      "no": "Ikke flood kanalen!"
+      sv: "Översvämma inte kanalen med skräp och struntprat."
+      en: "Please don't flood the channel with rubbish."
+
+  - id: caps
+    label: { da: "Store bogstaver", "no": "Store bokstaver", sv: "Versaler", en: "Caps lock" }
+    warn:
+      da: "Brug ikke store bogstaver! - det er som at RÅBE!"
+      "no": "Ikke bruk store bokstaver - det regnes som ROPING!"
+      sv: "Använd inte stora bokstäver - det räknas som att skrika och det gör ont i öronen!"
+      en: "Please don't use capital letters - it counts as SHOUTING and it hurts our ears!"
+    kick:
+      da: "Brug ikke store bogstaver - det er som at RÅBE!"
+      "no": "Ikke bruk store bokstaver! Det regnes som ROPING!"
+      sv: "Använd inte stora bokstäver - det räknas som att SKRIKA!"
+      en: "Don't use capital letters - it counts as SHOUTING!"
+
+  - id: date
+    label: { da: "Dating", "no": "Dating", sv: "Dejting", en: "Dating" }
+    warn:
+      da: "ScoutLink er en spejderchat - IKKE et sted at finde en kæreste."
+      "no": "ScoutLink er en speiderchat - IKKE et sted for å finne kjæreste."
+      sv: "ScoutLink är en scoutchatt - INTE ett ställe att dejta på!"
+      en: "ScoutLink is a scout chat - NOT a dating service."
+    kick:
+      da: "ScoutLink er en spejderchat - IKKE en datingside."
+      "no": "ScoutLink er en speiderchat - IKKE et sted for å finne kjæreste."
+      sv: "ScoutLink är en scoutchatt - INTE ett ställe att dejta på!"
+      en: "ScoutLink is a scout chat - NOT a dating service."
+
+  - id: nick
+    label: { da: "Grimt nick", "no": "Stygt nick", sv: "Fult nick", en: "Bad nick" }
+    warn_pm: true
+    warn:
+      da: "Dit nick er upassende for ScoutLink. Skift det med kommandoen /nick nytnick, hvor du erstatter nytnick med dit NYE nick."
+      "no": "Nicket ditt er upassende for ScoutLink. Bytt det med kommandoen /nick nyttnick, der du bytter ut nyttnick med det NYE nicket ditt."
+      sv: "Ditt nick är olämpligt för ScoutLink. Byt det med kommandot /nick nyttnick, där du byter ut nyttnick mot ditt NYA nick."
+      en: "Your nick is not suitable for ScoutLink. Please change it with the command /nick newnick, replacing newnick with your NEW nick."
+    kick:
+      da: "Dit nick er upassende for ScoutLink. Skift det venligst!"
+      "no": "Nicket ditt er upassende. Vennligst bytt det!"
+      sv: "Ditt nick är olämpligt för ScoutLink. Byt det, tack!"
+      en: "Your nick is not suitable for ScoutLink. Please change it!"
+
+wrong_channel:
+  - id: eng
+    label: "#english"
+    say:  "If you want to write in English, please /part {chan} and /join #english"
+    kick: "If you want to write in English, please /join #english"
+  - id: esp
+    label: "#espanol"
+    say:  "Si quieres hablar en español, escribe /part {chan} y /join #espanol"
+    kick: "Si quieres hablar en español, escribe /join #espanol"
+  - id: fra
+    label: "#francais"
+    say:  "Pour parler en français, tapez /part {chan} puis /join #francais. Merci !"
+    kick: "Pour parler en français, tapez /join #francais. Merci !"
+  - id: deu
+    label: "#deutsch"
+    say:  "Wenn du Deutsch schreiben möchtest, tippe bitte /part {chan} und /join #deutsch"
+    kick: "Wenn du Deutsch schreiben möchtest, tippe bitte /join #deutsch"
+  - id: por
+    label: "#portuguese"
+    say:  "Se você quer falar português, por favor digite /part {chan} e /join #portuguese"
+    kick: "Se você quer falar português, por favor digite /join #portuguese"
+  - id: ita
+    label: "#italiano"
+    say:  "Se vuoi parlare italiano, scrivi /part {chan} e /join #italiano"
+    kick: "Se vuoi parlare italiano, scrivi /join #italiano"
+  - id: scada
+    label: "#scandinavia (dk)"
+    say:  "Hvis du vil skrive på dansk, så skriv /part {chan} og /join #scandinavia"
+    kick: "Hvis du vil skrive på dansk, så skriv /join #scandinavia"
+  - id: scano
+    label: "#scandinavia (no)"
+    say:  "Hvis du vil skrive på norsk, vennligst skriv /part {chan} og /join #scandinavia"
+    kick: "Hvis du vil skrive på norsk, vennligst skriv /join #scandinavia"
+  - id: scasv
+    label: "#scandinavia (se)"
+    say:  "Om du vill prata svenska, vänligen skriv /part {chan} och /join #scandinavia"
+    kick: "Om du vill prata svenska, vänligen skriv /join #scandinavia"
+  - id: chi
+    label: "#chinese"
+    say:  "如果你想说中文，请输入 /part {chan} 然后 /join #chinese"
+    kick: "如果你想说中文，请输入 /join #chinese"
+  - id: dut
+    label: "#dutch"
+    say:  "Als je Nederlands wilt praten, typ /part {chan} en /join #dutch"
+    kick: "Als je Nederlands wilt praten, typ /join #dutch"
+  - id: int
+    label: "#international"
+    say:  "The only languages allowed in {chan} are Norwegian, Danish and Swedish. To chat in another language, please /part {chan} and /join #international"
+    kick: "The only languages allowed in {chan} are Norwegian, Danish and Swedish. To chat in another language, please /join #international"
+
+starters:
+  da:
+    Aktivitet: "hvad synes du er den sjoveste spejderaktivitet?"
+    Tur: "hvornår var du sidst på spejdertur? :)"
+    Mad: "hvad er din yndlingsmad?"
+    Turmad: "hvad er det bedste du har lavet over bål?"
+    Mærke: "hvilket aktivitetsmærke er dit yndlingsmærke?"
+    Spil: "hvilken leg er din yndlingsleg til spejder?"
+    Job: "hvad vil du arbejde med, når du bliver stor?"
+    Lejr: "har du været på spejderlejr? Hvad er det bedste ved at være på lejr?"
+  "no":
+    Aktivitet: "hva synes du er den aller artigste speideraktiviteten?"
+    Tur: "når var du sist på speidertur? :)"
+    Mat: "hva er din favorittmat?"
+    Turmat: "hva er det beste du har laget på bål?"
+    Merke: "hvilket aktivitetsmerke er ditt favorittmerke?"
+    Lek: "hvilken lek er din favorittlek i speideren?"
+    Jobb: "hva har du lyst til å jobbe med når du blir stor?"
+    Leir: "har du vært på speiderleir? Hva er det beste med å være på leir?"
+  sv:
+    Aktivitet: "vad tycker du är den roligaste scoutaktiviteten?"
+    Tur: "när var du senast på hajk? :)"
+    Mat: "vad är din favoritmat?"
+    Turmat: "vad är det godaste du har lagat över lägereld?"
+    Märke: "vilket aktivitetsmärke är ditt favoritmärke?"
+    Spel: "vilken lek är din favoritlek på scouterna?"
+    Jobb: "vad vill du jobba med när du blir stor?"
+    Läger: "har du varit på scoutläger? Vad är det bästa med att vara på läger?"
+  en:
+    Activity: "what is your favourite Scouting activity?"
+    Camping: "when did you last go camping? :)"
+    Food: "what is your favourite food?"
+    Badge: "what is your favourite Scout badge?"
+    Games: "what is your favourite game to play at Scouts?"
+    Job: "what job do you want to do when you're older?"
+
+shortcuts:
+  - { name: rules,     action: me,  text: "reminds people to read the ScoutLink rules at https://scoutlink.net/rules" }
+  - { name: regler,    action: say, text: "Husk å lese ScoutLink-reglene på https://scoutlink.net/rules" }
+  - { name: safety,    action: say, text: "Please remember to read the safety info at https://www.scoutlink.net/safety/" }
+  - { name: sikkerhet, action: say, text: "Husk å lese sikkerhetsinformasjonen på https://www.scoutlink.net/safety/" }
+
+autoreply:
+  enabled: true
+  exempt: [ChanServ, NickServ, MemoServ, OperServ, BotServ, HostServ, Global]
+  lines:
+    - "Hello {nick}! I normally don't reply to private messages. Try talking in the channel so more people can join in. If you need help, join #help (type /join #help) or tell me what you need help with."
+    - "If you just want to chat, please use the channels instead of private messages (see https://www.scoutlink.net/rules/)"
+
+ircop:
+  durations: [1h, 1d, 7d]
+  menus:
+    - label: Modus
+      items:
+        - { label: Admin, raw: "MODE {chan} +a {nick}" }
+        - { label: De-admin, raw: "MODE {chan} -a {nick}" }
+        - { label: Op, raw: "MODE {chan} +o {nick}" }
+        - { label: Deop, raw: "MODE {chan} -o {nick}" }
+        - { label: Voice, raw: "MODE {chan} +v {nick}" }
+        - { label: Devoice, raw: "MODE {chan} -v {nick}" }
+    - label: Bruker
+      items:
+        - { label: Whois, raw: "WHOIS {nick} {nick}" }
+        - { label: Userip, raw: "USERIP {nick}" }
+        - { label: Check, raw: "CHECK {nick}" }
+        - { label: SAJoin, raw: "SAJOIN {nick} {ask}", ask: "Flytt til kanal" }
+        - { label: SAPart, raw: "SAPART {nick} {chan} :Moved by {me}" }
+        - { label: Sanick, raw: "SANICK {nick} {ask}", ask: "Nytt nick" }
+        - { label: Nicklock, raw: "NICKLOCK {nick} {ask}", ask: "Nytt nick" }
+        - { label: Nickunlock, raw: "NICKUNLOCK {nick}" }
+        - { label: NS sendpass, raw: "PRIVMSG NickServ :SENDPASS {nick}" }
+    - label: Kanal
+      items:
+        - { label: Registrer, raw: "PRIVMSG ChanServ :REGISTER {chan}" }
+        - { label: Chaninfo, raw: "PRIVMSG ChanServ :INFO {chan}" }
+        - { label: Invite only, raw: "MODE {chan} +i" }
+        - { label: Fjern invite only, raw: "MODE {chan} -i" }
+        - { label: Moderert, raw: "MODE {chan} +m" }
+        - { label: Fjern moderert, raw: "MODE {chan} -m" }
+        - { label: Flood 4-3, raw: "MODE {chan} +f 4:3" }
+        - { label: Flood 5-2, raw: "MODE {chan} +f 5:2" }
+        - { label: Fjern flood, raw: "MODE {chan} -f" }
+        - { label: Userlimit 40, raw: "MODE {chan} +l 40" }
+        - { label: Userlimit 80, raw: "MODE {chan} +l 80" }
+        - { label: Fjern userlimit, raw: "MODE {chan} -l" }
+        - { label: Topiclock på, raw: "PRIVMSG ChanServ :SET {chan} TOPICLOCK ON" }
+        - { label: Topiclock av, raw: "PRIVMSG ChanServ :SET {chan} TOPICLOCK OFF" }
+        - { label: Endre topic, raw: "PRIVMSG ChanServ :TOPIC {chan} {ask}", ask: "Ny topic" }
+  gline_reasons:
+    - { label: Swearing, text: "Swearing in {chan}" }
+    - { label: Flooding, text: "Flooding in {chan}" }
+  gline_extra:
+    - { label: Fjern gline, raw: "GLINE -{ask}", ask: "ident@host" }
+    - { label: Liste, raw: "STATS G" }

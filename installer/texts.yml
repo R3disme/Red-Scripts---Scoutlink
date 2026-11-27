@@ -1,0 +1,376 @@
+"no":
+  lang_name: Norsk
+  step_welcome: Velkommen
+  step_client: Klient
+  step_role: Rolle
+  step_settings: Innstillinger
+  step_install: Installer
+  step_guide: Guide
+  back: Tilbake
+  next: Neste
+  install: Installer
+  finish: Ferdig
+  close: Lukk
+  dark: Mørk modus
+  ui_language: Språk
+  welcome_title: Velkommen
+  welcome_text: Dette setter opp ScoutLink-scriptene i IRC-klienten din. Du får en ryddig høyreklikkmeny for å advare, kicke og banne på fire språk, og scriptet holder seg oppdatert selv.
+  this_version: Denne installasjonen er versjon {v}
+  checking: Ser etter nyeste versjon ...
+  newer: Versjon {v} er ute
+  latest: Du har nyeste versjon
+  check_failed: Fikk ikke sjekket nyeste versjon (ingen nett?)
+  use_latest: Bruk {v} i stedet
+  using_latest: Bruker {v} fra GitHub
+  whats_new: Hva er nytt i {v}
+  what_todo: Hva vil du gjøre?
+  act_install: Installer
+  act_install_desc: Legg ScoutLink inn i en IRC-klient
+  act_update: Oppdater eller reparer
+  act_update_desc: Fant ScoutLink {v} - legg inn ny versjon og behold innstillingene
+  act_uninstall: Avinstaller
+  act_uninstall_desc: Fjern ScoutLink fra klienten
+  practice: Øv uten å sende
+  mobile: På mobil? Last ned scoutlink.hex og importer den i HexDroid.
+  open_release: Åpne nedlastingssiden
+  client_title: Velg IRC-klient
+  client_text: Kryss av for klientene du vil bruke. Vi har sjekket oppsettet for deg.
+  none_found: Fant ingen IRC-klient automatisk. Velg mappen manuelt.
+  add_folder: Velg mappe manuelt ...
+  add_folder_title: Velg mappen til mIRC, HexChat eller ZoiteChat
+  not_a_client: Fant verken mirc.ini eller HexChat/ZoiteChat-oppsett i den mappen.
+  pick_one: Velg minst én klient.
+  has_version: har {v}
+  chk_mirc_ok: mIRC {v} - klar
+  chk_mirc_old: mIRC {v} er for gammel for automatiske oppdateringer. Oppdater til 7.56 eller nyere.
+  chk_mirc_unknown: Fant ikke mIRC-versjonen. 7.56 eller nyere trengs for automatiske oppdateringer.
+  chk_mirc_running: mIRC kjører nå. Lukk den før du installerer.
+  chk_py_ok: Python-tillegget er på plass
+  chk_py_missing: Python-tillegget mangler. Det trengs for ScoutLink.
+  chk_py_unknown: Fikk ikke sjekket Python-tillegget. Sørg for at det er installert.
+  chk_py_win: Kjør HexChat/ZoiteChat-installasjonen på nytt og kryss av for Python.
+  copy: Kopier kommando
+  copied: Kopiert!
+  role_title: Hva er rollen din?
+  role_text: Du kan bytte senere under ScoutLink, Innstillinger.
+  chanop: ChanOp
+  chanop_desc: Advar, kick, ban, feil kanal, start en prat og ChanServ
+  ircop: IRCop
+  ircop_desc: Alt over, pluss IRCop-menyen med gline, sajoin og kanalmoduser
+  settings_title: Innstillinger
+  settings_text: Dette beholdes når scriptet oppdateres.
+  default_lang: Språket meldingene og menyen skal bruke
+  autoreply: Autosvar på private meldinger
+  autoreply_desc: Første gang noen sender deg en privat melding, svarer scriptet automatisk.
+  autoreply_text: Tekst for autosvar. En linje per melding. {nick} blir byttet ut med navnet.
+  reset: Tilbakestill til standard
+  run_install: Installerer
+  run_uninstall: Avinstallerer
+  mirc_running: mIRC kjører. Lukk mIRC og trykk Prøv igjen.
+  skipped: Hoppet over {c} fordi mIRC var åpen
+  installed_in: Ferdig i {c}
+  removed_from: Fjernet fra {c}
+  error_in: "Feil i {c}: {e}"
+  done_install: Alt er klart! Start klienten, høyreklikk på et nick og velg ScoutLink.
+  done_uninstall: ScoutLink er fjernet. Start klienten på nytt.
+  failed: Noe gikk galt. Les over og prøv igjen.
+  start_client: Start {c} nå
+  show_guide: Vis guiden
+  guide_title: Slik bruker du ScoutLink
+  guide_pick: Hva vil du gjøre?
+  open_online: Åpne guiden i nettleseren
+  practice_title: Øv uten å sende
+  practice_text: Klikk deg gjennom akkurat som i menyen. Ingenting blir sendt - du ser bare hva som ville skjedd.
+  nick: Nick
+  action: Handling
+  reason: Årsak
+  language: Språk
+  preview: Slik ser det ut i kanalen
+  menu_path: I menyen
+  command: Som kommando
+  you: deg
+  kicked: "{n} ble kastet ut av ChanServ: {r}"
+  banned: ChanServ setter ban på {m} i {t} min
+  pm_to: privat til {n}
+da:
+  lang_name: Dansk
+  step_welcome: Velkommen
+  step_client: Klient
+  step_role: Rolle
+  step_settings: Indstillinger
+  step_install: Installer
+  step_guide: Guide
+  back: Tilbage
+  next: Næste
+  install: Installer
+  finish: Færdig
+  close: Luk
+  dark: Mørk tilstand
+  ui_language: Sprog
+  welcome_title: Velkommen
+  welcome_text: Dette sætter ScoutLink-scripts op i din IRC-klient. Du får en overskuelig højreklikmenu til at advare, kicke og banne på fire sprog, og scriptet holder sig selv opdateret.
+  this_version: Denne installation er version {v}
+  checking: Leder efter nyeste version ...
+  newer: Version {v} er ude
+  latest: Du har nyeste version
+  check_failed: Kunne ikke tjekke nyeste version (intet net?)
+  use_latest: Brug {v} i stedet
+  using_latest: Bruger {v} fra GitHub
+  whats_new: Hvad er nyt i {v}
+  what_todo: Hvad vil du gøre?
+  act_install: Installer
+  act_install_desc: Læg ScoutLink ind i en IRC-klient
+  act_update: Opdater eller reparer
+  act_update_desc: Fandt ScoutLink {v} - læg ny version ind og behold indstillingerne
+  act_uninstall: Afinstaller
+  act_uninstall_desc: Fjern ScoutLink fra klienten
+  practice: Øv uden at sende
+  mobile: På mobil? Hent scoutlink.hex og importer den i HexDroid.
+  open_release: Åbn downloadsiden
+  client_title: Vælg IRC-klient
+  client_text: Sæt kryds ved de klienter du vil bruge. Vi har tjekket opsætningen for dig.
+  none_found: Fandt ingen IRC-klient automatisk. Vælg mappen manuelt.
+  add_folder: Vælg mappe manuelt ...
+  add_folder_title: Vælg mappen til mIRC, HexChat eller ZoiteChat
+  not_a_client: Fandt hverken mirc.ini eller HexChat/ZoiteChat-opsætning i den mappe.
+  pick_one: Vælg mindst én klient.
+  has_version: har {v}
+  chk_mirc_ok: mIRC {v} - klar
+  chk_mirc_old: mIRC {v} er for gammel til automatiske opdateringer. Opdater til 7.56 eller nyere.
+  chk_mirc_unknown: Fandt ikke mIRC-versionen. 7.56 eller nyere kræves til automatiske opdateringer.
+  chk_mirc_running: mIRC kører nu. Luk den før du installerer.
+  chk_py_ok: Python-tilføjelsen er på plads
+  chk_py_missing: Python-tilføjelsen mangler. Den kræves til ScoutLink.
+  chk_py_unknown: Kunne ikke tjekke Python-tilføjelsen. Sørg for at den er installeret.
+  chk_py_win: Kør HexChat/ZoiteChat-installationen igen og sæt kryds ved Python.
+  copy: Kopier kommando
+  copied: Kopieret!
+  role_title: Hvad er din rolle?
+  role_text: Du kan skifte senere under ScoutLink, Indstillinger.
+  chanop: ChanOp
+  chanop_desc: Advar, kick, ban, forkert kanal, start en snak og ChanServ
+  ircop: IRCop
+  ircop_desc: Alt ovenfor plus IRCop-menuen med gline, sajoin og kanaltilstande
+  settings_title: Indstillinger
+  settings_text: Dette beholdes når scriptet opdateres.
+  default_lang: Sproget beskederne og menuen skal bruge
+  autoreply: Autosvar på private beskeder
+  autoreply_desc: Første gang nogen sender dig en privat besked, svarer scriptet automatisk.
+  autoreply_text: Tekst til autosvar. En linje pr. besked. {nick} bliver skiftet ud med navnet.
+  reset: Nulstil til standard
+  run_install: Installerer
+  run_uninstall: Afinstallerer
+  mirc_running: mIRC kører. Luk mIRC og tryk Prøv igen.
+  skipped: Sprang {c} over fordi mIRC var åben
+  installed_in: Færdig i {c}
+  removed_from: Fjernet fra {c}
+  error_in: "Fejl i {c}: {e}"
+  done_install: Alt er klar! Start klienten, højreklik på et nick og vælg ScoutLink.
+  done_uninstall: ScoutLink er fjernet. Genstart klienten.
+  failed: Noget gik galt. Læs ovenfor og prøv igen.
+  start_client: Start {c} nu
+  show_guide: Vis guiden
+  guide_title: Sådan bruger du ScoutLink
+  guide_pick: Hvad vil du gøre?
+  open_online: Åbn guiden i browseren
+  practice_title: Øv uden at sende
+  practice_text: Klik dig igennem ligesom i menuen. Intet bliver sendt - du ser bare hvad der ville ske.
+  nick: Nick
+  action: Handling
+  reason: Årsag
+  language: Sprog
+  preview: Sådan ser det ud i kanalen
+  menu_path: I menuen
+  command: Som kommando
+  you: dig
+  kicked: "{n} blev smidt ud af ChanServ: {r}"
+  banned: ChanServ sætter ban på {m} i {t} min
+  pm_to: privat til {n}
+sv:
+  lang_name: Svenska
+  step_welcome: Välkommen
+  step_client: Klient
+  step_role: Roll
+  step_settings: Inställningar
+  step_install: Installera
+  step_guide: Guide
+  back: Tillbaka
+  next: Nästa
+  install: Installera
+  finish: Klar
+  close: Stäng
+  dark: Mörkt läge
+  ui_language: Språk
+  welcome_title: Välkommen
+  welcome_text: Det här installerar ScoutLink-skripten i din IRC-klient. Du får en tydlig högerklicksmeny för att varna, kicka och banna på fyra språk, och skriptet håller sig uppdaterat själv.
+  this_version: Den här installationen är version {v}
+  checking: Letar efter senaste versionen ...
+  newer: Version {v} finns
+  latest: Du har senaste versionen
+  check_failed: Kunde inte kolla senaste versionen (inget nät?)
+  use_latest: Använd {v} i stället
+  using_latest: Använder {v} från GitHub
+  whats_new: Nyheter i {v}
+  what_todo: Vad vill du göra?
+  act_install: Installera
+  act_install_desc: Lägg in ScoutLink i en IRC-klient
+  act_update: Uppdatera eller reparera
+  act_update_desc: Hittade ScoutLink {v} - lägg in ny version och behåll inställningarna
+  act_uninstall: Avinstallera
+  act_uninstall_desc: Ta bort ScoutLink från klienten
+  practice: Öva utan att skicka
+  mobile: På mobilen? Hämta scoutlink.hex och importera den i HexDroid.
+  open_release: Öppna nedladdningssidan
+  client_title: Välj IRC-klient
+  client_text: Kryssa i klienterna du vill använda. Vi har kollat inställningarna åt dig.
+  none_found: Hittade ingen IRC-klient automatiskt. Välj mappen manuellt.
+  add_folder: Välj mapp manuellt ...
+  add_folder_title: Välj mappen för mIRC, HexChat eller ZoiteChat
+  not_a_client: Hittade varken mirc.ini eller HexChat/ZoiteChat-inställningar i den mappen.
+  pick_one: Välj minst en klient.
+  has_version: har {v}
+  chk_mirc_ok: mIRC {v} - klar
+  chk_mirc_old: mIRC {v} är för gammal för automatiska uppdateringar. Uppdatera till 7.56 eller nyare.
+  chk_mirc_unknown: Hittade inte mIRC-versionen. 7.56 eller nyare krävs för automatiska uppdateringar.
+  chk_mirc_running: mIRC körs nu. Stäng den innan du installerar.
+  chk_py_ok: Python-tillägget finns
+  chk_py_missing: Python-tillägget saknas. Det behövs för ScoutLink.
+  chk_py_unknown: Kunde inte kolla Python-tillägget. Se till att det är installerat.
+  chk_py_win: Kör HexChat/ZoiteChat-installationen igen och kryssa i Python.
+  copy: Kopiera kommando
+  copied: Kopierat!
+  role_title: Vad är din roll?
+  role_text: Du kan byta senare under ScoutLink, Inställningar.
+  chanop: ChanOp
+  chanop_desc: Varna, kick, ban, fel kanal, starta ett samtal och ChanServ
+  ircop: IRCop
+  ircop_desc: Allt ovan, plus IRCop-menyn med gline, sajoin och kanallägen
+  settings_title: Inställningar
+  settings_text: Det här behålls när skriptet uppdateras.
+  default_lang: Språket som meddelanden och menyn ska använda
+  autoreply: Autosvar på privata meddelanden
+  autoreply_desc: Första gången någon skickar ett privat meddelande svarar skriptet automatiskt.
+  autoreply_text: Text för autosvar. En rad per meddelande. {nick} byts ut mot namnet.
+  reset: Återställ till standard
+  run_install: Installerar
+  run_uninstall: Avinstallerar
+  mirc_running: mIRC körs. Stäng mIRC och tryck Försök igen.
+  skipped: Hoppade över {c} eftersom mIRC var öppen
+  installed_in: Klart i {c}
+  removed_from: Borttaget från {c}
+  error_in: "Fel i {c}: {e}"
+  done_install: Allt är klart! Starta klienten, högerklicka på ett nick och välj ScoutLink.
+  done_uninstall: ScoutLink är borttaget. Starta om klienten.
+  failed: Något gick fel. Läs ovan och försök igen.
+  start_client: Starta {c} nu
+  show_guide: Visa guiden
+  guide_title: Så använder du ScoutLink
+  guide_pick: Vad vill du göra?
+  open_online: Öppna guiden i webbläsaren
+  practice_title: Öva utan att skicka
+  practice_text: Klicka dig igenom precis som i menyn. Inget skickas - du ser bara vad som skulle hända.
+  nick: Nick
+  action: Åtgärd
+  reason: Anledning
+  language: Språk
+  preview: Så här ser det ut i kanalen
+  menu_path: I menyn
+  command: Som kommando
+  you: du
+  kicked: "{n} kastades ut av ChanServ: {r}"
+  banned: ChanServ sätter ban på {m} i {t} min
+  pm_to: privat till {n}
+en:
+  lang_name: English
+  step_welcome: Welcome
+  step_client: Client
+  step_role: Role
+  step_settings: Settings
+  step_install: Install
+  step_guide: Guide
+  back: Back
+  next: Next
+  install: Install
+  finish: Finish
+  close: Close
+  dark: Dark mode
+  ui_language: Language
+  welcome_title: Welcome
+  welcome_text: This sets up the ScoutLink scripts in your IRC client. You get a tidy right-click menu to warn, kick and ban in four languages, and the script keeps itself up to date.
+  this_version: This installer is version {v}
+  checking: Checking for the newest version ...
+  newer: Version {v} is out
+  latest: You have the newest version
+  check_failed: Could not check the newest version (offline?)
+  use_latest: Use {v} instead
+  using_latest: Using {v} from GitHub
+  whats_new: What's new in {v}
+  what_todo: What do you want to do?
+  act_install: Install
+  act_install_desc: Add ScoutLink to an IRC client
+  act_update: Update or repair
+  act_update_desc: Found ScoutLink {v} - install the new version and keep your settings
+  act_uninstall: Uninstall
+  act_uninstall_desc: Remove ScoutLink from the client
+  practice: Practise without sending
+  mobile: On your phone? Download scoutlink.hex and import it in HexDroid.
+  open_release: Open the download page
+  client_title: Choose IRC client
+  client_text: Tick the clients you want to use. We have checked the setup for you.
+  none_found: No IRC client was found automatically. Pick the folder yourself.
+  add_folder: Choose folder ...
+  add_folder_title: Choose the mIRC, HexChat or ZoiteChat folder
+  not_a_client: No mirc.ini or HexChat/ZoiteChat setup was found in that folder.
+  pick_one: Choose at least one client.
+  has_version: has {v}
+  chk_mirc_ok: mIRC {v} - ready
+  chk_mirc_old: mIRC {v} is too old for automatic updates. Update to 7.56 or newer.
+  chk_mirc_unknown: Could not find the mIRC version. 7.56 or newer is needed for automatic updates.
+  chk_mirc_running: mIRC is running. Close it before installing.
+  chk_py_ok: The Python plugin is installed
+  chk_py_missing: The Python plugin is missing. ScoutLink needs it.
+  chk_py_unknown: Could not check the Python plugin. Make sure it is installed.
+  chk_py_win: Run the HexChat/ZoiteChat installer again and tick Python.
+  copy: Copy command
+  copied: Copied!
+  role_title: What is your role?
+  role_text: You can change this later under ScoutLink, Settings.
+  chanop: ChanOp
+  chanop_desc: Warn, kick, ban, wrong channel, start a chat and ChanServ
+  ircop: IRCop
+  ircop_desc: Everything above, plus the IRCop menu with gline, sajoin and channel modes
+  settings_title: Settings
+  settings_text: These are kept when the script updates.
+  default_lang: Language for messages and the menu
+  autoreply: Auto reply to private messages
+  autoreply_desc: The first time someone sends you a private message, the script replies automatically.
+  autoreply_text: Auto reply text. One line per message. {nick} is replaced with their name.
+  reset: Reset to default
+  run_install: Installing
+  run_uninstall: Uninstalling
+  mirc_running: mIRC is running. Close mIRC and press Retry.
+  skipped: Skipped {c} because mIRC was open
+  installed_in: Done in {c}
+  removed_from: Removed from {c}
+  error_in: "Error in {c}: {e}"
+  done_install: All set! Start the client, right-click a nick and choose ScoutLink.
+  done_uninstall: ScoutLink has been removed. Restart the client.
+  failed: Something went wrong. Read above and try again.
+  start_client: Start {c} now
+  show_guide: Show the guide
+  guide_title: How to use ScoutLink
+  guide_pick: What do you want to do?
+  open_online: Open the guide in your browser
+  practice_title: Practise without sending
+  practice_text: Click through just like in the menu. Nothing is sent - you only see what would happen.
+  nick: Nick
+  action: Action
+  reason: Reason
+  language: Language
+  preview: This is how it looks in the channel
+  menu_path: In the menu
+  command: As a command
+  you: you
+  kicked: "{n} was kicked by ChanServ: {r}"
+  banned: ChanServ bans {m} for {t} min
+  pm_to: private to {n}

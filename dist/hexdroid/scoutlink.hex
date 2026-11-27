@@ -1,0 +1,785 @@
+; NO: Laget fra scripts.yaml av tools/build.py. Endre YAML-filen, ikke denne filen.
+; SV: Skapad från scripts.yaml av tools/build.py. Ändra YAML-filen, inte den här filen.
+; DA: Lavet ud fra scripts.yaml af tools/build.py. Ret YAML-filen, ikke denne fil.
+; EN: Generated from scripts.yaml by tools/build.py. Edit the YAML, not this file.
+; NO: Innstillinger: %sl_lang = språk, %sl_ircop = IRCop-panel (1 = på), %sl_autoreply = autosvar (1 = på)
+; SV: Inställningar: %sl_lang = språk, %sl_ircop = IRCop-panel (1 = på), %sl_autoreply = autosvar (1 = på)
+; DA: Indstillinger: %sl_lang = sprog, %sl_ircop = IRCop-panel (1 = til), %sl_autoreply = autosvar (1 = til)
+; EN: Settings: %sl_lang = language, %sl_ircop = IRCop panel (1 = on), %sl_autoreply = auto reply (1 = on)
+on LOAD {
+  set %sl_lang no
+  set %sl_ircop 0
+  set %sl_autoreply 1
+  set %sl_version 0.0.1
+  set %sl_m $map()
+  set %sl_wpm $map()
+  set %sl_pk $map()
+  set %sl_pc $map()
+  set %sl_pt $map()
+  set %sl_seen $map()
+  set %sl_ex $map()
+  set %sl_mode w
+  set %sl_modename Advar
+  setat %sl_m w.swear.da @@NICK@@ - Vær venlig at lade være med at bande. ( Læs vores regler på www.scoutlink.net/rules )
+  setat %sl_m k.swear.da Det er ikke tilladt at bande på ScoutLink! ( Læs vores regler på www.scoutlink.net/rules )
+  setat %sl_m b.swear.da Det er ikke tilladt at bande på ScoutLink! ( For mere information, se www.scoutlink.net/banned )
+  setat %sl_m w.swear.no @@NICK@@ - Vær så snill og IKKE bann! ( Les reglene våre på www.scoutlink.net/rules )
+  setat %sl_m k.swear.no Stygt språk er ikke tillatt i kanalen! ( Les reglene våre på www.scoutlink.net/rules )
+  setat %sl_m b.swear.no Stygt språk er ikke tillatt i kanalen! ( For mer informasjon, se www.scoutlink.net/banned )
+  setat %sl_m w.swear.sv @@NICK@@ - Svär inte här. ( Läs reglerna på www.scoutlink.net/rules )
+  setat %sl_m k.swear.sv Det är inte tillåtet att svära på ScoutLink! ( Läs reglerna på www.scoutlink.net/rules )
+  setat %sl_m b.swear.sv Det är inte tillåtet att svära på ScoutLink! ( För mer information, se www.scoutlink.net/banned )
+  setat %sl_m w.swear.en @@NICK@@ - Please do NOT swear in here. ( Read our rules at www.scoutlink.net/rules )
+  setat %sl_m k.swear.en No swearing allowed on ScoutLink! ( Read our rules at www.scoutlink.net/rules )
+  setat %sl_m b.swear.en No swearing allowed on ScoutLink! ( For more information go to www.scoutlink.net/banned )
+  setat %sl_m w.spam.da @@NICK@@ - Vær venlig ikke at floode. ( Læs vores regler på www.scoutlink.net/rules )
+  setat %sl_m k.spam.da Vær venlig ikke at floode kanalen. ( Læs vores regler på www.scoutlink.net/rules )
+  setat %sl_m b.spam.da Vær venlig ikke at floode kanalen. ( For mere information, se www.scoutlink.net/banned )
+  setat %sl_m w.spam.no @@NICK@@ - Ikke flood kanalen! (ikke send masse unødvendige meldinger) ( Les reglene våre på www.scoutlink.net/rules )
+  setat %sl_m k.spam.no Ikke flood kanalen! ( Les reglene våre på www.scoutlink.net/rules )
+  setat %sl_m b.spam.no Ikke flood kanalen! ( For mer informasjon, se www.scoutlink.net/banned )
+  setat %sl_m w.spam.sv @@NICK@@ - Översvämma inte kanalen med skräp och struntprat. ( Läs reglerna på www.scoutlink.net/rules )
+  setat %sl_m k.spam.sv Översvämma inte kanalen med skräp och struntprat. ( Läs reglerna på www.scoutlink.net/rules )
+  setat %sl_m b.spam.sv Översvämma inte kanalen med skräp och struntprat. ( För mer information, se www.scoutlink.net/banned )
+  setat %sl_m w.spam.en @@NICK@@ - Please don't flood the channel with rubbish. ( Read our rules at www.scoutlink.net/rules )
+  setat %sl_m k.spam.en Please don't flood the channel with rubbish. ( Read our rules at www.scoutlink.net/rules )
+  setat %sl_m b.spam.en Please don't flood the channel with rubbish. ( For more information go to www.scoutlink.net/banned )
+  setat %sl_m w.caps.da @@NICK@@ - Brug ikke store bogstaver! - det er som at RÅBE! ( Læs vores regler på www.scoutlink.net/rules )
+  setat %sl_m k.caps.da Brug ikke store bogstaver - det er som at RÅBE! ( Læs vores regler på www.scoutlink.net/rules )
+  setat %sl_m b.caps.da Brug ikke store bogstaver - det er som at RÅBE! ( For mere information, se www.scoutlink.net/banned )
+  setat %sl_m w.caps.no @@NICK@@ - Ikke bruk store bokstaver - det regnes som ROPING! ( Les reglene våre på www.scoutlink.net/rules )
+  setat %sl_m k.caps.no Ikke bruk store bokstaver! Det regnes som ROPING! ( Les reglene våre på www.scoutlink.net/rules )
+  setat %sl_m b.caps.no Ikke bruk store bokstaver! Det regnes som ROPING! ( For mer informasjon, se www.scoutlink.net/banned )
+  setat %sl_m w.caps.sv @@NICK@@ - Använd inte stora bokstäver - det räknas som att skrika och det gör ont i öronen! ( Läs reglerna på www.scoutlink.net/rules )
+  setat %sl_m k.caps.sv Använd inte stora bokstäver - det räknas som att SKRIKA! ( Läs reglerna på www.scoutlink.net/rules )
+  setat %sl_m b.caps.sv Använd inte stora bokstäver - det räknas som att SKRIKA! ( För mer information, se www.scoutlink.net/banned )
+  setat %sl_m w.caps.en @@NICK@@ - Please don't use capital letters - it counts as SHOUTING and it hurts our ears! ( Read our rules at www.scoutlink.net/rules )
+  setat %sl_m k.caps.en Don't use capital letters - it counts as SHOUTING! ( Read our rules at www.scoutlink.net/rules )
+  setat %sl_m b.caps.en Don't use capital letters - it counts as SHOUTING! ( For more information go to www.scoutlink.net/banned )
+  setat %sl_m w.date.da @@NICK@@ - ScoutLink er en spejderchat - IKKE et sted at finde en kæreste. ( Læs vores regler på www.scoutlink.net/rules )
+  setat %sl_m k.date.da ScoutLink er en spejderchat - IKKE en datingside. ( Læs vores regler på www.scoutlink.net/rules )
+  setat %sl_m b.date.da ScoutLink er en spejderchat - IKKE en datingside. ( For mere information, se www.scoutlink.net/banned )
+  setat %sl_m w.date.no @@NICK@@ - ScoutLink er en speiderchat - IKKE et sted for å finne kjæreste. ( Les reglene våre på www.scoutlink.net/rules )
+  setat %sl_m k.date.no ScoutLink er en speiderchat - IKKE et sted for å finne kjæreste. ( Les reglene våre på www.scoutlink.net/rules )
+  setat %sl_m b.date.no ScoutLink er en speiderchat - IKKE et sted for å finne kjæreste. ( For mer informasjon, se www.scoutlink.net/banned )
+  setat %sl_m w.date.sv @@NICK@@ - ScoutLink är en scoutchatt - INTE ett ställe att dejta på! ( Läs reglerna på www.scoutlink.net/rules )
+  setat %sl_m k.date.sv ScoutLink är en scoutchatt - INTE ett ställe att dejta på! ( Läs reglerna på www.scoutlink.net/rules )
+  setat %sl_m b.date.sv ScoutLink är en scoutchatt - INTE ett ställe att dejta på! ( För mer information, se www.scoutlink.net/banned )
+  setat %sl_m w.date.en @@NICK@@ - ScoutLink is a scout chat - NOT a dating service. ( Read our rules at www.scoutlink.net/rules )
+  setat %sl_m k.date.en ScoutLink is a scout chat - NOT a dating service. ( Read our rules at www.scoutlink.net/rules )
+  setat %sl_m b.date.en ScoutLink is a scout chat - NOT a dating service. ( For more information go to www.scoutlink.net/banned )
+  setat %sl_wpm nick 1
+  setat %sl_m w.nick.da Dit nick er upassende for ScoutLink. Skift det med kommandoen /nick nytnick, hvor du erstatter nytnick med dit NYE nick. ( Læs vores regler på www.scoutlink.net/rules )
+  setat %sl_m k.nick.da Dit nick er upassende for ScoutLink. Skift det venligst! ( Læs vores regler på www.scoutlink.net/rules )
+  setat %sl_m b.nick.da Dit nick er upassende for ScoutLink. Skift det venligst! ( For mere information, se www.scoutlink.net/banned )
+  setat %sl_m w.nick.no Nicket ditt er upassende for ScoutLink. Bytt det med kommandoen /nick nyttnick, der du bytter ut nyttnick med det NYE nicket ditt. ( Les reglene våre på www.scoutlink.net/rules )
+  setat %sl_m k.nick.no Nicket ditt er upassende. Vennligst bytt det! ( Les reglene våre på www.scoutlink.net/rules )
+  setat %sl_m b.nick.no Nicket ditt er upassende. Vennligst bytt det! ( For mer informasjon, se www.scoutlink.net/banned )
+  setat %sl_m w.nick.sv Ditt nick är olämpligt för ScoutLink. Byt det med kommandot /nick nyttnick, där du byter ut nyttnick mot ditt NYA nick. ( Läs reglerna på www.scoutlink.net/rules )
+  setat %sl_m k.nick.sv Ditt nick är olämpligt för ScoutLink. Byt det, tack! ( Läs reglerna på www.scoutlink.net/rules )
+  setat %sl_m b.nick.sv Ditt nick är olämpligt för ScoutLink. Byt det, tack! ( För mer information, se www.scoutlink.net/banned )
+  setat %sl_m w.nick.en Your nick is not suitable for ScoutLink. Please change it with the command /nick newnick, replacing newnick with your NEW nick. ( Read our rules at www.scoutlink.net/rules )
+  setat %sl_m k.nick.en Your nick is not suitable for ScoutLink. Please change it! ( Read our rules at www.scoutlink.net/rules )
+  setat %sl_m b.nick.en Your nick is not suitable for ScoutLink. Please change it! ( For more information go to www.scoutlink.net/banned )
+  setat %sl_m cs.eng @@NICK@@ - If you want to write in English, please /part @@CHAN@@ and /join #english
+  setat %sl_m ck.eng If you want to write in English, please /join #english
+  setat %sl_m cs.esp @@NICK@@ - Si quieres hablar en español, escribe /part @@CHAN@@ y /join #espanol
+  setat %sl_m ck.esp Si quieres hablar en español, escribe /join #espanol
+  setat %sl_m cs.fra @@NICK@@ - Pour parler en français, tapez /part @@CHAN@@ puis /join #francais. Merci !
+  setat %sl_m ck.fra Pour parler en français, tapez /join #francais. Merci !
+  setat %sl_m cs.deu @@NICK@@ - Wenn du Deutsch schreiben möchtest, tippe bitte /part @@CHAN@@ und /join #deutsch
+  setat %sl_m ck.deu Wenn du Deutsch schreiben möchtest, tippe bitte /join #deutsch
+  setat %sl_m cs.por @@NICK@@ - Se você quer falar português, por favor digite /part @@CHAN@@ e /join #portuguese
+  setat %sl_m ck.por Se você quer falar português, por favor digite /join #portuguese
+  setat %sl_m cs.ita @@NICK@@ - Se vuoi parlare italiano, scrivi /part @@CHAN@@ e /join #italiano
+  setat %sl_m ck.ita Se vuoi parlare italiano, scrivi /join #italiano
+  setat %sl_m cs.scada @@NICK@@ - Hvis du vil skrive på dansk, så skriv /part @@CHAN@@ og /join #scandinavia
+  setat %sl_m ck.scada Hvis du vil skrive på dansk, så skriv /join #scandinavia
+  setat %sl_m cs.scano @@NICK@@ - Hvis du vil skrive på norsk, vennligst skriv /part @@CHAN@@ og /join #scandinavia
+  setat %sl_m ck.scano Hvis du vil skrive på norsk, vennligst skriv /join #scandinavia
+  setat %sl_m cs.scasv @@NICK@@ - Om du vill prata svenska, vänligen skriv /part @@CHAN@@ och /join #scandinavia
+  setat %sl_m ck.scasv Om du vill prata svenska, vänligen skriv /join #scandinavia
+  setat %sl_m cs.chi @@NICK@@ - 如果你想说中文，请输入 /part @@CHAN@@ 然后 /join #chinese
+  setat %sl_m ck.chi 如果你想说中文，请输入 /join #chinese
+  setat %sl_m cs.dut @@NICK@@ - Als je Nederlands wilt praten, typ /part @@CHAN@@ en /join #dutch
+  setat %sl_m ck.dut Als je Nederlands wilt praten, typ /join #dutch
+  setat %sl_m cs.int @@NICK@@ - The only languages allowed in @@CHAN@@ are Norwegian, Danish and Swedish. To chat in another language, please /part @@CHAN@@ and /join #international
+  setat %sl_m ck.int The only languages allowed in @@CHAN@@ are Norwegian, Danish and Swedish. To chat in another language, please /join #international
+  setat %sl_m st.da.1 @@NICK@@, hvad synes du er den sjoveste spejderaktivitet?
+  setat %sl_m st.da.2 @@NICK@@, hvornår var du sidst på spejdertur? :)
+  setat %sl_m st.da.3 @@NICK@@, hvad er din yndlingsmad?
+  setat %sl_m st.da.4 @@NICK@@, hvad er det bedste du har lavet over bål?
+  setat %sl_m st.da.5 @@NICK@@, hvilket aktivitetsmærke er dit yndlingsmærke?
+  setat %sl_m st.da.6 @@NICK@@, hvilken leg er din yndlingsleg til spejder?
+  setat %sl_m st.da.7 @@NICK@@, hvad vil du arbejde med, når du bliver stor?
+  setat %sl_m st.da.8 @@NICK@@, har du været på spejderlejr? Hvad er det bedste ved at være på lejr?
+  setat %sl_m end.rules.da Læs vores regler på www.scoutlink.net/rules
+  setat %sl_m end.ban.da For mere information, se www.scoutlink.net/banned
+  setat %sl_m st.no.1 @@NICK@@, hva synes du er den aller artigste speideraktiviteten?
+  setat %sl_m st.no.2 @@NICK@@, når var du sist på speidertur? :)
+  setat %sl_m st.no.3 @@NICK@@, hva er din favorittmat?
+  setat %sl_m st.no.4 @@NICK@@, hva er det beste du har laget på bål?
+  setat %sl_m st.no.5 @@NICK@@, hvilket aktivitetsmerke er ditt favorittmerke?
+  setat %sl_m st.no.6 @@NICK@@, hvilken lek er din favorittlek i speideren?
+  setat %sl_m st.no.7 @@NICK@@, hva har du lyst til å jobbe med når du blir stor?
+  setat %sl_m st.no.8 @@NICK@@, har du vært på speiderleir? Hva er det beste med å være på leir?
+  setat %sl_m end.rules.no Les reglene våre på www.scoutlink.net/rules
+  setat %sl_m end.ban.no For mer informasjon, se www.scoutlink.net/banned
+  setat %sl_m st.sv.1 @@NICK@@, vad tycker du är den roligaste scoutaktiviteten?
+  setat %sl_m st.sv.2 @@NICK@@, när var du senast på hajk? :)
+  setat %sl_m st.sv.3 @@NICK@@, vad är din favoritmat?
+  setat %sl_m st.sv.4 @@NICK@@, vad är det godaste du har lagat över lägereld?
+  setat %sl_m st.sv.5 @@NICK@@, vilket aktivitetsmärke är ditt favoritmärke?
+  setat %sl_m st.sv.6 @@NICK@@, vilken lek är din favoritlek på scouterna?
+  setat %sl_m st.sv.7 @@NICK@@, vad vill du jobba med när du blir stor?
+  setat %sl_m st.sv.8 @@NICK@@, har du varit på scoutläger? Vad är det bästa med att vara på läger?
+  setat %sl_m end.rules.sv Läs reglerna på www.scoutlink.net/rules
+  setat %sl_m end.ban.sv För mer information, se www.scoutlink.net/banned
+  setat %sl_m st.en.1 @@NICK@@, what is your favourite Scouting activity?
+  setat %sl_m st.en.2 @@NICK@@, when did you last go camping? :)
+  setat %sl_m st.en.3 @@NICK@@, what is your favourite food?
+  setat %sl_m st.en.4 @@NICK@@, what is your favourite Scout badge?
+  setat %sl_m st.en.5 @@NICK@@, what is your favourite game to play at Scouts?
+  setat %sl_m st.en.6 @@NICK@@, what job do you want to do when you're older?
+  setat %sl_m end.rules.en Read our rules at www.scoutlink.net/rules
+  setat %sl_m end.ban.en For more information go to www.scoutlink.net/banned
+  setat %sl_m ir.0 MODE @@CHAN@@ +a @@NICK@@
+  setat %sl_m ir.1 MODE @@CHAN@@ -a @@NICK@@
+  setat %sl_m ir.2 MODE @@CHAN@@ +o @@NICK@@
+  setat %sl_m ir.3 MODE @@CHAN@@ -o @@NICK@@
+  setat %sl_m ir.4 MODE @@CHAN@@ +v @@NICK@@
+  setat %sl_m ir.5 MODE @@CHAN@@ -v @@NICK@@
+  setat %sl_m ir.6 WHOIS @@NICK@@ @@NICK@@
+  setat %sl_m ir.7 USERIP @@NICK@@
+  setat %sl_m ir.8 CHECK @@NICK@@
+  setat %sl_m ir.10 SAPART @@NICK@@ @@CHAN@@ :Moved by @@ME@@
+  setat %sl_m ir.13 NICKUNLOCK @@NICK@@
+  setat %sl_m ir.14 PRIVMSG NickServ :SENDPASS @@NICK@@
+  setat %sl_m ir.15 PRIVMSG ChanServ :REGISTER @@CHAN@@
+  setat %sl_m ir.16 PRIVMSG ChanServ :INFO @@CHAN@@
+  setat %sl_m ir.17 MODE @@CHAN@@ +i
+  setat %sl_m ir.18 MODE @@CHAN@@ -i
+  setat %sl_m ir.19 MODE @@CHAN@@ +m
+  setat %sl_m ir.20 MODE @@CHAN@@ -m
+  setat %sl_m ir.21 MODE @@CHAN@@ +f 4:3
+  setat %sl_m ir.22 MODE @@CHAN@@ +f 5:2
+  setat %sl_m ir.23 MODE @@CHAN@@ -f
+  setat %sl_m ir.24 MODE @@CHAN@@ +l 40
+  setat %sl_m ir.25 MODE @@CHAN@@ +l 80
+  setat %sl_m ir.26 MODE @@CHAN@@ -l
+  setat %sl_m ir.27 PRIVMSG ChanServ :SET @@CHAN@@ TOPICLOCK ON
+  setat %sl_m ir.28 PRIVMSG ChanServ :SET @@CHAN@@ TOPICLOCK OFF
+  setat %sl_m ir.30 GLINE @@UI@@ 1h :Swearing in @@CHAN@@
+  setat %sl_m irm.30 1
+  setat %sl_m ir.31 GLINE @@UI@@ 1d :Swearing in @@CHAN@@
+  setat %sl_m irm.31 1
+  setat %sl_m ir.32 GLINE @@UI@@ 7d :Swearing in @@CHAN@@
+  setat %sl_m irm.32 1
+  setat %sl_m ir.33 GLINE @@UI@@ 1h :Flooding in @@CHAN@@
+  setat %sl_m irm.33 1
+  setat %sl_m ir.34 GLINE @@UI@@ 1d :Flooding in @@CHAN@@
+  setat %sl_m irm.34 1
+  setat %sl_m ir.35 GLINE @@UI@@ 7d :Flooding in @@CHAN@@
+  setat %sl_m irm.35 1
+  setat %sl_m ir.39 GLINE @@UH@@ 1h :Swearing in @@CHAN@@
+  setat %sl_m irm.39 1
+  setat %sl_m ir.40 GLINE @@UH@@ 1d :Swearing in @@CHAN@@
+  setat %sl_m irm.40 1
+  setat %sl_m ir.41 GLINE @@UH@@ 7d :Swearing in @@CHAN@@
+  setat %sl_m irm.41 1
+  setat %sl_m ir.42 GLINE @@UH@@ 1h :Flooding in @@CHAN@@
+  setat %sl_m irm.42 1
+  setat %sl_m ir.43 GLINE @@UH@@ 1d :Flooding in @@CHAN@@
+  setat %sl_m irm.43 1
+  setat %sl_m ir.44 GLINE @@UH@@ 7d :Flooding in @@CHAN@@
+  setat %sl_m irm.44 1
+  setat %sl_m ir.49 STATS G
+  setat %sl_ex chanserv 1
+  setat %sl_ex nickserv 1
+  setat %sl_ex memoserv 1
+  setat %sl_ex operserv 1
+  setat %sl_ex botserv 1
+  setat %sl_ex hostserv 1
+  setat %sl_ex global 1
+  sidebar add scoutlink sl_open ScoutLink
+  timer 30000 sl_updcheck
+}
+
+alias sl_fill {
+  set %sl_t $replace($replace($replace(%sl_t, @@NICK@@, $1), @@CHAN@@, $2), @@ME@@, $me)
+}
+
+alias sl_act {
+  set -l %k $1
+  set -l %key $2
+  set -l %n $3
+  set -l %c $4
+  if (!%n || !%c) { toast ScoutLink: mangler nick eller kanal | return }
+  if (%key == -) { set %sl_t $5- } else { set %sl_t $get(%sl_m, %key) }
+  sl_fill %n %c
+  if (%k == say) { msg %c %sl_t }
+  elseif (%k == pm) { msg %n %sl_t }
+  elseif (%k == kick) { raw PRIVMSG ChanServ :KICK %c %n %sl_t }
+  elseif (%k == cs) { raw PRIVMSG ChanServ :%key %c %n }
+  elseif (%k == raw) { raw %sl_t }
+  else {
+    set -l %lk $lower(%n)
+    setat %sl_pk %lk %k
+    setat %sl_pc %lk %c
+    setat %sl_pt %lk %sl_t
+    raw USERHOST %n
+  }
+}
+
+on NUMERIC {
+  if ($code != 302) { return }
+  set -l %nk $re_group($text, "([^\s:=*]+)\*?=[+-]([^\s@]+)@(\S+)", 1)
+  if (!%nk) { return }
+  set -l %lk $lower(%nk)
+  set -l %pk $get(%sl_pk, %lk)
+  if (!%pk) { return }
+  set -l %u $re_group($text, "([^\s:=*]+)\*?=[+-]([^\s@]+)@(\S+)", 2)
+  set -l %h $re_group($text, "([^\s:=*]+)\*?=[+-]([^\s@]+)@(\S+)", 3)
+  set -l %c $get(%sl_pc, %lk)
+  set -l %t $get(%sl_pt, %lk)
+  setat %sl_pk %lk 0
+  if (%pk == kbi || %pk == kbh) {
+    if (%pk == kbi) { set -l %mask *!%u@%h } else { set -l %mask *!*@%h }
+    raw MODE %c +b %mask
+    raw PRIVMSG ChanServ :KICK %c %nk %t
+    timer 600000 sl_unban %c %mask
+  }
+  else {
+    set -l %t $replace(%t, @@MI@@, *!%u@%h)
+    set -l %t $replace(%t, @@MH@@, *!*@%h)
+    set -l %t $replace(%t, @@UI@@, %u@%h)
+    set -l %t $replace(%t, @@UH@@, *@%h)
+    raw %t
+  }
+  halt
+}
+
+on SIGNAL:sl_unban { raw MODE $1 -b $2 }
+
+on SIGNAL:sl_updcheck {
+  http.get https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/version.txt sl_updgot
+  timer 86400000 sl_updcheck
+}
+
+on SIGNAL:sl_updgot {
+  if ($httpok != true) { return }
+  set -l %new $split($replace($trim($httpbody), v, ), .)
+  set -l %old $split(%sl_version, .)
+  set -l %i 0
+  while (%i < 3) {
+    if ($get(%new, %i) > $get(%old, %i)) {
+      toast ScoutLink: ny versjon er klar
+      echo -s ScoutLink $trim($httpbody) er klar. Last ned https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/scoutlink.hex og importer den i Scripts.
+      return
+    }
+    if ($get(%new, %i) < $get(%old, %i)) { return }
+    inc %i
+  }
+}
+
+alias wsweard { sl_act say w.swear.da $1 $chan }
+alias ksweard { sl_act kick k.swear.da $1 $chan }
+alias kbsweard { sl_act kbi b.swear.da $1 $chan }
+alias kbhsweard { sl_act kbh b.swear.da $1 $chan }
+alias wspamd { sl_act say w.spam.da $1 $chan }
+alias kspamd { sl_act kick k.spam.da $1 $chan }
+alias kbspamd { sl_act kbi b.spam.da $1 $chan }
+alias kbhspamd { sl_act kbh b.spam.da $1 $chan }
+alias wcapsd { sl_act say w.caps.da $1 $chan }
+alias kcapsd { sl_act kick k.caps.da $1 $chan }
+alias kbcapsd { sl_act kbi b.caps.da $1 $chan }
+alias kbhcapsd { sl_act kbh b.caps.da $1 $chan }
+alias wdated { sl_act say w.date.da $1 $chan }
+alias kdated { sl_act kick k.date.da $1 $chan }
+alias kbdated { sl_act kbi b.date.da $1 $chan }
+alias kbhdated { sl_act kbh b.date.da $1 $chan }
+alias wnickd { sl_act pm w.nick.da $1 $chan }
+alias knickd { sl_act kick k.nick.da $1 $chan }
+alias kbnickd { sl_act kbi b.nick.da $1 $chan }
+alias kbhnickd { sl_act kbh b.nick.da $1 $chan }
+alias wod { sl_act say - $1 $chan $1 - $2- ( $get(%sl_m, end.rules.da) ) }
+alias kod { sl_act kick - $1 $chan $2- ( $get(%sl_m, end.rules.da) ) }
+alias kbod { sl_act kbi - $1 $chan $2- ( $get(%sl_m, end.ban.da) ) }
+alias kbhod { sl_act kbh - $1 $chan $2- ( $get(%sl_m, end.ban.da) ) }
+alias wswearn { sl_act say w.swear.no $1 $chan }
+alias kswearn { sl_act kick k.swear.no $1 $chan }
+alias kbswearn { sl_act kbi b.swear.no $1 $chan }
+alias kbhswearn { sl_act kbh b.swear.no $1 $chan }
+alias wspamn { sl_act say w.spam.no $1 $chan }
+alias kspamn { sl_act kick k.spam.no $1 $chan }
+alias kbspamn { sl_act kbi b.spam.no $1 $chan }
+alias kbhspamn { sl_act kbh b.spam.no $1 $chan }
+alias wcapsn { sl_act say w.caps.no $1 $chan }
+alias kcapsn { sl_act kick k.caps.no $1 $chan }
+alias kbcapsn { sl_act kbi b.caps.no $1 $chan }
+alias kbhcapsn { sl_act kbh b.caps.no $1 $chan }
+alias wdaten { sl_act say w.date.no $1 $chan }
+alias kdaten { sl_act kick k.date.no $1 $chan }
+alias kbdaten { sl_act kbi b.date.no $1 $chan }
+alias kbhdaten { sl_act kbh b.date.no $1 $chan }
+alias wnickn { sl_act pm w.nick.no $1 $chan }
+alias knickn { sl_act kick k.nick.no $1 $chan }
+alias kbnickn { sl_act kbi b.nick.no $1 $chan }
+alias kbhnickn { sl_act kbh b.nick.no $1 $chan }
+alias won { sl_act say - $1 $chan $1 - $2- ( $get(%sl_m, end.rules.no) ) }
+alias kon { sl_act kick - $1 $chan $2- ( $get(%sl_m, end.rules.no) ) }
+alias kbon { sl_act kbi - $1 $chan $2- ( $get(%sl_m, end.ban.no) ) }
+alias kbhon { sl_act kbh - $1 $chan $2- ( $get(%sl_m, end.ban.no) ) }
+alias wswears { sl_act say w.swear.sv $1 $chan }
+alias kswears { sl_act kick k.swear.sv $1 $chan }
+alias kbswears { sl_act kbi b.swear.sv $1 $chan }
+alias kbhswears { sl_act kbh b.swear.sv $1 $chan }
+alias wspams { sl_act say w.spam.sv $1 $chan }
+alias kspams { sl_act kick k.spam.sv $1 $chan }
+alias kbspams { sl_act kbi b.spam.sv $1 $chan }
+alias kbhspams { sl_act kbh b.spam.sv $1 $chan }
+alias wcapss { sl_act say w.caps.sv $1 $chan }
+alias kcapss { sl_act kick k.caps.sv $1 $chan }
+alias kbcapss { sl_act kbi b.caps.sv $1 $chan }
+alias kbhcapss { sl_act kbh b.caps.sv $1 $chan }
+alias wdates { sl_act say w.date.sv $1 $chan }
+alias kdates { sl_act kick k.date.sv $1 $chan }
+alias kbdates { sl_act kbi b.date.sv $1 $chan }
+alias kbhdates { sl_act kbh b.date.sv $1 $chan }
+alias wnicks { sl_act pm w.nick.sv $1 $chan }
+alias knicks { sl_act kick k.nick.sv $1 $chan }
+alias kbnicks { sl_act kbi b.nick.sv $1 $chan }
+alias kbhnicks { sl_act kbh b.nick.sv $1 $chan }
+alias wos { sl_act say - $1 $chan $1 - $2- ( $get(%sl_m, end.rules.sv) ) }
+alias kos { sl_act kick - $1 $chan $2- ( $get(%sl_m, end.rules.sv) ) }
+alias kbos { sl_act kbi - $1 $chan $2- ( $get(%sl_m, end.ban.sv) ) }
+alias kbhos { sl_act kbh - $1 $chan $2- ( $get(%sl_m, end.ban.sv) ) }
+alias wsweare { sl_act say w.swear.en $1 $chan }
+alias ksweare { sl_act kick k.swear.en $1 $chan }
+alias kbsweare { sl_act kbi b.swear.en $1 $chan }
+alias kbhsweare { sl_act kbh b.swear.en $1 $chan }
+alias wspame { sl_act say w.spam.en $1 $chan }
+alias kspame { sl_act kick k.spam.en $1 $chan }
+alias kbspame { sl_act kbi b.spam.en $1 $chan }
+alias kbhspame { sl_act kbh b.spam.en $1 $chan }
+alias wcapse { sl_act say w.caps.en $1 $chan }
+alias kcapse { sl_act kick k.caps.en $1 $chan }
+alias kbcapse { sl_act kbi b.caps.en $1 $chan }
+alias kbhcapse { sl_act kbh b.caps.en $1 $chan }
+alias wdatee { sl_act say w.date.en $1 $chan }
+alias kdatee { sl_act kick k.date.en $1 $chan }
+alias kbdatee { sl_act kbi b.date.en $1 $chan }
+alias kbhdatee { sl_act kbh b.date.en $1 $chan }
+alias wnicke { sl_act pm w.nick.en $1 $chan }
+alias knicke { sl_act kick k.nick.en $1 $chan }
+alias kbnicke { sl_act kbi b.nick.en $1 $chan }
+alias kbhnicke { sl_act kbh b.nick.en $1 $chan }
+alias woe { sl_act say - $1 $chan $1 - $2- ( $get(%sl_m, end.rules.en) ) }
+alias koe { sl_act kick - $1 $chan $2- ( $get(%sl_m, end.rules.en) ) }
+alias kboe { sl_act kbi - $1 $chan $2- ( $get(%sl_m, end.ban.en) ) }
+alias kbhoe { sl_act kbh - $1 $chan $2- ( $get(%sl_m, end.ban.en) ) }
+alias wceng { sl_act say cs.eng $1 $chan }
+alias kceng { sl_act kick ck.eng $1 $chan }
+alias wcesp { sl_act say cs.esp $1 $chan }
+alias kcesp { sl_act kick ck.esp $1 $chan }
+alias wcfra { sl_act say cs.fra $1 $chan }
+alias kcfra { sl_act kick ck.fra $1 $chan }
+alias wcdeu { sl_act say cs.deu $1 $chan }
+alias kcdeu { sl_act kick ck.deu $1 $chan }
+alias wcpor { sl_act say cs.por $1 $chan }
+alias kcpor { sl_act kick ck.por $1 $chan }
+alias wcita { sl_act say cs.ita $1 $chan }
+alias kcita { sl_act kick ck.ita $1 $chan }
+alias wcscada { sl_act say cs.scada $1 $chan }
+alias kcscada { sl_act kick ck.scada $1 $chan }
+alias wcscano { sl_act say cs.scano $1 $chan }
+alias kcscano { sl_act kick ck.scano $1 $chan }
+alias wcscasv { sl_act say cs.scasv $1 $chan }
+alias kcscasv { sl_act kick ck.scasv $1 $chan }
+alias wcchi { sl_act say cs.chi $1 $chan }
+alias kcchi { sl_act kick ck.chi $1 $chan }
+alias wcdut { sl_act say cs.dut $1 $chan }
+alias kcdut { sl_act kick ck.dut $1 $chan }
+alias wcint { sl_act say cs.int $1 $chan }
+alias kcint { sl_act kick ck.int $1 $chan }
+alias rules { me reminds people to read the ScoutLink rules at https://scoutlink.net/rules }
+alias regler { msg $chan Husk å lese ScoutLink-reglene på https://scoutlink.net/rules }
+alias safety { msg $chan Please remember to read the safety info at https://www.scoutlink.net/safety/ }
+alias sikkerhet { msg $chan Husk å lese sikkerhetsinformasjonen på https://www.scoutlink.net/safety/ }
+
+alias sl {
+  if (!$1) { toast Bruk: /sl nick | return }
+  if ($1 == update) { signal sl_updcheck | return }
+  set %sl_nick $1
+  set %sl_chan $chan
+  sl_draw
+}
+
+alias sl_open {
+  if (!%sl_nick) { toast Skriv /sl nick i en kanal først | return }
+  sl_draw
+}
+
+alias sl_setlang { set %sl_lang $1 | sl_draw }
+alias sl_setmode { set %sl_mode $1 | set %sl_modename $2- | sl_draw }
+
+alias sl_reason {
+  set -l %r $1
+  if (%sl_mode == w) {
+    set -l %k say
+    if ($get(%sl_wpm, %r)) { set -l %k pm }
+    sl_act %k w.%r.%sl_lang %sl_nick %sl_chan
+  }
+  elseif (%sl_mode == k) { sl_act kick k.%r.%sl_lang %sl_nick %sl_chan }
+  elseif (%sl_mode == bi) { sl_act kbi b.%r.%sl_lang %sl_nick %sl_chan }
+  else { sl_act kbh b.%r.%sl_lang %sl_nick %sl_chan }
+  toast Sendt
+}
+
+alias sl_wc {
+  if (%sl_mode == w) { sl_act say cs.$1 %sl_nick %sl_chan } else { sl_act kick ck.$1 %sl_nick %sl_chan }
+  toast Sendt
+}
+
+alias sl_start { sl_act say st.%sl_lang.$1 %sl_nick %sl_chan | toast Sendt }
+alias sl_cs { sl_act cs $1 %sl_nick %sl_chan | toast Sendt }
+
+alias sl_ir {
+  if ($get(%sl_m, irm.$1)) { sl_act rawmask ir.$1 %sl_nick %sl_chan } else { sl_act raw ir.$1 %sl_nick %sl_chan }
+  toast Sendt
+}
+
+alias sl_draw {
+  if (%sl_lang == da) { sl_draw_da }
+  elseif (%sl_lang == no) { sl_draw_no }
+  elseif (%sl_lang == sv) { sl_draw_sv }
+  elseif (%sl_lang == en) { sl_draw_en }
+}
+
+alias sl_draw_da {
+  view {
+    column gap 8 pad 12 {
+      text "ScoutLink  %sl_nick  %sl_chan" bold
+      row gap 6 wrap {
+        button "Dansk" sl_setlang da bg #2e7d32
+        button "Norsk" sl_setlang no
+        button "Svenska" sl_setlang sv
+        button "English" sl_setlang en
+      }
+      row gap 6 wrap {
+        button "Advar" sl_setmode w Advar
+        button "Kick" sl_setmode k Kick
+        button "Ban 10 min" sl_setmode bi Ban 10 min
+        button "Hele adressen (*!*@host)" sl_setmode bh Hele adressen (*!*@host)
+      }
+      text "> %sl_modename" bold
+      row gap 6 wrap {
+        button "Bande" sl_reason swear
+        button "Spam" sl_reason spam
+        button "Store bogstaver" sl_reason caps
+        button "Dating" sl_reason date
+        button "Grimt nick" sl_reason nick
+      }
+      text "Forkert kanal" bold
+      row gap 6 wrap {
+        button "#english" sl_wc eng
+        button "#espanol" sl_wc esp
+        button "#francais" sl_wc fra
+        button "#deutsch" sl_wc deu
+        button "#portuguese" sl_wc por
+        button "#italiano" sl_wc ita
+        button "#scandinavia (dk)" sl_wc scada
+        button "#scandinavia (no)" sl_wc scano
+        button "#scandinavia (se)" sl_wc scasv
+        button "#chinese" sl_wc chi
+        button "#dutch" sl_wc dut
+        button "#international" sl_wc int
+      }
+      text "Start en snak" bold
+      row gap 6 wrap {
+        button "Aktivitet" sl_start 1
+        button "Tur" sl_start 2
+        button "Mad" sl_start 3
+        button "Turmad" sl_start 4
+        button "Mærke" sl_start 5
+        button "Spil" sl_start 6
+        button "Job" sl_start 7
+        button "Lejr" sl_start 8
+      }
+      text "ChanServ" bold
+      row gap 6 wrap {
+        button "Op" sl_cs OP
+        button "Deop" sl_cs DEOP
+        button "Voice" sl_cs VOICE
+        button "Devoice" sl_cs DEVOICE
+        button "IRCop" sl_irdraw
+      }
+    }
+  }
+}
+
+alias sl_draw_no {
+  view {
+    column gap 8 pad 12 {
+      text "ScoutLink  %sl_nick  %sl_chan" bold
+      row gap 6 wrap {
+        button "Dansk" sl_setlang da
+        button "Norsk" sl_setlang no bg #2e7d32
+        button "Svenska" sl_setlang sv
+        button "English" sl_setlang en
+      }
+      row gap 6 wrap {
+        button "Advar" sl_setmode w Advar
+        button "Kick" sl_setmode k Kick
+        button "Ban 10 min" sl_setmode bi Ban 10 min
+        button "Hele adressen (*!*@host)" sl_setmode bh Hele adressen (*!*@host)
+      }
+      text "> %sl_modename" bold
+      row gap 6 wrap {
+        button "Banning" sl_reason swear
+        button "Spam" sl_reason spam
+        button "Store bokstaver" sl_reason caps
+        button "Dating" sl_reason date
+        button "Stygt nick" sl_reason nick
+      }
+      text "Feil kanal" bold
+      row gap 6 wrap {
+        button "#english" sl_wc eng
+        button "#espanol" sl_wc esp
+        button "#francais" sl_wc fra
+        button "#deutsch" sl_wc deu
+        button "#portuguese" sl_wc por
+        button "#italiano" sl_wc ita
+        button "#scandinavia (dk)" sl_wc scada
+        button "#scandinavia (no)" sl_wc scano
+        button "#scandinavia (se)" sl_wc scasv
+        button "#chinese" sl_wc chi
+        button "#dutch" sl_wc dut
+        button "#international" sl_wc int
+      }
+      text "Start en prat" bold
+      row gap 6 wrap {
+        button "Aktivitet" sl_start 1
+        button "Tur" sl_start 2
+        button "Mat" sl_start 3
+        button "Turmat" sl_start 4
+        button "Merke" sl_start 5
+        button "Lek" sl_start 6
+        button "Jobb" sl_start 7
+        button "Leir" sl_start 8
+      }
+      text "ChanServ" bold
+      row gap 6 wrap {
+        button "Op" sl_cs OP
+        button "Deop" sl_cs DEOP
+        button "Voice" sl_cs VOICE
+        button "Devoice" sl_cs DEVOICE
+        button "IRCop" sl_irdraw
+      }
+    }
+  }
+}
+
+alias sl_draw_sv {
+  view {
+    column gap 8 pad 12 {
+      text "ScoutLink  %sl_nick  %sl_chan" bold
+      row gap 6 wrap {
+        button "Dansk" sl_setlang da
+        button "Norsk" sl_setlang no
+        button "Svenska" sl_setlang sv bg #2e7d32
+        button "English" sl_setlang en
+      }
+      row gap 6 wrap {
+        button "Varna" sl_setmode w Varna
+        button "Kicka" sl_setmode k Kicka
+        button "Banna 10 min" sl_setmode bi Banna 10 min
+        button "Hela adressen (*!*@host)" sl_setmode bh Hela adressen (*!*@host)
+      }
+      text "> %sl_modename" bold
+      row gap 6 wrap {
+        button "Svordomar" sl_reason swear
+        button "Spam" sl_reason spam
+        button "Versaler" sl_reason caps
+        button "Dejting" sl_reason date
+        button "Fult nick" sl_reason nick
+      }
+      text "Fel kanal" bold
+      row gap 6 wrap {
+        button "#english" sl_wc eng
+        button "#espanol" sl_wc esp
+        button "#francais" sl_wc fra
+        button "#deutsch" sl_wc deu
+        button "#portuguese" sl_wc por
+        button "#italiano" sl_wc ita
+        button "#scandinavia (dk)" sl_wc scada
+        button "#scandinavia (no)" sl_wc scano
+        button "#scandinavia (se)" sl_wc scasv
+        button "#chinese" sl_wc chi
+        button "#dutch" sl_wc dut
+        button "#international" sl_wc int
+      }
+      text "Starta ett samtal" bold
+      row gap 6 wrap {
+        button "Aktivitet" sl_start 1
+        button "Tur" sl_start 2
+        button "Mat" sl_start 3
+        button "Turmat" sl_start 4
+        button "Märke" sl_start 5
+        button "Spel" sl_start 6
+        button "Jobb" sl_start 7
+        button "Läger" sl_start 8
+      }
+      text "ChanServ" bold
+      row gap 6 wrap {
+        button "Op" sl_cs OP
+        button "Deop" sl_cs DEOP
+        button "Voice" sl_cs VOICE
+        button "Devoice" sl_cs DEVOICE
+        button "IRCop" sl_irdraw
+      }
+    }
+  }
+}
+
+alias sl_draw_en {
+  view {
+    column gap 8 pad 12 {
+      text "ScoutLink  %sl_nick  %sl_chan" bold
+      row gap 6 wrap {
+        button "Dansk" sl_setlang da
+        button "Norsk" sl_setlang no
+        button "Svenska" sl_setlang sv
+        button "English" sl_setlang en bg #2e7d32
+      }
+      row gap 6 wrap {
+        button "Warn" sl_setmode w Warn
+        button "Kick" sl_setmode k Kick
+        button "Ban 10 min" sl_setmode bi Ban 10 min
+        button "Whole address (*!*@host)" sl_setmode bh Whole address (*!*@host)
+      }
+      text "> %sl_modename" bold
+      row gap 6 wrap {
+        button "Swearing" sl_reason swear
+        button "Spam" sl_reason spam
+        button "Caps lock" sl_reason caps
+        button "Dating" sl_reason date
+        button "Bad nick" sl_reason nick
+      }
+      text "Wrong channel" bold
+      row gap 6 wrap {
+        button "#english" sl_wc eng
+        button "#espanol" sl_wc esp
+        button "#francais" sl_wc fra
+        button "#deutsch" sl_wc deu
+        button "#portuguese" sl_wc por
+        button "#italiano" sl_wc ita
+        button "#scandinavia (dk)" sl_wc scada
+        button "#scandinavia (no)" sl_wc scano
+        button "#scandinavia (se)" sl_wc scasv
+        button "#chinese" sl_wc chi
+        button "#dutch" sl_wc dut
+        button "#international" sl_wc int
+      }
+      text "Start a chat" bold
+      row gap 6 wrap {
+        button "Activity" sl_start 1
+        button "Camping" sl_start 2
+        button "Food" sl_start 3
+        button "Badge" sl_start 4
+        button "Games" sl_start 5
+        button "Job" sl_start 6
+      }
+      text "ChanServ" bold
+      row gap 6 wrap {
+        button "Op" sl_cs OP
+        button "Deop" sl_cs DEOP
+        button "Voice" sl_cs VOICE
+        button "Devoice" sl_cs DEVOICE
+        button "IRCop" sl_irdraw
+      }
+    }
+  }
+}
+
+alias sl_irdraw {
+  if (%sl_ircop != 1) { toast IRCop er av. Sett %%sl_ircop 1 øverst i scriptet. | return }
+  view {
+    column gap 8 pad 12 {
+      text "IRCop  %sl_nick  %sl_chan" bold
+      button "Tilbake" sl_draw
+      text "Modus" bold
+      row gap 6 wrap {
+        button "Admin" sl_ir 0
+        button "De-admin" sl_ir 1
+        button "Op" sl_ir 2
+        button "Deop" sl_ir 3
+        button "Voice" sl_ir 4
+        button "Devoice" sl_ir 5
+      }
+      text "Bruker" bold
+      row gap 6 wrap {
+        button "Whois" sl_ir 6
+        button "Userip" sl_ir 7
+        button "Check" sl_ir 8
+        button "SAPart" sl_ir 10
+        button "Nickunlock" sl_ir 13
+        button "NS sendpass" sl_ir 14
+      }
+      text "Kanal" bold
+      row gap 6 wrap {
+        button "Registrer" sl_ir 15
+        button "Chaninfo" sl_ir 16
+        button "Invite only" sl_ir 17
+        button "Fjern invite only" sl_ir 18
+        button "Moderert" sl_ir 19
+        button "Fjern moderert" sl_ir 20
+        button "Flood 4-3" sl_ir 21
+        button "Flood 5-2" sl_ir 22
+        button "Fjern flood" sl_ir 23
+        button "Userlimit 40" sl_ir 24
+        button "Userlimit 80" sl_ir 25
+        button "Fjern userlimit" sl_ir 26
+        button "Topiclock på" sl_ir 27
+        button "Topiclock av" sl_ir 28
+      }
+      text "Gline (ident@host) - Swearing" bold
+      row gap 6 wrap {
+        button "1h" sl_ir 30
+        button "1d" sl_ir 31
+        button "7d" sl_ir 32
+      }
+      text "Gline (ident@host) - Flooding" bold
+      row gap 6 wrap {
+        button "1h" sl_ir 33
+        button "1d" sl_ir 34
+        button "7d" sl_ir 35
+      }
+      text "Gline (*@host) - Swearing" bold
+      row gap 6 wrap {
+        button "1h" sl_ir 39
+        button "1d" sl_ir 40
+        button "7d" sl_ir 41
+      }
+      text "Gline (*@host) - Flooding" bold
+      row gap 6 wrap {
+        button "1h" sl_ir 42
+        button "1d" sl_ir 43
+        button "7d" sl_ir 44
+      }
+      text "Gline verktøy" bold
+      row gap 6 wrap {
+        button "Liste" sl_ir 49
+      }
+    }
+  }
+}
+
+on TEXT {
+  if (%sl_autoreply != 1 || $isprivate != true || $isme == true) { return }
+  set -l %lk $lower($nick)
+  if ($get(%sl_ex, %lk) || $get(%sl_seen, %lk)) { return }
+  setat %sl_seen %lk 1
+  msg $nick Hello $nick! I normally don't reply to private messages. Try talking in the channel so more people can join in. If you need help, join #help (type /join #help) or tell me what you need help with.
+  msg $nick If you just want to chat, please use the channels instead of private messages (see https://www.scoutlink.net/rules/)
+}

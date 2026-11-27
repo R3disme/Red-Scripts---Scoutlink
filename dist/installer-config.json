@@ -1,0 +1,1088 @@
+{
+ "repository": "R3disme/Red-Scripts---Scoutlink",
+ "version": "0.0.1",
+ "base_url": "https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download",
+ "release_url": "https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest",
+ "api_latest": "https://api.github.com/repos/R3disme/Red-Scripts---Scoutlink/releases/latest",
+ "guide_url": "https://github.com/R3disme/Red-Scripts---Scoutlink/blob/main/docs/guide/{lang}.md",
+ "title": "ScoutLink Scripts",
+ "publisher": "ScoutLink Scandinavia",
+ "texts": {
+  "no": {
+   "lang_name": "Norsk",
+   "step_welcome": "Velkommen",
+   "step_client": "Klient",
+   "step_role": "Rolle",
+   "step_settings": "Innstillinger",
+   "step_install": "Installer",
+   "step_guide": "Guide",
+   "back": "Tilbake",
+   "next": "Neste",
+   "install": "Installer",
+   "finish": "Ferdig",
+   "close": "Lukk",
+   "dark": "Mørk modus",
+   "ui_language": "Språk",
+   "welcome_title": "Velkommen",
+   "welcome_text": "Dette setter opp ScoutLink-scriptene i IRC-klienten din. Du får en ryddig høyreklikkmeny for å advare, kicke og banne på fire språk, og scriptet holder seg oppdatert selv.",
+   "this_version": "Denne installasjonen er versjon {v}",
+   "checking": "Ser etter nyeste versjon ...",
+   "newer": "Versjon {v} er ute",
+   "latest": "Du har nyeste versjon",
+   "check_failed": "Fikk ikke sjekket nyeste versjon (ingen nett?)",
+   "use_latest": "Bruk {v} i stedet",
+   "using_latest": "Bruker {v} fra GitHub",
+   "whats_new": "Hva er nytt i {v}",
+   "what_todo": "Hva vil du gjøre?",
+   "act_install": "Installer",
+   "act_install_desc": "Legg ScoutLink inn i en IRC-klient",
+   "act_update": "Oppdater eller reparer",
+   "act_update_desc": "Fant ScoutLink {v} - legg inn ny versjon og behold innstillingene",
+   "act_uninstall": "Avinstaller",
+   "act_uninstall_desc": "Fjern ScoutLink fra klienten",
+   "practice": "Øv uten å sende",
+   "mobile": "På mobil? Last ned scoutlink.hex og importer den i HexDroid.",
+   "open_release": "Åpne nedlastingssiden",
+   "client_title": "Velg IRC-klient",
+   "client_text": "Kryss av for klientene du vil bruke. Vi har sjekket oppsettet for deg.",
+   "none_found": "Fant ingen IRC-klient automatisk. Velg mappen manuelt.",
+   "add_folder": "Velg mappe manuelt ...",
+   "add_folder_title": "Velg mappen til mIRC, HexChat eller ZoiteChat",
+   "not_a_client": "Fant verken mirc.ini eller HexChat/ZoiteChat-oppsett i den mappen.",
+   "pick_one": "Velg minst én klient.",
+   "has_version": "har {v}",
+   "chk_mirc_ok": "mIRC {v} - klar",
+   "chk_mirc_old": "mIRC {v} er for gammel for automatiske oppdateringer. Oppdater til 7.56 eller nyere.",
+   "chk_mirc_unknown": "Fant ikke mIRC-versjonen. 7.56 eller nyere trengs for automatiske oppdateringer.",
+   "chk_mirc_running": "mIRC kjører nå. Lukk den før du installerer.",
+   "chk_py_ok": "Python-tillegget er på plass",
+   "chk_py_missing": "Python-tillegget mangler. Det trengs for ScoutLink.",
+   "chk_py_unknown": "Fikk ikke sjekket Python-tillegget. Sørg for at det er installert.",
+   "chk_py_win": "Kjør HexChat/ZoiteChat-installasjonen på nytt og kryss av for Python.",
+   "copy": "Kopier kommando",
+   "copied": "Kopiert!",
+   "role_title": "Hva er rollen din?",
+   "role_text": "Du kan bytte senere under ScoutLink, Innstillinger.",
+   "chanop": "ChanOp",
+   "chanop_desc": "Advar, kick, ban, feil kanal, start en prat og ChanServ",
+   "ircop": "IRCop",
+   "ircop_desc": "Alt over, pluss IRCop-menyen med gline, sajoin og kanalmoduser",
+   "settings_title": "Innstillinger",
+   "settings_text": "Dette beholdes når scriptet oppdateres.",
+   "default_lang": "Språket meldingene og menyen skal bruke",
+   "autoreply": "Autosvar på private meldinger",
+   "autoreply_desc": "Første gang noen sender deg en privat melding, svarer scriptet automatisk.",
+   "autoreply_text": "Tekst for autosvar. En linje per melding. {nick} blir byttet ut med navnet.",
+   "reset": "Tilbakestill til standard",
+   "run_install": "Installerer",
+   "run_uninstall": "Avinstallerer",
+   "mirc_running": "mIRC kjører. Lukk mIRC og trykk Prøv igjen.",
+   "skipped": "Hoppet over {c} fordi mIRC var åpen",
+   "installed_in": "Ferdig i {c}",
+   "removed_from": "Fjernet fra {c}",
+   "error_in": "Feil i {c}: {e}",
+   "done_install": "Alt er klart! Start klienten, høyreklikk på et nick og velg ScoutLink.",
+   "done_uninstall": "ScoutLink er fjernet. Start klienten på nytt.",
+   "failed": "Noe gikk galt. Les over og prøv igjen.",
+   "start_client": "Start {c} nå",
+   "show_guide": "Vis guiden",
+   "guide_title": "Slik bruker du ScoutLink",
+   "guide_pick": "Hva vil du gjøre?",
+   "open_online": "Åpne guiden i nettleseren",
+   "practice_title": "Øv uten å sende",
+   "practice_text": "Klikk deg gjennom akkurat som i menyen. Ingenting blir sendt - du ser bare hva som ville skjedd.",
+   "nick": "Nick",
+   "action": "Handling",
+   "reason": "Årsak",
+   "language": "Språk",
+   "preview": "Slik ser det ut i kanalen",
+   "menu_path": "I menyen",
+   "command": "Som kommando",
+   "you": "deg",
+   "kicked": "{n} ble kastet ut av ChanServ: {r}",
+   "banned": "ChanServ setter ban på {m} i {t} min",
+   "pm_to": "privat til {n}"
+  },
+  "da": {
+   "lang_name": "Dansk",
+   "step_welcome": "Velkommen",
+   "step_client": "Klient",
+   "step_role": "Rolle",
+   "step_settings": "Indstillinger",
+   "step_install": "Installer",
+   "step_guide": "Guide",
+   "back": "Tilbage",
+   "next": "Næste",
+   "install": "Installer",
+   "finish": "Færdig",
+   "close": "Luk",
+   "dark": "Mørk tilstand",
+   "ui_language": "Sprog",
+   "welcome_title": "Velkommen",
+   "welcome_text": "Dette sætter ScoutLink-scripts op i din IRC-klient. Du får en overskuelig højreklikmenu til at advare, kicke og banne på fire sprog, og scriptet holder sig selv opdateret.",
+   "this_version": "Denne installation er version {v}",
+   "checking": "Leder efter nyeste version ...",
+   "newer": "Version {v} er ude",
+   "latest": "Du har nyeste version",
+   "check_failed": "Kunne ikke tjekke nyeste version (intet net?)",
+   "use_latest": "Brug {v} i stedet",
+   "using_latest": "Bruger {v} fra GitHub",
+   "whats_new": "Hvad er nyt i {v}",
+   "what_todo": "Hvad vil du gøre?",
+   "act_install": "Installer",
+   "act_install_desc": "Læg ScoutLink ind i en IRC-klient",
+   "act_update": "Opdater eller reparer",
+   "act_update_desc": "Fandt ScoutLink {v} - læg ny version ind og behold indstillingerne",
+   "act_uninstall": "Afinstaller",
+   "act_uninstall_desc": "Fjern ScoutLink fra klienten",
+   "practice": "Øv uden at sende",
+   "mobile": "På mobil? Hent scoutlink.hex og importer den i HexDroid.",
+   "open_release": "Åbn downloadsiden",
+   "client_title": "Vælg IRC-klient",
+   "client_text": "Sæt kryds ved de klienter du vil bruge. Vi har tjekket opsætningen for dig.",
+   "none_found": "Fandt ingen IRC-klient automatisk. Vælg mappen manuelt.",
+   "add_folder": "Vælg mappe manuelt ...",
+   "add_folder_title": "Vælg mappen til mIRC, HexChat eller ZoiteChat",
+   "not_a_client": "Fandt hverken mirc.ini eller HexChat/ZoiteChat-opsætning i den mappe.",
+   "pick_one": "Vælg mindst én klient.",
+   "has_version": "har {v}",
+   "chk_mirc_ok": "mIRC {v} - klar",
+   "chk_mirc_old": "mIRC {v} er for gammel til automatiske opdateringer. Opdater til 7.56 eller nyere.",
+   "chk_mirc_unknown": "Fandt ikke mIRC-versionen. 7.56 eller nyere kræves til automatiske opdateringer.",
+   "chk_mirc_running": "mIRC kører nu. Luk den før du installerer.",
+   "chk_py_ok": "Python-tilføjelsen er på plads",
+   "chk_py_missing": "Python-tilføjelsen mangler. Den kræves til ScoutLink.",
+   "chk_py_unknown": "Kunne ikke tjekke Python-tilføjelsen. Sørg for at den er installeret.",
+   "chk_py_win": "Kør HexChat/ZoiteChat-installationen igen og sæt kryds ved Python.",
+   "copy": "Kopier kommando",
+   "copied": "Kopieret!",
+   "role_title": "Hvad er din rolle?",
+   "role_text": "Du kan skifte senere under ScoutLink, Indstillinger.",
+   "chanop": "ChanOp",
+   "chanop_desc": "Advar, kick, ban, forkert kanal, start en snak og ChanServ",
+   "ircop": "IRCop",
+   "ircop_desc": "Alt ovenfor plus IRCop-menuen med gline, sajoin og kanaltilstande",
+   "settings_title": "Indstillinger",
+   "settings_text": "Dette beholdes når scriptet opdateres.",
+   "default_lang": "Sproget beskederne og menuen skal bruge",
+   "autoreply": "Autosvar på private beskeder",
+   "autoreply_desc": "Første gang nogen sender dig en privat besked, svarer scriptet automatisk.",
+   "autoreply_text": "Tekst til autosvar. En linje pr. besked. {nick} bliver skiftet ud med navnet.",
+   "reset": "Nulstil til standard",
+   "run_install": "Installerer",
+   "run_uninstall": "Afinstallerer",
+   "mirc_running": "mIRC kører. Luk mIRC og tryk Prøv igen.",
+   "skipped": "Sprang {c} over fordi mIRC var åben",
+   "installed_in": "Færdig i {c}",
+   "removed_from": "Fjernet fra {c}",
+   "error_in": "Fejl i {c}: {e}",
+   "done_install": "Alt er klar! Start klienten, højreklik på et nick og vælg ScoutLink.",
+   "done_uninstall": "ScoutLink er fjernet. Genstart klienten.",
+   "failed": "Noget gik galt. Læs ovenfor og prøv igen.",
+   "start_client": "Start {c} nu",
+   "show_guide": "Vis guiden",
+   "guide_title": "Sådan bruger du ScoutLink",
+   "guide_pick": "Hvad vil du gøre?",
+   "open_online": "Åbn guiden i browseren",
+   "practice_title": "Øv uden at sende",
+   "practice_text": "Klik dig igennem ligesom i menuen. Intet bliver sendt - du ser bare hvad der ville ske.",
+   "nick": "Nick",
+   "action": "Handling",
+   "reason": "Årsag",
+   "language": "Sprog",
+   "preview": "Sådan ser det ud i kanalen",
+   "menu_path": "I menuen",
+   "command": "Som kommando",
+   "you": "dig",
+   "kicked": "{n} blev smidt ud af ChanServ: {r}",
+   "banned": "ChanServ sætter ban på {m} i {t} min",
+   "pm_to": "privat til {n}"
+  },
+  "sv": {
+   "lang_name": "Svenska",
+   "step_welcome": "Välkommen",
+   "step_client": "Klient",
+   "step_role": "Roll",
+   "step_settings": "Inställningar",
+   "step_install": "Installera",
+   "step_guide": "Guide",
+   "back": "Tillbaka",
+   "next": "Nästa",
+   "install": "Installera",
+   "finish": "Klar",
+   "close": "Stäng",
+   "dark": "Mörkt läge",
+   "ui_language": "Språk",
+   "welcome_title": "Välkommen",
+   "welcome_text": "Det här installerar ScoutLink-skripten i din IRC-klient. Du får en tydlig högerklicksmeny för att varna, kicka och banna på fyra språk, och skriptet håller sig uppdaterat själv.",
+   "this_version": "Den här installationen är version {v}",
+   "checking": "Letar efter senaste versionen ...",
+   "newer": "Version {v} finns",
+   "latest": "Du har senaste versionen",
+   "check_failed": "Kunde inte kolla senaste versionen (inget nät?)",
+   "use_latest": "Använd {v} i stället",
+   "using_latest": "Använder {v} från GitHub",
+   "whats_new": "Nyheter i {v}",
+   "what_todo": "Vad vill du göra?",
+   "act_install": "Installera",
+   "act_install_desc": "Lägg in ScoutLink i en IRC-klient",
+   "act_update": "Uppdatera eller reparera",
+   "act_update_desc": "Hittade ScoutLink {v} - lägg in ny version och behåll inställningarna",
+   "act_uninstall": "Avinstallera",
+   "act_uninstall_desc": "Ta bort ScoutLink från klienten",
+   "practice": "Öva utan att skicka",
+   "mobile": "På mobilen? Hämta scoutlink.hex och importera den i HexDroid.",
+   "open_release": "Öppna nedladdningssidan",
+   "client_title": "Välj IRC-klient",
+   "client_text": "Kryssa i klienterna du vill använda. Vi har kollat inställningarna åt dig.",
+   "none_found": "Hittade ingen IRC-klient automatiskt. Välj mappen manuellt.",
+   "add_folder": "Välj mapp manuellt ...",
+   "add_folder_title": "Välj mappen för mIRC, HexChat eller ZoiteChat",
+   "not_a_client": "Hittade varken mirc.ini eller HexChat/ZoiteChat-inställningar i den mappen.",
+   "pick_one": "Välj minst en klient.",
+   "has_version": "har {v}",
+   "chk_mirc_ok": "mIRC {v} - klar",
+   "chk_mirc_old": "mIRC {v} är för gammal för automatiska uppdateringar. Uppdatera till 7.56 eller nyare.",
+   "chk_mirc_unknown": "Hittade inte mIRC-versionen. 7.56 eller nyare krävs för automatiska uppdateringar.",
+   "chk_mirc_running": "mIRC körs nu. Stäng den innan du installerar.",
+   "chk_py_ok": "Python-tillägget finns",
+   "chk_py_missing": "Python-tillägget saknas. Det behövs för ScoutLink.",
+   "chk_py_unknown": "Kunde inte kolla Python-tillägget. Se till att det är installerat.",
+   "chk_py_win": "Kör HexChat/ZoiteChat-installationen igen och kryssa i Python.",
+   "copy": "Kopiera kommando",
+   "copied": "Kopierat!",
+   "role_title": "Vad är din roll?",
+   "role_text": "Du kan byta senare under ScoutLink, Inställningar.",
+   "chanop": "ChanOp",
+   "chanop_desc": "Varna, kick, ban, fel kanal, starta ett samtal och ChanServ",
+   "ircop": "IRCop",
+   "ircop_desc": "Allt ovan, plus IRCop-menyn med gline, sajoin och kanallägen",
+   "settings_title": "Inställningar",
+   "settings_text": "Det här behålls när skriptet uppdateras.",
+   "default_lang": "Språket som meddelanden och menyn ska använda",
+   "autoreply": "Autosvar på privata meddelanden",
+   "autoreply_desc": "Första gången någon skickar ett privat meddelande svarar skriptet automatiskt.",
+   "autoreply_text": "Text för autosvar. En rad per meddelande. {nick} byts ut mot namnet.",
+   "reset": "Återställ till standard",
+   "run_install": "Installerar",
+   "run_uninstall": "Avinstallerar",
+   "mirc_running": "mIRC körs. Stäng mIRC och tryck Försök igen.",
+   "skipped": "Hoppade över {c} eftersom mIRC var öppen",
+   "installed_in": "Klart i {c}",
+   "removed_from": "Borttaget från {c}",
+   "error_in": "Fel i {c}: {e}",
+   "done_install": "Allt är klart! Starta klienten, högerklicka på ett nick och välj ScoutLink.",
+   "done_uninstall": "ScoutLink är borttaget. Starta om klienten.",
+   "failed": "Något gick fel. Läs ovan och försök igen.",
+   "start_client": "Starta {c} nu",
+   "show_guide": "Visa guiden",
+   "guide_title": "Så använder du ScoutLink",
+   "guide_pick": "Vad vill du göra?",
+   "open_online": "Öppna guiden i webbläsaren",
+   "practice_title": "Öva utan att skicka",
+   "practice_text": "Klicka dig igenom precis som i menyn. Inget skickas - du ser bara vad som skulle hända.",
+   "nick": "Nick",
+   "action": "Åtgärd",
+   "reason": "Anledning",
+   "language": "Språk",
+   "preview": "Så här ser det ut i kanalen",
+   "menu_path": "I menyn",
+   "command": "Som kommando",
+   "you": "du",
+   "kicked": "{n} kastades ut av ChanServ: {r}",
+   "banned": "ChanServ sätter ban på {m} i {t} min",
+   "pm_to": "privat till {n}"
+  },
+  "en": {
+   "lang_name": "English",
+   "step_welcome": "Welcome",
+   "step_client": "Client",
+   "step_role": "Role",
+   "step_settings": "Settings",
+   "step_install": "Install",
+   "step_guide": "Guide",
+   "back": "Back",
+   "next": "Next",
+   "install": "Install",
+   "finish": "Finish",
+   "close": "Close",
+   "dark": "Dark mode",
+   "ui_language": "Language",
+   "welcome_title": "Welcome",
+   "welcome_text": "This sets up the ScoutLink scripts in your IRC client. You get a tidy right-click menu to warn, kick and ban in four languages, and the script keeps itself up to date.",
+   "this_version": "This installer is version {v}",
+   "checking": "Checking for the newest version ...",
+   "newer": "Version {v} is out",
+   "latest": "You have the newest version",
+   "check_failed": "Could not check the newest version (offline?)",
+   "use_latest": "Use {v} instead",
+   "using_latest": "Using {v} from GitHub",
+   "whats_new": "What's new in {v}",
+   "what_todo": "What do you want to do?",
+   "act_install": "Install",
+   "act_install_desc": "Add ScoutLink to an IRC client",
+   "act_update": "Update or repair",
+   "act_update_desc": "Found ScoutLink {v} - install the new version and keep your settings",
+   "act_uninstall": "Uninstall",
+   "act_uninstall_desc": "Remove ScoutLink from the client",
+   "practice": "Practise without sending",
+   "mobile": "On your phone? Download scoutlink.hex and import it in HexDroid.",
+   "open_release": "Open the download page",
+   "client_title": "Choose IRC client",
+   "client_text": "Tick the clients you want to use. We have checked the setup for you.",
+   "none_found": "No IRC client was found automatically. Pick the folder yourself.",
+   "add_folder": "Choose folder ...",
+   "add_folder_title": "Choose the mIRC, HexChat or ZoiteChat folder",
+   "not_a_client": "No mirc.ini or HexChat/ZoiteChat setup was found in that folder.",
+   "pick_one": "Choose at least one client.",
+   "has_version": "has {v}",
+   "chk_mirc_ok": "mIRC {v} - ready",
+   "chk_mirc_old": "mIRC {v} is too old for automatic updates. Update to 7.56 or newer.",
+   "chk_mirc_unknown": "Could not find the mIRC version. 7.56 or newer is needed for automatic updates.",
+   "chk_mirc_running": "mIRC is running. Close it before installing.",
+   "chk_py_ok": "The Python plugin is installed",
+   "chk_py_missing": "The Python plugin is missing. ScoutLink needs it.",
+   "chk_py_unknown": "Could not check the Python plugin. Make sure it is installed.",
+   "chk_py_win": "Run the HexChat/ZoiteChat installer again and tick Python.",
+   "copy": "Copy command",
+   "copied": "Copied!",
+   "role_title": "What is your role?",
+   "role_text": "You can change this later under ScoutLink, Settings.",
+   "chanop": "ChanOp",
+   "chanop_desc": "Warn, kick, ban, wrong channel, start a chat and ChanServ",
+   "ircop": "IRCop",
+   "ircop_desc": "Everything above, plus the IRCop menu with gline, sajoin and channel modes",
+   "settings_title": "Settings",
+   "settings_text": "These are kept when the script updates.",
+   "default_lang": "Language for messages and the menu",
+   "autoreply": "Auto reply to private messages",
+   "autoreply_desc": "The first time someone sends you a private message, the script replies automatically.",
+   "autoreply_text": "Auto reply text. One line per message. {nick} is replaced with their name.",
+   "reset": "Reset to default",
+   "run_install": "Installing",
+   "run_uninstall": "Uninstalling",
+   "mirc_running": "mIRC is running. Close mIRC and press Retry.",
+   "skipped": "Skipped {c} because mIRC was open",
+   "installed_in": "Done in {c}",
+   "removed_from": "Removed from {c}",
+   "error_in": "Error in {c}: {e}",
+   "done_install": "All set! Start the client, right-click a nick and choose ScoutLink.",
+   "done_uninstall": "ScoutLink has been removed. Restart the client.",
+   "failed": "Something went wrong. Read above and try again.",
+   "start_client": "Start {c} now",
+   "show_guide": "Show the guide",
+   "guide_title": "How to use ScoutLink",
+   "guide_pick": "What do you want to do?",
+   "open_online": "Open the guide in your browser",
+   "practice_title": "Practise without sending",
+   "practice_text": "Click through just like in the menu. Nothing is sent - you only see what would happen.",
+   "nick": "Nick",
+   "action": "Action",
+   "reason": "Reason",
+   "language": "Language",
+   "preview": "This is how it looks in the channel",
+   "menu_path": "In the menu",
+   "command": "As a command",
+   "you": "you",
+   "kicked": "{n} was kicked by ChanServ: {r}",
+   "banned": "ChanServ bans {m} for {t} min",
+   "pm_to": "private to {n}"
+  }
+ },
+ "guide": [
+  {
+   "id": "warn",
+   "title": {
+    "no": "Advare noen",
+    "da": "Advare nogen",
+    "sv": "Varna någon",
+    "en": "Warn someone"
+   },
+   "steps": {
+    "no": [
+     "Høyreklikk på nicket i nicklisten.",
+     "Velg ScoutLink, så Advar.",
+     "Velg årsak. Advarselen sendes i kanalen med en lenke til reglene."
+    ],
+    "da": [
+     "Højreklik på nicket i nicklisten.",
+     "Vælg ScoutLink, så Advar.",
+     "Vælg årsag. Advarslen sendes i kanalen med et link til reglerne."
+    ],
+    "sv": [
+     "Högerklicka på nicket i nicklistan.",
+     "Välj ScoutLink, sedan Varna.",
+     "Välj anledning. Varningen skickas i kanalen med en länk till reglerna."
+    ],
+    "en": [
+     "Right-click the nick in the nick list.",
+     "Choose ScoutLink, then Warn.",
+     "Pick the reason. The warning is sent in the channel with a link to the rules."
+    ]
+   },
+   "image": "01-menu.png"
+  },
+  {
+   "id": "kick",
+   "title": {
+    "no": "Kaste ut noen",
+    "da": "Smide nogen ud",
+    "sv": "Kasta ut någon",
+    "en": "Kick someone"
+   },
+   "steps": {
+    "no": [
+     "Høyreklikk på nicket, velg ScoutLink og Kick.",
+     "Velg årsak. ChanServ kaster personen ut med begrunnelsen.",
+     "Finnes ikke årsaken? Velg Egen grunn og skriv den selv."
+    ],
+    "da": [
+     "Højreklik på nicket, vælg ScoutLink og Kick.",
+     "Vælg årsag. ChanServ smider personen ud med begrundelsen.",
+     "Findes årsagen ikke? Vælg Egen grund og skriv den selv."
+    ],
+    "sv": [
+     "Högerklicka på nicket, välj ScoutLink och Kicka.",
+     "Välj anledning. ChanServ kastar ut personen med anledningen.",
+     "Finns inte anledningen? Välj Egen anledning och skriv den själv."
+    ],
+    "en": [
+     "Right-click the nick, choose ScoutLink and Kick.",
+     "Pick the reason. ChanServ kicks the person with that reason.",
+     "Reason not listed? Choose Own reason and type it."
+    ]
+   },
+   "image": "01-menu.png"
+  },
+  {
+   "id": "ban",
+   "title": {
+    "no": "Stenge noen ute i 10 minutter",
+    "da": "Lukke nogen ude i 10 minutter",
+    "sv": "Stänga ute någon i 10 minuter",
+    "en": "Keep someone out for 10 minutes"
+   },
+   "steps": {
+    "no": [
+     "Høyreklikk, velg ScoutLink og Ban 10 min.",
+     "Velg årsak. Personen bannes og kastes ut.",
+     "Bannet fjernes av seg selv etter 10 minutter. Kommer de tilbake med nytt navn? Bruk Hele adressen."
+    ],
+    "da": [
+     "Højreklik, vælg ScoutLink og Ban 10 min.",
+     "Vælg årsag. Personen bannes og smides ud.",
+     "Bannet fjernes af sig selv efter 10 minutter. Kommer de tilbage med nyt navn? Brug Hele adressen."
+    ],
+    "sv": [
+     "Högerklicka, välj ScoutLink och Banna 10 min.",
+     "Välj anledning. Personen bannas och kastas ut.",
+     "Bannet tas bort av sig självt efter 10 minuter. Kommer de tillbaka med nytt namn? Använd Hela adressen."
+    ],
+    "en": [
+     "Right-click, choose ScoutLink and Ban 10 min.",
+     "Pick the reason. The person is banned and kicked.",
+     "The ban is removed by itself after 10 minutes. Back with a new name? Use Whole address."
+    ]
+   },
+   "image": "03-kickban.png"
+  },
+  {
+   "id": "wrong",
+   "title": {
+    "no": "Sende noen til riktig kanal",
+    "da": "Sende nogen til den rigtige kanal",
+    "sv": "Skicka någon till rätt kanal",
+    "en": "Send someone to the right channel"
+   },
+   "steps": {
+    "no": [
+     "Høyreklikk, velg ScoutLink, Advar og Feil kanal.",
+     "Velg kanalen for språket de skriver på, for eksempel #english.",
+     "De får en melding på sitt eget språk om hvor de skal gå."
+    ],
+    "da": [
+     "Højreklik, vælg ScoutLink, Advar og Forkert kanal.",
+     "Vælg kanalen for det sprog de skriver på, for eksempel #english.",
+     "De får en besked på deres eget sprog om hvor de skal gå hen."
+    ],
+    "sv": [
+     "Högerklicka, välj ScoutLink, Varna och Fel kanal.",
+     "Välj kanalen för språket de skriver på, till exempel #english.",
+     "De får ett meddelande på sitt eget språk om vart de ska gå."
+    ],
+    "en": [
+     "Right-click, choose ScoutLink, Warn and Wrong channel.",
+     "Pick the channel for their language, for example #english.",
+     "They get a message in their own language telling them where to go."
+    ]
+   },
+   "image": "01-menu.png"
+  },
+  {
+   "id": "chat",
+   "title": {
+    "no": "Få liv i kanalen",
+    "da": "Få gang i kanalen",
+    "sv": "Få liv i kanalen",
+    "en": "Get the channel talking"
+   },
+   "steps": {
+    "no": [
+     "Høyreklikk på noen som er stille, velg ScoutLink og Start en prat.",
+     "Velg et tema, for eksempel Leir eller Mat.",
+     "Du spør dem et vennlig spørsmål i kanalen."
+    ],
+    "da": [
+     "Højreklik på en der er stille, vælg ScoutLink og Start en snak.",
+     "Vælg et emne, for eksempel Lejr eller Mad.",
+     "Du stiller dem et venligt spørgsmål i kanalen."
+    ],
+    "sv": [
+     "Högerklicka på någon som är tyst, välj ScoutLink och Starta ett samtal.",
+     "Välj ett ämne, till exempel Läger eller Mat.",
+     "Du ställer en vänlig fråga till dem i kanalen."
+    ],
+    "en": [
+     "Right-click someone who is quiet, choose ScoutLink and Start a chat.",
+     "Pick a topic, for example Camping or Food.",
+     "You ask them a friendly question in the channel."
+    ]
+   },
+   "image": "01-menu.png"
+  },
+  {
+   "id": "commands",
+   "title": {
+    "no": "Gjøre det raskere med kommandoer",
+    "da": "Gøre det hurtigere med kommandoer",
+    "sv": "Gå snabbare med kommandon",
+    "en": "Go faster with commands"
+   },
+   "steps": {
+    "no": [
+     "Skriv handling + årsak + språk + nick, for eksempel /wcapsn Ola.",
+     "Handling: w = advar, k = kick, kb = ban, kbh = ban hele adressen.",
+     "Språk: d = dansk, n = norsk, s = svensk, e = engelsk. Egen grunn: /kon Ola tekst."
+    ],
+    "da": [
+     "Skriv handling + årsag + sprog + nick, for eksempel /wcapsd Ola.",
+     "Handling: w = advar, k = kick, kb = ban, kbh = ban hele adressen.",
+     "Sprog: d = dansk, n = norsk, s = svensk, e = engelsk. Egen grund: /kod Ola tekst."
+    ],
+    "sv": [
+     "Skriv åtgärd + anledning + språk + nick, till exempel /wcapss Ola.",
+     "Åtgärd: w = varna, k = kick, kb = ban, kbh = ban hela adressen.",
+     "Språk: d = danska, n = norska, s = svenska, e = engelska. Egen anledning: /kos Ola text."
+    ],
+    "en": [
+     "Type action + reason + language + nick, for example /wcapse Ola.",
+     "Action: w = warn, k = kick, kb = ban, kbh = ban whole address.",
+     "Language: d = Danish, n = Norwegian, s = Swedish, e = English. Own reason: /koe Ola text."
+    ]
+   },
+   "image": "02-commands.png"
+  },
+  {
+   "id": "settings",
+   "title": {
+    "no": "Bytte språk, IRCop og autosvar",
+    "da": "Skifte sprog, IRCop og autosvar",
+    "sv": "Byta språk, IRCop och autosvar",
+    "en": "Change language, IRCop and auto reply"
+   },
+   "steps": {
+    "no": [
+     "Høyreklikk på et nick, velg ScoutLink og Innstillinger.",
+     "Velg Språk for å bytte språk på menyen og meldingene.",
+     "Slå IRCop-meny og Autosvar av eller på. Det du velger, beholdes ved oppdateringer."
+    ],
+    "da": [
+     "Højreklik på et nick, vælg ScoutLink og Indstillinger.",
+     "Vælg Sprog for at skifte sprog på menuen og beskederne.",
+     "Slå IRCop-menu og Autosvar til eller fra. Dine valg beholdes ved opdateringer."
+    ],
+    "sv": [
+     "Högerklicka på ett nick, välj ScoutLink och Inställningar.",
+     "Välj Språk för att byta språk på menyn och meddelandena.",
+     "Slå på eller av IRCop-meny och Autosvar. Dina val behålls vid uppdateringar."
+    ],
+    "en": [
+     "Right-click a nick, choose ScoutLink and Settings.",
+     "Choose Language to change the language of the menu and messages.",
+     "Turn the IRCop menu and Auto reply on or off. Your choices are kept when updating."
+    ]
+   },
+   "image": "04-settings.png"
+  },
+  {
+   "id": "update",
+   "title": {
+    "no": "Holde scriptet oppdatert",
+    "da": "Holde scriptet opdateret",
+    "sv": "Hålla skriptet uppdaterat",
+    "en": "Keep the script up to date"
+   },
+   "steps": {
+    "no": [
+     "Scriptet ser etter ny versjon én gang i døgnet.",
+     "Når en ny versjon er ute, får du spørsmål om å oppdatere. Trykk Ja.",
+     "Vil du sjekke med en gang? Skriv /sl update."
+    ],
+    "da": [
+     "Scriptet leder efter en ny version én gang i døgnet.",
+     "Når en ny version er ude, bliver du spurgt om at opdatere. Tryk Ja.",
+     "Vil du tjekke med det samme? Skriv /sl update."
+    ],
+    "sv": [
+     "Skriptet letar efter en ny version en gång per dygn.",
+     "När en ny version finns får du en fråga om att uppdatera. Tryck Ja.",
+     "Vill du kolla direkt? Skriv /sl update."
+    ],
+    "en": [
+     "The script checks for a new version once a day.",
+     "When a new version is out you are asked to update. Press Yes.",
+     "Want to check right now? Type /sl update."
+    ]
+   },
+   "image": "05-update.png"
+  },
+  {
+   "id": "phone",
+   "title": {
+    "no": "Bruke ScoutLink på mobilen",
+    "da": "Bruge ScoutLink på mobilen",
+    "sv": "Använda ScoutLink i mobilen",
+    "en": "Use ScoutLink on your phone"
+   },
+   "steps": {
+    "no": [
+     "Installer HexDroid og last ned scoutlink.hex fra nedlastingssiden.",
+     "I HexDroid: trykk menyen, Scripts og Import file, og velg scoutlink.hex.",
+     "Skriv /sl og nicket i en kanal for å åpne panelet med knapper."
+    ],
+    "da": [
+     "Installer HexDroid og hent scoutlink.hex fra downloadsiden.",
+     "I HexDroid: tryk på menuen, Scripts og Import file, og vælg scoutlink.hex.",
+     "Skriv /sl og nicket i en kanal for at åbne panelet med knapper."
+    ],
+    "sv": [
+     "Installera HexDroid och hämta scoutlink.hex från nedladdningssidan.",
+     "I HexDroid: tryck på menyn, Scripts och Import file, och välj scoutlink.hex.",
+     "Skriv /sl och nicket i en kanal för att öppna panelen med knappar."
+    ],
+    "en": [
+     "Install HexDroid and download scoutlink.hex from the download page.",
+     "In HexDroid: tap the menu, Scripts and Import file, and choose scoutlink.hex.",
+     "Type /sl and the nick in a channel to open the panel with buttons."
+    ]
+   },
+   "image": "06-phone.png"
+  },
+  {
+   "id": "mirc-line",
+   "title": {
+    "no": "Installere i mIRC uten program",
+    "da": "Installere i mIRC uden program",
+    "sv": "Installera i mIRC utan program",
+    "en": "Install in mIRC without a program"
+   },
+   "steps": {
+    "no": [
+     "Åpne nedlastingssiden og kopier mIRC-linjen. Det trengs ingen .exe, så Windows viser ingen advarsel.",
+     "Lim linjen inn i mIRC og trykk Enter. Du trenger mIRC 7.56 eller nyere.",
+     "Vent til det står ScoutLink OK. Velg språk og IRCop under ScoutLink, Innstillinger."
+    ],
+    "da": [
+     "Åbn downloadsiden og kopier mIRC-linjen. Der skal ikke bruges nogen .exe, så Windows viser ingen advarsel.",
+     "Indsæt linjen i mIRC og tryk Enter. Du skal bruge mIRC 7.56 eller nyere.",
+     "Vent til der står ScoutLink OK. Vælg sprog og IRCop under ScoutLink, Indstillinger."
+    ],
+    "sv": [
+     "Öppna nedladdningssidan och kopiera mIRC-raden. Ingen .exe behövs, så Windows visar ingen varning.",
+     "Klistra in raden i mIRC och tryck Enter. Du behöver mIRC 7.56 eller nyare.",
+     "Vänta tills det står ScoutLink OK. Välj språk och IRCop under ScoutLink, Inställningar."
+    ],
+    "en": [
+     "Open the download page and copy the mIRC line. No .exe is needed, so Windows shows no warning.",
+     "Paste the line into mIRC and press Enter. You need mIRC 7.56 or newer.",
+     "Wait until it says ScoutLink OK. Choose language and IRCop under ScoutLink, Settings."
+    ]
+   },
+   "image": "07-mirc-line.png"
+  }
+ ],
+ "scripts": {
+  "default_language": "no",
+  "languages": {
+   "da": {
+    "label": "Dansk",
+    "short": "d"
+   },
+   "no": {
+    "label": "Norsk",
+    "short": "n"
+   },
+   "sv": {
+    "label": "Svenska",
+    "short": "s"
+   },
+   "en": {
+    "label": "English",
+    "short": "e"
+   }
+  },
+  "menu": {
+   "da": {
+    "root": "ScoutLink",
+    "warn": "Advar",
+    "kick": "Kick",
+    "ban": "Ban {minutes} min",
+    "ban_wide": "Hele adressen (*!*@host)",
+    "other": "Egen grund...",
+    "other_prompt": "Grund",
+    "wrong": "Forkert kanal",
+    "chat": "Start en snak",
+    "chanserv": "ChanServ",
+    "ircop": "IRCop",
+    "languages": "Andet sprog",
+    "settings": "Indstillinger",
+    "language": "Sprog",
+    "ircop_toggle": "IRCop-menu",
+    "autoreply": "Autosvar",
+    "update": "Søg efter opdatering",
+    "version": "Version",
+    "on": "til",
+    "off": "fra"
+   },
+   "no": {
+    "root": "ScoutLink",
+    "warn": "Advar",
+    "kick": "Kick",
+    "ban": "Ban {minutes} min",
+    "ban_wide": "Hele adressen (*!*@host)",
+    "other": "Egen grunn...",
+    "other_prompt": "Grunn",
+    "wrong": "Feil kanal",
+    "chat": "Start en prat",
+    "chanserv": "ChanServ",
+    "ircop": "IRCop",
+    "languages": "Annet språk",
+    "settings": "Innstillinger",
+    "language": "Språk",
+    "ircop_toggle": "IRCop-meny",
+    "autoreply": "Autosvar",
+    "update": "Se etter oppdatering",
+    "version": "Versjon",
+    "on": "på",
+    "off": "av"
+   },
+   "sv": {
+    "root": "ScoutLink",
+    "warn": "Varna",
+    "kick": "Kicka",
+    "ban": "Banna {minutes} min",
+    "ban_wide": "Hela adressen (*!*@host)",
+    "other": "Egen anledning...",
+    "other_prompt": "Anledning",
+    "wrong": "Fel kanal",
+    "chat": "Starta ett samtal",
+    "chanserv": "ChanServ",
+    "ircop": "IRCop",
+    "languages": "Annat språk",
+    "settings": "Inställningar",
+    "language": "Språk",
+    "ircop_toggle": "IRCop-meny",
+    "autoreply": "Autosvar",
+    "update": "Sök efter uppdatering",
+    "version": "Version",
+    "on": "på",
+    "off": "av"
+   },
+   "en": {
+    "root": "ScoutLink",
+    "warn": "Warn",
+    "kick": "Kick",
+    "ban": "Ban {minutes} min",
+    "ban_wide": "Whole address (*!*@host)",
+    "other": "Own reason...",
+    "other_prompt": "Reason",
+    "wrong": "Wrong channel",
+    "chat": "Start a chat",
+    "chanserv": "ChanServ",
+    "ircop": "IRCop",
+    "languages": "Other language",
+    "settings": "Settings",
+    "language": "Language",
+    "ircop_toggle": "IRCop menu",
+    "autoreply": "Auto reply",
+    "update": "Check for update",
+    "version": "Version",
+    "on": "on",
+    "off": "off"
+   }
+  },
+  "endings": {
+   "da": {
+    "rules": "Læs vores regler på www.scoutlink.net/rules",
+    "ban": "For mere information, se www.scoutlink.net/banned"
+   },
+   "no": {
+    "rules": "Les reglene våre på www.scoutlink.net/rules",
+    "ban": "For mer informasjon, se www.scoutlink.net/banned"
+   },
+   "sv": {
+    "rules": "Läs reglerna på www.scoutlink.net/rules",
+    "ban": "För mer information, se www.scoutlink.net/banned"
+   },
+   "en": {
+    "rules": "Read our rules at www.scoutlink.net/rules",
+    "ban": "For more information go to www.scoutlink.net/banned"
+   }
+  },
+  "kickban": {
+   "minutes": 10
+  },
+  "reasons": [
+   {
+    "id": "swear",
+    "label": {
+     "da": "Bande",
+     "no": "Banning",
+     "sv": "Svordomar",
+     "en": "Swearing"
+    },
+    "warn": {
+     "da": "Vær venlig at lade være med at bande.",
+     "no": "Vær så snill og IKKE bann!",
+     "sv": "Svär inte här.",
+     "en": "Please do NOT swear in here."
+    },
+    "kick": {
+     "da": "Det er ikke tilladt at bande på ScoutLink!",
+     "no": "Stygt språk er ikke tillatt i kanalen!",
+     "sv": "Det är inte tillåtet att svära på ScoutLink!",
+     "en": "No swearing allowed on ScoutLink!"
+    },
+    "warn_pm": false
+   },
+   {
+    "id": "spam",
+    "label": {
+     "da": "Spam",
+     "no": "Spam",
+     "sv": "Spam",
+     "en": "Spam"
+    },
+    "warn": {
+     "da": "Vær venlig ikke at floode.",
+     "no": "Ikke flood kanalen! (ikke send masse unødvendige meldinger)",
+     "sv": "Översvämma inte kanalen med skräp och struntprat.",
+     "en": "Please don't flood the channel with rubbish."
+    },
+    "kick": {
+     "da": "Vær venlig ikke at floode kanalen.",
+     "no": "Ikke flood kanalen!",
+     "sv": "Översvämma inte kanalen med skräp och struntprat.",
+     "en": "Please don't flood the channel with rubbish."
+    },
+    "warn_pm": false
+   },
+   {
+    "id": "caps",
+    "label": {
+     "da": "Store bogstaver",
+     "no": "Store bokstaver",
+     "sv": "Versaler",
+     "en": "Caps lock"
+    },
+    "warn": {
+     "da": "Brug ikke store bogstaver! - det er som at RÅBE!",
+     "no": "Ikke bruk store bokstaver - det regnes som ROPING!",
+     "sv": "Använd inte stora bokstäver - det räknas som att skrika och det gör ont i öronen!",
+     "en": "Please don't use capital letters - it counts as SHOUTING and it hurts our ears!"
+    },
+    "kick": {
+     "da": "Brug ikke store bogstaver - det er som at RÅBE!",
+     "no": "Ikke bruk store bokstaver! Det regnes som ROPING!",
+     "sv": "Använd inte stora bokstäver - det räknas som att SKRIKA!",
+     "en": "Don't use capital letters - it counts as SHOUTING!"
+    },
+    "warn_pm": false
+   },
+   {
+    "id": "date",
+    "label": {
+     "da": "Dating",
+     "no": "Dating",
+     "sv": "Dejting",
+     "en": "Dating"
+    },
+    "warn": {
+     "da": "ScoutLink er en spejderchat - IKKE et sted at finde en kæreste.",
+     "no": "ScoutLink er en speiderchat - IKKE et sted for å finne kjæreste.",
+     "sv": "ScoutLink är en scoutchatt - INTE ett ställe att dejta på!",
+     "en": "ScoutLink is a scout chat - NOT a dating service."
+    },
+    "kick": {
+     "da": "ScoutLink er en spejderchat - IKKE en datingside.",
+     "no": "ScoutLink er en speiderchat - IKKE et sted for å finne kjæreste.",
+     "sv": "ScoutLink är en scoutchatt - INTE ett ställe att dejta på!",
+     "en": "ScoutLink is a scout chat - NOT a dating service."
+    },
+    "warn_pm": false
+   },
+   {
+    "id": "nick",
+    "label": {
+     "da": "Grimt nick",
+     "no": "Stygt nick",
+     "sv": "Fult nick",
+     "en": "Bad nick"
+    },
+    "warn_pm": true,
+    "warn": {
+     "da": "Dit nick er upassende for ScoutLink. Skift det med kommandoen /nick nytnick, hvor du erstatter nytnick med dit NYE nick.",
+     "no": "Nicket ditt er upassende for ScoutLink. Bytt det med kommandoen /nick nyttnick, der du bytter ut nyttnick med det NYE nicket ditt.",
+     "sv": "Ditt nick är olämpligt för ScoutLink. Byt det med kommandot /nick nyttnick, där du byter ut nyttnick mot ditt NYA nick.",
+     "en": "Your nick is not suitable for ScoutLink. Please change it with the command /nick newnick, replacing newnick with your NEW nick."
+    },
+    "kick": {
+     "da": "Dit nick er upassende for ScoutLink. Skift det venligst!",
+     "no": "Nicket ditt er upassende. Vennligst bytt det!",
+     "sv": "Ditt nick är olämpligt för ScoutLink. Byt det, tack!",
+     "en": "Your nick is not suitable for ScoutLink. Please change it!"
+    }
+   }
+  ],
+  "wrong_channel": [
+   {
+    "id": "eng",
+    "label": "#english",
+    "say": "If you want to write in English, please /part {chan} and /join #english",
+    "kick": "If you want to write in English, please /join #english"
+   },
+   {
+    "id": "esp",
+    "label": "#espanol",
+    "say": "Si quieres hablar en español, escribe /part {chan} y /join #espanol",
+    "kick": "Si quieres hablar en español, escribe /join #espanol"
+   },
+   {
+    "id": "fra",
+    "label": "#francais",
+    "say": "Pour parler en français, tapez /part {chan} puis /join #francais. Merci !",
+    "kick": "Pour parler en français, tapez /join #francais. Merci !"
+   },
+   {
+    "id": "deu",
+    "label": "#deutsch",
+    "say": "Wenn du Deutsch schreiben möchtest, tippe bitte /part {chan} und /join #deutsch",
+    "kick": "Wenn du Deutsch schreiben möchtest, tippe bitte /join #deutsch"
+   },
+   {
+    "id": "por",
+    "label": "#portuguese",
+    "say": "Se você quer falar português, por favor digite /part {chan} e /join #portuguese",
+    "kick": "Se você quer falar português, por favor digite /join #portuguese"
+   },
+   {
+    "id": "ita",
+    "label": "#italiano",
+    "say": "Se vuoi parlare italiano, scrivi /part {chan} e /join #italiano",
+    "kick": "Se vuoi parlare italiano, scrivi /join #italiano"
+   },
+   {
+    "id": "scada",
+    "label": "#scandinavia (dk)",
+    "say": "Hvis du vil skrive på dansk, så skriv /part {chan} og /join #scandinavia",
+    "kick": "Hvis du vil skrive på dansk, så skriv /join #scandinavia"
+   },
+   {
+    "id": "scano",
+    "label": "#scandinavia (no)",
+    "say": "Hvis du vil skrive på norsk, vennligst skriv /part {chan} og /join #scandinavia",
+    "kick": "Hvis du vil skrive på norsk, vennligst skriv /join #scandinavia"
+   },
+   {
+    "id": "scasv",
+    "label": "#scandinavia (se)",
+    "say": "Om du vill prata svenska, vänligen skriv /part {chan} och /join #scandinavia",
+    "kick": "Om du vill prata svenska, vänligen skriv /join #scandinavia"
+   },
+   {
+    "id": "chi",
+    "label": "#chinese",
+    "say": "如果你想说中文，请输入 /part {chan} 然后 /join #chinese",
+    "kick": "如果你想说中文，请输入 /join #chinese"
+   },
+   {
+    "id": "dut",
+    "label": "#dutch",
+    "say": "Als je Nederlands wilt praten, typ /part {chan} en /join #dutch",
+    "kick": "Als je Nederlands wilt praten, typ /join #dutch"
+   },
+   {
+    "id": "int",
+    "label": "#international",
+    "say": "The only languages allowed in {chan} are Norwegian, Danish and Swedish. To chat in another language, please /part {chan} and /join #international",
+    "kick": "The only languages allowed in {chan} are Norwegian, Danish and Swedish. To chat in another language, please /join #international"
+   }
+  ],
+  "starters": {
+   "da": {
+    "Aktivitet": "hvad synes du er den sjoveste spejderaktivitet?",
+    "Tur": "hvornår var du sidst på spejdertur? :)",
+    "Mad": "hvad er din yndlingsmad?",
+    "Turmad": "hvad er det bedste du har lavet over bål?",
+    "Mærke": "hvilket aktivitetsmærke er dit yndlingsmærke?",
+    "Spil": "hvilken leg er din yndlingsleg til spejder?",
+    "Job": "hvad vil du arbejde med, når du bliver stor?",
+    "Lejr": "har du været på spejderlejr? Hvad er det bedste ved at være på lejr?"
+   },
+   "no": {
+    "Aktivitet": "hva synes du er den aller artigste speideraktiviteten?",
+    "Tur": "når var du sist på speidertur? :)",
+    "Mat": "hva er din favorittmat?",
+    "Turmat": "hva er det beste du har laget på bål?",
+    "Merke": "hvilket aktivitetsmerke er ditt favorittmerke?",
+    "Lek": "hvilken lek er din favorittlek i speideren?",
+    "Jobb": "hva har du lyst til å jobbe med når du blir stor?",
+    "Leir": "har du vært på speiderleir? Hva er det beste med å være på leir?"
+   },
+   "sv": {
+    "Aktivitet": "vad tycker du är den roligaste scoutaktiviteten?",
+    "Tur": "när var du senast på hajk? :)",
+    "Mat": "vad är din favoritmat?",
+    "Turmat": "vad är det godaste du har lagat över lägereld?",
+    "Märke": "vilket aktivitetsmärke är ditt favoritmärke?",
+    "Spel": "vilken lek är din favoritlek på scouterna?",
+    "Jobb": "vad vill du jobba med när du blir stor?",
+    "Läger": "har du varit på scoutläger? Vad är det bästa med att vara på läger?"
+   },
+   "en": {
+    "Activity": "what is your favourite Scouting activity?",
+    "Camping": "when did you last go camping? :)",
+    "Food": "what is your favourite food?",
+    "Badge": "what is your favourite Scout badge?",
+    "Games": "what is your favourite game to play at Scouts?",
+    "Job": "what job do you want to do when you're older?"
+   }
+  },
+  "autoreply": {
+   "enabled": true,
+   "exempt": [
+    "ChanServ",
+    "NickServ",
+    "MemoServ",
+    "OperServ",
+    "BotServ",
+    "HostServ",
+    "Global"
+   ],
+   "lines": [
+    "Hello {nick}! I normally don't reply to private messages. Try talking in the channel so more people can join in. If you need help, join #help (type /join #help) or tell me what you need help with.",
+    "If you just want to chat, please use the channels instead of private messages (see https://www.scoutlink.net/rules/)"
+   ]
+  }
+ }
+}

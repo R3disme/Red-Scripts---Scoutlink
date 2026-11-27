@@ -1,0 +1,153 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.plan.outputs.release }}
+      version: ${{ steps.plan.outputs.version }}
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Validate
+        id: check
+        run: |
+          set +e
+          python tools/build.py --check
+          code=$?
+          if [ "$code" = "1" ]; then exit 1; fi
+          if [ "$code" = "3" ]; then echo "stale=true" >> "$GITHUB_OUTPUT"; else echo "stale=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Note on pull requests
+        if: github.event_name == 'pull_request' && steps.check.outputs.stale == 'true'
+        run: echo "::notice::Generated files are out of date. Run python tools/build.py, or they are rebuilt automatically after merge."
+
+      # NO: Øker versjonen og lager en release når kildene er endret siden forrige tag
+      # SV: Höjer versionen och skapar en release när källorna ändrats sedan senaste taggen
+      # DA: Hæver versionen og laver en release når kilderne er ændret siden sidste tag
+      # EN: Bumps the version and releases when sources changed since the last tag
+      - name: Plan release
+        id: plan
+        if: github.event_name != 'pull_request'
+        run: python tools/release.py plan >> "$GITHUB_OUTPUT"
+
+      - name: Build and commit
+        id: commit
+        if: github.event_name != 'pull_request'
+        run: |
+          python tools/build.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A dist docs installer.yml
+          if ! git diff --cached --quiet; then
+            if [ "${{ steps.plan.outputs.release }}" = "true" ]; then
+              git commit -m "Release v${{ steps.plan.outputs.version }}"
+            else
+              git commit -m "Rebuild generated files"
+            fi
+            git push
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  installers:
+    needs: scripts
+    if: needs.scripts.outputs.release == 'true'
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.scripts.outputs.sha }}
+
+      - uses: actions/setup-python@v6
+        if: runner.os == 'Windows'
+        with:
+          python-version: "3.12"
+
+      - name: Install tools (Windows)
+        if: runner.os == 'Windows'
+        run: python -m pip install -r requirements.txt pyinstaller
+
+      - name: Install tools (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk python3-pip
+          python3 -m pip install --user -r requirements.txt pyinstaller
+
+      - name: Build installer (Windows)
+        if: runner.os == 'Windows'
+        run: python tools/build_installer.py
+
+      - name: Build installer (Linux)
+        if: runner.os == 'Linux'
+        run: python3 tools/build_installer.py
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: installer-${{ runner.os }}
+          path: build/out/*
+
+  release:
+    needs: [scripts, installers]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.scripts.outputs.sha }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Release notes
+        run: |
+          python tools/release.py notes "v${{ needs.scripts.outputs.version }}" > notes.md
+          echo "TITLE=$(python tools/release.py title "v${{ needs.scripts.outputs.version }}")" >> "$GITHUB_ENV"
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ needs.scripts.outputs.version }}" \
+            --target "${{ needs.scripts.outputs.sha }}" \
+            --title "$TITLE" \
+            --notes-file notes.md \
+            --latest \
+            dist/mirc/scoutlink.mrc \
+            dist/hexchat/scoutlink.py \
+            dist/hexdroid/scoutlink.hex \
+            dist/version.txt \
+            artifacts/*
