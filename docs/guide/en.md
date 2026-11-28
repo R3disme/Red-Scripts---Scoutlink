@@ -2,6 +2,24 @@
 
 This installer is version 0.0.1 · [Open the download page](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest) · [Norsk](no.md) · [Dansk](da.md) · [Svenska](sv.md)
 
+<a id="features"></a>
+
+## Features
+
+- **Right-click menu on every nick**: warn, kick and ban for 10 minutes, always with a link to the rules.
+- **Four languages**: Danish, Norwegian, Swedish and English. Under *Other language* you send the message in the language the person writes in.
+- **Wrong channel**: send someone to the right language channel (#english, #deutsch, #scandinavia (no) and more) with a message in their own language.
+- **Start a chat**: friendly questions about camp, food, hikes and badges that get quiet people talking.
+- **Two kinds of ban**: just the person (`*!ident@host`) or the whole address (`*!*@host`) if they come back with a new name. The ban removes itself.
+- **Own reason**: type your own text when none of the reasons fit.
+- **Short commands** for fast typists, for example `/wcapse Ola` or `/kbspame Ola`, plus `/rules` or `/safety` to remind everyone of the rules.
+- **ChanServ in one click**: op, deop, voice and devoice.
+- **IRCop menu** (turn it on in the settings): modes, SAJoin/SAPart, Sanick, Nicklock, flood and user limits, topic lock and more.
+- **Auto reply**: a friendly answer when someone sends you a private message, pointing them to the channel or #help.
+- **Updates itself**: checks for a new version once a day and asks before updating. Your settings are kept.
+- **Works in mIRC, ZoiteChat/HexChat and HexDroid**, with an installer for Windows and Linux, or one line you paste into mIRC.
+- **Practise without sending**: the installer shows what would happen in the channel without sending anything.
+
 ## What do you want to do?
 
 - [Warn someone](#warn)
@@ -23,7 +41,7 @@ This installer is version 0.0.1 · [Open the download page](https://github.com/R
 2. Choose ScoutLink, then Warn.
 3. Pick the reason. The warning is sent in the channel with a link to the rules.
 
-![Warn someone](images/01-menu.png)
+![Warn someone](images/01-warn.png)
 
 <a id="kick"></a>
 
@@ -33,7 +51,7 @@ This installer is version 0.0.1 · [Open the download page](https://github.com/R
 2. Pick the reason. ChanServ kicks the person with that reason.
 3. Reason not listed? Choose Own reason and type it.
 
-![Kick someone](images/01-menu.png)
+![Kick someone](images/02-kick.png)
 
 <a id="ban"></a>
 
@@ -43,7 +61,7 @@ This installer is version 0.0.1 · [Open the download page](https://github.com/R
 2. Pick the reason. The person is banned and kicked.
 3. The ban is removed by itself after 10 minutes. Back with a new name? Use Whole address.
 
-![Keep someone out for 10 minutes](images/03-kickban.png)
+![Keep someone out for 10 minutes](images/03-ban.png)
 
 <a id="wrong"></a>
 
@@ -53,7 +71,7 @@ This installer is version 0.0.1 · [Open the download page](https://github.com/R
 2. Pick the channel for their language, for example #english.
 3. They get a message in their own language telling them where to go.
 
-![Send someone to the right channel](images/01-menu.png)
+![Send someone to the right channel](images/04-wrong-channel.png)
 
 <a id="chat"></a>
 
@@ -63,7 +81,7 @@ This installer is version 0.0.1 · [Open the download page](https://github.com/R
 2. Pick a topic, for example Camping or Food.
 3. You ask them a friendly question in the channel.
 
-![Get the channel talking](images/01-menu.png)
+![Get the channel talking](images/05-start-chat.png)
 
 <a id="commands"></a>
 
@@ -73,7 +91,7 @@ This installer is version 0.0.1 · [Open the download page](https://github.com/R
 2. Action: w = warn, k = kick, kb = ban, kbh = ban whole address.
 3. Language: d = Danish, n = Norwegian, s = Swedish, e = English. Own reason: /koe Ola text.
 
-![Go faster with commands](images/02-commands.png)
+![Go faster with commands](images/06-commands.png)
 
 <a id="settings"></a>
 
@@ -83,7 +101,7 @@ This installer is version 0.0.1 · [Open the download page](https://github.com/R
 2. Choose Language to change the language of the menu and messages.
 3. Turn the IRCop menu and Auto reply on or off. Your choices are kept when updating.
 
-![Change language, IRCop and auto reply](images/04-settings.png)
+![Change language, IRCop and auto reply](images/07-settings.png)
 
 <a id="update"></a>
 
@@ -93,7 +111,7 @@ This installer is version 0.0.1 · [Open the download page](https://github.com/R
 2. When a new version is out you are asked to update. Press Yes.
 3. Want to check right now? Type /sl update.
 
-![Keep the script up to date](images/05-update.png)
+![Keep the script up to date](images/08-update.png)
 
 <a id="phone"></a>
 
@@ -103,7 +121,7 @@ This installer is version 0.0.1 · [Open the download page](https://github.com/R
 2. In HexDroid: tap the menu, Scripts and Import file, and choose scoutlink.hex.
 3. Type /sl and the nick in a channel to open the panel with buttons.
 
-![Use ScoutLink on your phone](images/06-phone.png)
+![Use ScoutLink on your phone](images/09-phone.png)
 
 <a id="mirc-line"></a>
 
@@ -113,4 +131,4 @@ This installer is version 0.0.1 · [Open the download page](https://github.com/R
 2. Paste the line into mIRC and press Enter. You need mIRC 7.56 or newer.
 3. Wait until it says ScoutLink OK. Choose language and IRCop under ScoutLink, Settings.
 
-![Install in mIRC without a program](images/07-mirc-line.png)
+![Install in mIRC without a program](images/10-mirc-line.png)

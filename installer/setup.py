@@ -32,7 +32,7 @@ def resource_dir():
 
 def resource(name):
     base = resource_dir()
-    for c in (base / name, base / "dist" / name, base / "dist" / "mirc" / name, base / "dist" / "hexchat" / name,
+    for c in (base / name, base / "installer" / "assets" / name, base / "dist" / name, base / "dist" / "mirc" / name, base / "dist" / "hexchat" / name,
               base / "docs" / "guide" / "images" / name):
         if c.exists():
             return c
@@ -42,15 +42,22 @@ def resource(name):
 CONFIG = json.loads(resource("installer-config.json").read_text(encoding="utf-8"))
 SCRIPTS = CONFIG["scripts"]
 
+# NO: Fargene er hentet fra scoutlink.net (logo, toppfelt og meny).
+# EN: Colours are taken from scoutlink.net (logo, header and menu bar).
+BRAND = {"navy": "#1d1756", "yellow": "#ecac00", "lime": "#bed600", "magenta": "#e2007a"}
 PALETTES = {
-    "light": {"bg": "#f6f7f9", "surface": "#ffffff", "text": "#1f2328", "muted": "#5f6b7a", "border": "#d0d7de",
-              "accent": "#2e7d32", "accent_hover": "#256b29", "accent_soft": "#e8f5e9", "accent_text": "#ffffff",
-              "side": "#1b5e20", "side_text": "#ffffff", "side_muted": "#a5d6a7", "ok": "#2e7d32", "warn": "#b26a00",
-              "err": "#c62828", "chat": "#f1f3f5"},
-    "dark": {"bg": "#15181c", "surface": "#1e2227", "text": "#e6e8eb", "muted": "#9aa3ad", "border": "#343a40",
-             "accent": "#66bb6a", "accent_hover": "#81c784", "accent_soft": "#203524", "accent_text": "#0d1f10",
-             "side": "#0f2412", "side_text": "#e8f5e9", "side_muted": "#6fa874", "ok": "#81c784", "warn": "#ffb74d",
-             "err": "#ef5350", "chat": "#252a30"},
+    "light": {"bg": "#f0f0f0", "surface": "#ffffff", "text": "#222222", "muted": "#575760", "border": "#d4d4dc",
+              "accent": "#1d1756", "accent_hover": "#2b2478", "accent_soft": "#fdf1cf", "accent_text": "#ffffff",
+              "button": "#bed600", "button_hover": "#cde33a", "button_text": "#1d1756", "link": "#1e73be",
+              "badge": "#ecac00", "badge_text": "#1d1756", "rule": "#ecac00",
+              "side": "#1d1756", "side_text": "#ffffff", "side_muted": "#a7a3d9", "side_now": "#ecac00",
+              "ok": "#5f7000", "warn": "#a86400", "err": "#c62828", "chat": "#f7f7f9"},
+    "dark": {"bg": "#12102e", "surface": "#1c1946", "text": "#f1f1f6", "muted": "#a9a7c8", "border": "#34306a",
+             "accent": "#ecac00", "accent_hover": "#f5c040", "accent_soft": "#2c2754", "accent_text": "#1d1756",
+             "button": "#bed600", "button_hover": "#cde33a", "button_text": "#1d1756", "link": "#6fb1f0",
+             "badge": "#ecac00", "badge_text": "#1d1756", "rule": "#ecac00",
+             "side": "#0c0a24", "side_text": "#ffffff", "side_muted": "#8f8bc4", "side_now": "#ecac00",
+             "ok": "#bed600", "warn": "#ecac00", "err": "#ff6b7a", "chat": "#17143a"},
 }
 
 
@@ -547,6 +554,15 @@ def practice_result(action, item, lang, nick, chan="#scandinavia"):
     return ("say", "{}, {}".format(nick, fill(SCRIPTS["starters"][lang][key]))), None, [fmt_menu(lang, "chat"), key]
 
 
+def pick_family(root):
+    from tkinter import font as tkfont
+    have = {f.lower() for f in tkfont.families(root)}
+    for name in ("Verdana", "DejaVu Sans", "Segoe UI", "Noto Sans"):
+        if name.lower() in have:
+            return name
+    return "TkDefaultFont"
+
+
 class Btn(tk.Label):
     def __init__(self, master, app, text, command, kind="primary", **kw):
         self.app = app
@@ -564,9 +580,9 @@ class Btn(tk.Label):
         if not self.enabled:
             self.configure(bg=p["border"], fg=p["muted"], cursor="arrow")
         elif self.kind == "primary":
-            self.configure(bg=p["accent_hover"] if hover else p["accent"], fg=p["accent_text"], cursor="hand2")
+            self.configure(bg=p["button_hover"] if hover else p["button"], fg=p["button_text"], cursor="hand2")
         elif self.kind == "link":
-            self.configure(bg=self.master["bg"], fg=p["accent"], cursor="hand2", padx=0, pady=2,
+            self.configure(bg=self.master["bg"], fg=p["link"], cursor="hand2", padx=0, pady=2,
                            font=self.app.font(10, False, underline=hover))
         else:
             self.configure(bg=p["accent_soft"] if hover else p["surface"], fg=p["text"], cursor="hand2",
@@ -611,6 +627,11 @@ class Wizard(tk.Tk):
         self.lang = guess if guess in CONFIG["texts"] else next(iter(CONFIG["texts"]))
         self.mode = "dark" if system_dark() else "light"
         self.p = PALETTES[self.mode]
+        self.family = pick_family(self)
+        self.logo = self.load_image("scoutlink-logo-96.png")
+        icon = self.load_image("scoutlink-logo-48.png")
+        if icon:
+            self.iconphoto(True, icon)
         self.title("{} {}".format(CONFIG["title"], CONFIG["version"]))
         self.geometry("1080x760")
         self.minsize(960, 660)
@@ -646,7 +667,7 @@ class Wizard(tk.Tk):
         return text.format(**kw) if kw else text
 
     def font(self, size, bold=False, underline=False):
-        f = ["Segoe UI" if os.name == "nt" else "TkDefaultFont", size]
+        f = [self.family, size]
         if bold:
             f.append("bold")
         if underline:
@@ -666,20 +687,26 @@ class Wizard(tk.Tk):
         side = tk.Frame(self, bg=p["side"], width=240)
         side.pack(side="left", fill="y")
         side.pack_propagate(False)
-        tk.Label(side, text=CONFIG["title"], font=self.font(16, True), bg=p["side"], fg=p["side_text"],
-                 anchor="w", justify="left", wraplength=200).pack(anchor="w", padx=22, pady=(26, 2))
+        stripe = tk.Frame(side, bg=p["side"], height=6)
+        stripe.pack(fill="x")
+        for i, c in enumerate(("yellow", "magenta", "lime", "navy")):
+            tk.Frame(stripe, bg=BRAND[c] if c != "navy" else "#4a43a8").place(relx=i / 4, rely=0, relwidth=0.25, relheight=1)
+        if self.logo:
+            tk.Label(side, image=self.logo, bg=p["side"]).pack(anchor="w", padx=18, pady=(18, 0))
+        tk.Label(side, text=CONFIG["title"], font=self.font(15, True), bg=p["side"], fg=p["side_text"],
+                 anchor="w", justify="left", wraplength=200).pack(anchor="w", padx=22, pady=(10, 2))
         tk.Label(side, text="v" + self.files_version, font=self.font(10), bg=p["side"], fg=p["side_muted"]).pack(anchor="w", padx=22)
         steps = self.steps()
         shown = self.return_to if self.step == "practice" else self.step
         current = steps.index(shown) if shown in steps else -1
         box = tk.Frame(side, bg=p["side"])
-        box.pack(anchor="w", padx=22, pady=30, fill="x")
+        box.pack(anchor="w", padx=22, pady=(22, 10), fill="x")
         for i, s in enumerate(steps):
             done = i < current or (self.run_done and s == "install")
             now = i == current
             mark = "✓" if done and not now else ("●" if now else "○")
             tk.Label(box, text="{}  {}".format(mark, self.t("step_" + s)), font=self.font(12, now), bg=p["side"],
-                     fg=p["side_text"] if (now or done) else p["side_muted"], anchor="w").pack(anchor="w", pady=7)
+                     fg=p["side_now"] if now else (p["side_text"] if done else p["side_muted"]), anchor="w").pack(anchor="w", pady=6)
         bottom = tk.Frame(side, bg=p["side"])
         bottom.pack(side="bottom", anchor="w", padx=22, pady=22, fill="x")
         tk.Label(bottom, text=self.t("ui_language"), font=self.font(9), bg=p["side"], fg=p["side_muted"]).pack(anchor="w")
@@ -749,7 +776,8 @@ class Wizard(tk.Tk):
 
     def heading(self, title, sub=None):
         p = self.p
-        tk.Label(self.body, text=title, font=self.font(22, True), bg=p["bg"], fg=p["text"], anchor="w").pack(anchor="w")
+        tk.Label(self.body, text=title, font=self.font(21, True), bg=p["bg"], fg=p["text"], anchor="w").pack(anchor="w")
+        tk.Frame(self.body, bg=p["rule"], width=56, height=4).pack(anchor="w", pady=(6, 0 if sub else 14))
         if sub:
             tk.Label(self.body, text=sub, font=self.font(11), bg=p["bg"], fg=p["muted"], wraplength=760, justify="left",
                      anchor="w").pack(anchor="w", pady=(6, 18))
@@ -990,7 +1018,7 @@ class Wizard(tk.Tk):
         self.heading(self.t("run_uninstall" if self.action == "uninstall" else "run_install"))
         bar_bg = tk.Frame(self.body, bg=p["border"], height=8)
         bar_bg.pack(fill="x", pady=(0, 14))
-        self.bar_fg = tk.Frame(bar_bg, bg=p["accent"], height=8)
+        self.bar_fg = tk.Frame(bar_bg, bg=p["button"], height=8)
         self.bar_fg.place(x=0, y=0, relheight=1, relwidth=0)
         self.log = tk.Text(self.body, height=10, wrap="word", font=self.font(10), bg=p["surface"], fg=p["text"], relief="flat",
                            highlightthickness=1, highlightbackground=p["border"], padx=10, pady=8)
@@ -1063,6 +1091,12 @@ class Wizard(tk.Tk):
         except OSError as e:
             messagebox.showerror(CONFIG["title"], str(e))
 
+    def load_image(self, name):
+        try:
+            return tk.PhotoImage(master=self, file=str(resource(name)))
+        except (tk.TclError, FileNotFoundError):
+            return None
+
     def scaled_image(self, name, width):
         try:
             img = tk.PhotoImage(file=str(resource(name)))
@@ -1117,9 +1151,9 @@ class Wizard(tk.Tk):
             box = tk.Frame(steps, bg=p["surface"], highlightthickness=1, highlightbackground=p["border"], padx=10, pady=8)
             box.grid(row=0, column=i - 1, sticky="nsew", padx=(0, 8))
             steps.columnconfigure(i - 1, weight=1, uniform="s")
-            tk.Label(box, text=str(i), font=self.font(12, True), bg=p["accent"], fg=p["accent_text"], width=2).pack(side="left", anchor="n")
+            tk.Label(box, text=str(i), font=self.font(12, True), bg=p["badge"], fg=p["badge_text"], width=2).pack(side="left", anchor="n")
             self.label(box, s, 10, wrap=int(760 / max(1, count)) - 90, bg=p["surface"]).pack(side="left", padx=8, anchor="n")
-        img = self.scaled_image(task["image"], 640)
+        img = self.scaled_image(task["image"], 760)
         if img:
             tk.Label(self.body, image=img, bg=p["bg"]).pack(anchor="w")
         self.back_btn.set_enabled(True)
@@ -1177,7 +1211,7 @@ class Wizard(tk.Tk):
             inner.pack(anchor="w")
             for n, (value, text) in enumerate(options):
                 on = st[key] == value
-                b = tk.Label(inner, text=text, font=self.font(10, on), anchor="w", padx=10, pady=3, cursor="hand2", width=20,
+                b = tk.Label(inner, text=text, font=self.font(10, on), anchor="w", padx=10, pady=3, cursor="hand2", width=24,
                              bg=p["accent_soft"] if on else p["surface"], fg=p["accent"] if on else p["text"])
                 b.grid(row=n % 6, column=n // 6, sticky="w")
                 b.bind("<Button-1>", lambda e, k=key, v=value: self.practice_set(**{k: v}))

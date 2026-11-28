@@ -14,6 +14,7 @@ def main():
     subprocess.run([sys.executable, str(ROOT / "tools" / "build.py")], check=True)
     data = [ROOT / "dist" / "installer-config.json", ROOT / "dist" / "mirc" / "scoutlink.mrc", ROOT / "dist" / "hexchat" / "scoutlink.py"]
     data += sorted((ROOT / "docs" / "guide" / "images").glob("*.png"))
+    data += sorted((ROOT / "installer" / "assets").glob("*.png"))
     args = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onefile", "--windowed", "--name", name,
             "--distpath", str(ROOT / "build" / "out"), "--workpath", str(ROOT / "build" / "work"),
             "--specpath", str(ROOT / "build")]

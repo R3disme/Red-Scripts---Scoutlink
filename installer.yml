@@ -28,9 +28,77 @@ installer:
   publisher: ScoutLink Scandinavia
   exe_name: ScoutLink-Setup
 
+# NO: Funksjonslisten øverst i guiden på hvert språk
+# SV: Funktionslistan överst i guiden på varje språk
+# DA: Funktionslisten øverst i guiden på hvert sprog
+# EN: The feature list at the top of the guide in each language
+features:
+  title:
+    "no": Funksjoner
+    da: Funktioner
+    sv: Funktioner
+    en: Features
+  items:
+    "no":
+      - "**Høyreklikkmeny på hvert nick**: advar, kick og ban i 10 minutter, alltid med lenke til reglene."
+      - "**Fire språk**: dansk, norsk, svensk og engelsk. Under *Annet språk* sender du meldingen på språket personen skriver på."
+      - "**Feil kanal**: send noen til riktig språkkanal (#english, #deutsch, #scandinavia (no) og flere) med en melding på deres eget språk."
+      - "**Start en prat**: vennlige spørsmål om leir, mat, turer og merker som får stille folk til å snakke."
+      - "**Ban på to måter**: bare personen (`*!ident@host`) eller hele adressen (`*!*@host`) hvis de kommer tilbake med nytt navn. Bannet fjernes av seg selv."
+      - "**Egen grunn**: skriv din egen tekst når ingen av årsakene passer."
+      - "**Korte kommandoer** for de som skriver fort, for eksempel `/wcapsn Ola` eller `/kbspame Ola`, og `/regler` eller `/sikkerhet` for å minne alle på reglene."
+      - "**ChanServ med ett klikk**: op, deop, voice og devoice."
+      - "**IRCop-meny** (slås på i innstillingene): modus, SAJoin/SAPart, Sanick, Nicklock, flood- og brukergrense, topiclock og mer."
+      - "**Autosvar**: et vennlig svar når noen sender deg privatmelding, med hint om å bruke kanalen eller #help."
+      - "**Oppdaterer seg selv**: ser etter ny versjon én gang i døgnet og spør før den oppdaterer. Innstillingene dine beholdes."
+      - "**Fungerer i mIRC, ZoiteChat/HexChat og HexDroid**, med installasjonsprogram for Windows og Linux, eller én linje du limer inn i mIRC."
+      - "**Øv uten å sende**: installasjonsprogrammet viser hva som ville skjedd i kanalen, uten å sende noe."
+    da:
+      - "**Højreklikmenu på hvert nick**: advar, kick og ban i 10 minutter, altid med link til reglerne."
+      - "**Fire sprog**: dansk, norsk, svensk og engelsk. Under *Andet sprog* sender du beskeden på det sprog personen skriver på."
+      - "**Forkert kanal**: send nogen til den rigtige sprogkanal (#english, #deutsch, #scandinavia (dk) og flere) med en besked på deres eget sprog."
+      - "**Start en snak**: venlige spørgsmål om lejr, mad, ture og mærker, der får stille folk til at snakke."
+      - "**Ban på to måder**: kun personen (`*!ident@host`) eller hele adressen (`*!*@host`), hvis de kommer tilbage med et nyt navn. Bannet fjernes af sig selv."
+      - "**Egen grund**: skriv din egen tekst, når ingen af årsagerne passer."
+      - "**Korte kommandoer** til dem der skriver hurtigt, for eksempel `/wcapsd Ola` eller `/kbspamd Ola`, og `/rules` eller `/safety` for at minde alle om reglerne."
+      - "**ChanServ med ét klik**: op, deop, voice og devoice."
+      - "**IRCop-menu** (slås til i indstillingerne): modes, SAJoin/SAPart, Sanick, Nicklock, flood- og brugergrænse, topiclock og mere."
+      - "**Autosvar**: et venligt svar, når nogen sender dig en privat besked, med et hint om at bruge kanalen eller #help."
+      - "**Opdaterer sig selv**: leder efter en ny version én gang i døgnet og spørger, før den opdaterer. Dine indstillinger beholdes."
+      - "**Virker i mIRC, ZoiteChat/HexChat og HexDroid**, med installationsprogram til Windows og Linux, eller én linje du indsætter i mIRC."
+      - "**Øv uden at sende**: installationsprogrammet viser, hvad der ville ske i kanalen, uden at sende noget."
+    sv:
+      - "**Högerklicksmeny på varje nick**: varna, kicka och banna i 10 minuter, alltid med länk till reglerna."
+      - "**Fyra språk**: danska, norska, svenska och engelska. Under *Annat språk* skickar du meddelandet på det språk personen skriver på."
+      - "**Fel kanal**: skicka någon till rätt språkkanal (#english, #deutsch, #scandinavia (se) och fler) med ett meddelande på deras eget språk."
+      - "**Starta ett samtal**: vänliga frågor om läger, mat, hajker och märken som får tysta personer att prata."
+      - "**Ban på två sätt**: bara personen (`*!ident@host`) eller hela adressen (`*!*@host`) om de kommer tillbaka med ett nytt namn. Bannet tas bort av sig självt."
+      - "**Egen anledning**: skriv din egen text när ingen av anledningarna passar."
+      - "**Korta kommandon** för den som skriver snabbt, till exempel `/wcapss Ola` eller `/kbspams Ola`, och `/rules` eller `/safety` för att påminna alla om reglerna."
+      - "**ChanServ med ett klick**: op, deop, voice och devoice."
+      - "**IRCop-meny** (slås på i inställningarna): lägen, SAJoin/SAPart, Sanick, Nicklock, flood- och användargräns, topiclock och mer."
+      - "**Autosvar**: ett vänligt svar när någon skickar dig ett privat meddelande, med tips om att använda kanalen eller #help."
+      - "**Uppdaterar sig själv**: letar efter en ny version en gång per dygn och frågar innan den uppdaterar. Dina inställningar behålls."
+      - "**Fungerar i mIRC, ZoiteChat/HexChat och HexDroid**, med installationsprogram för Windows och Linux, eller en rad som du klistrar in i mIRC."
+      - "**Öva utan att skicka**: installationsprogrammet visar vad som skulle hända i kanalen, utan att skicka något."
+    en:
+      - "**Right-click menu on every nick**: warn, kick and ban for 10 minutes, always with a link to the rules."
+      - "**Four languages**: Danish, Norwegian, Swedish and English. Under *Other language* you send the message in the language the person writes in."
+      - "**Wrong channel**: send someone to the right language channel (#english, #deutsch, #scandinavia (no) and more) with a message in their own language."
+      - "**Start a chat**: friendly questions about camp, food, hikes and badges that get quiet people talking."
+      - "**Two kinds of ban**: just the person (`*!ident@host`) or the whole address (`*!*@host`) if they come back with a new name. The ban removes itself."
+      - "**Own reason**: type your own text when none of the reasons fit."
+      - "**Short commands** for fast typists, for example `/wcapse Ola` or `/kbspame Ola`, plus `/rules` or `/safety` to remind everyone of the rules."
+      - "**ChanServ in one click**: op, deop, voice and devoice."
+      - "**IRCop menu** (turn it on in the settings): modes, SAJoin/SAPart, Sanick, Nicklock, flood and user limits, topic lock and more."
+      - "**Auto reply**: a friendly answer when someone sends you a private message, pointing them to the channel or #help."
+      - "**Updates itself**: checks for a new version once a day and asks before updating. Your settings are kept."
+      - "**Works in mIRC, ZoiteChat/HexChat and HexDroid**, with an installer for Windows and Linux, or one line you paste into mIRC."
+      - "**Practise without sending**: the installer shows what would happen in the channel without sending anything."
+
 guide:
   - id: warn
-    image: docs/guide/images/01-menu.png
+    image: docs/guide/images/01-warn.png
     title:
       "no": Advare noen
       da: Advare nogen
@@ -54,7 +122,7 @@ guide:
         - "Choose ScoutLink, then Warn."
         - "Pick the reason. The warning is sent in the channel with a link to the rules."
   - id: kick
-    image: docs/guide/images/01-menu.png
+    image: docs/guide/images/02-kick.png
     title:
       "no": Kaste ut noen
       da: Smide nogen ud
@@ -78,7 +146,7 @@ guide:
         - "Pick the reason. ChanServ kicks the person with that reason."
         - "Reason not listed? Choose Own reason and type it."
   - id: ban
-    image: docs/guide/images/03-kickban.png
+    image: docs/guide/images/03-ban.png
     title:
       "no": Stenge noen ute i 10 minutter
       da: Lukke nogen ude i 10 minutter
@@ -102,7 +170,7 @@ guide:
         - "Pick the reason. The person is banned and kicked."
         - "The ban is removed by itself after 10 minutes. Back with a new name? Use Whole address."
   - id: wrong
-    image: docs/guide/images/01-menu.png
+    image: docs/guide/images/04-wrong-channel.png
     title:
       "no": Sende noen til riktig kanal
       da: Sende nogen til den rigtige kanal
@@ -126,7 +194,7 @@ guide:
         - "Pick the channel for their language, for example #english."
         - "They get a message in their own language telling them where to go."
   - id: chat
-    image: docs/guide/images/01-menu.png
+    image: docs/guide/images/05-start-chat.png
     title:
       "no": Få liv i kanalen
       da: Få gang i kanalen
@@ -150,7 +218,7 @@ guide:
         - "Pick a topic, for example Camping or Food."
         - "You ask them a friendly question in the channel."
   - id: commands
-    image: docs/guide/images/02-commands.png
+    image: docs/guide/images/06-commands.png
     title:
       "no": Gjøre det raskere med kommandoer
       da: Gøre det hurtigere med kommandoer
@@ -174,7 +242,7 @@ guide:
         - "Action: w = warn, k = kick, kb = ban, kbh = ban whole address."
         - "Language: d = Danish, n = Norwegian, s = Swedish, e = English. Own reason: /koe Ola text."
   - id: settings
-    image: docs/guide/images/04-settings.png
+    image: docs/guide/images/07-settings.png
     title:
       "no": Bytte språk, IRCop og autosvar
       da: Skifte sprog, IRCop og autosvar
@@ -198,7 +266,7 @@ guide:
         - "Choose Language to change the language of the menu and messages."
         - "Turn the IRCop menu and Auto reply on or off. Your choices are kept when updating."
   - id: update
-    image: docs/guide/images/05-update.png
+    image: docs/guide/images/08-update.png
     title:
       "no": Holde scriptet oppdatert
       da: Holde scriptet opdateret
@@ -222,7 +290,7 @@ guide:
         - "When a new version is out you are asked to update. Press Yes."
         - "Want to check right now? Type /sl update."
   - id: phone
-    image: docs/guide/images/06-phone.png
+    image: docs/guide/images/09-phone.png
     title:
       "no": Bruke ScoutLink på mobilen
       da: Bruge ScoutLink på mobilen
@@ -246,7 +314,7 @@ guide:
         - "In HexDroid: tap the menu, Scripts and Import file, and choose scoutlink.hex."
         - "Type /sl and the nick in a channel to open the panel with buttons."
   - id: mirc-line
-    image: docs/guide/images/07-mirc-line.png
+    image: docs/guide/images/10-mirc-line.png
     title:
       "no": Installere i mIRC uten program
       da: Installere i mIRC uden program

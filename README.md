@@ -2,6 +2,8 @@
 
 ChanOp- og IRCop-script for ScoutLink Scandinavia, laget for **mIRC** (Windows), **ZoiteChat/HexChat** (Linux og Windows) og **HexDroid** (Android). Alt lages fra én kilde, så alle klienter får de samme meldingene på dansk, norsk, svensk og engelsk.
 
+**Funksjoner:** [norsk](docs/guide/no.md#features) · [dansk](docs/guide/da.md#features) · [svensk](docs/guide/sv.md#features) · [engelsk](docs/guide/en.md#features)
+
 ## Installer
 
 Last ned fra [siste release](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest):
@@ -72,6 +74,18 @@ git config core.hooksPath .githooks
 Bygger du lokalt før du pusher, har workeren ingenting å bygge. Den bare sjekker at alt stemmer, og er ferdig på noen sekunder. Skriv `[skip ci]` i commit-meldingen hvis du ikke vil at den skal kjøre i det hele tatt.
 
 Vil du teste installasjonsprogrammet uten å bygge det: `python installer/setup.py`.
+
+### Teste mot en lokal IRC-server
+
+`tools/testircd.py` er en liten IRC-server uten avhengigheter. Den har #scandinavia og språkkanalene, noen brukere (Kari, Per, Ola, Nora, Sven) og en enkel ChanServ som forstår KICK, OP og VOICE. Du får op når du joiner, og alt klienten sender, skrives ut i terminalen.
+
+```sh
+python tools/testircd.py
+```
+
+Koble til `127.0.0.1` port `6667` i mIRC, høyreklikk på et nick og prøv menyen. Få brukerne til å snakke med `nc 127.0.0.1 6668` og for eksempel `say Ola #scandinavia HEI ALLE SAMMEN!!!`. Skriv `rejoin` for å hente tilbake alle som er kastet ut.
+
+ZoiteChat/HexChat kobler til med TLS. Lag et sertifikat og start serveren med `--tls-port 6697` (se toppen av `tools/testircd.py`), og koble til med `/server -insecure 127.0.0.1 6697`.
 
 ### Utgivelser
 
