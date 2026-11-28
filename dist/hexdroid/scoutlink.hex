@@ -10,7 +10,7 @@ on LOAD {
   set %sl_lang no
   set %sl_ircop 0
   set %sl_autoreply 1
-  set %sl_version 0.0.1
+  set %sl_version 0.0.2
   set %sl_m $map()
   set %sl_wpm $map()
   set %sl_pk $map()
