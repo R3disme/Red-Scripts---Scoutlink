@@ -23,7 +23,7 @@ Denne installation er version 0.0.1 · [Åbn downloadsiden](https://github.com/R
 2. Vælg ScoutLink, så Advar.
 3. Vælg årsag. Advarslen sendes i kanalen med et link til reglerne.
 
-![Advare nogen](images/01-menu.png)
+![Advare nogen](images/01-warn.png)
 
 <a id="kick"></a>
 
@@ -33,7 +33,7 @@ Denne installation er version 0.0.1 · [Åbn downloadsiden](https://github.com/R
 2. Vælg årsag. ChanServ smider personen ud med begrundelsen.
 3. Findes årsagen ikke? Vælg Egen grund og skriv den selv.
 
-![Smide nogen ud](images/01-menu.png)
+![Smide nogen ud](images/02-kick.png)
 
 <a id="ban"></a>
 
@@ -43,7 +43,7 @@ Denne installation er version 0.0.1 · [Åbn downloadsiden](https://github.com/R
 2. Vælg årsag. Personen bannes og smides ud.
 3. Bannet fjernes af sig selv efter 10 minutter. Kommer de tilbage med nyt navn? Brug Hele adressen.
 
-![Lukke nogen ude i 10 minutter](images/03-kickban.png)
+![Lukke nogen ude i 10 minutter](images/03-ban.png)
 
 <a id="wrong"></a>
 
@@ -53,7 +53,7 @@ Denne installation er version 0.0.1 · [Åbn downloadsiden](https://github.com/R
 2. Vælg kanalen for det sprog de skriver på, for eksempel #english.
 3. De får en besked på deres eget sprog om hvor de skal gå hen.
 
-![Sende nogen til den rigtige kanal](images/01-menu.png)
+![Sende nogen til den rigtige kanal](images/04-wrong-channel.png)
 
 <a id="chat"></a>
 
@@ -63,7 +63,7 @@ Denne installation er version 0.0.1 · [Åbn downloadsiden](https://github.com/R
 2. Vælg et emne, for eksempel Lejr eller Mad.
 3. Du stiller dem et venligt spørgsmål i kanalen.
 
-![Få gang i kanalen](images/01-menu.png)
+![Få gang i kanalen](images/05-start-chat.png)
 
 <a id="commands"></a>
 
@@ -73,7 +73,7 @@ Denne installation er version 0.0.1 · [Åbn downloadsiden](https://github.com/R
 2. Handling: w = advar, k = kick, kb = ban, kbh = ban hele adressen.
 3. Sprog: d = dansk, n = norsk, s = svensk, e = engelsk. Egen grund: /kod Ola tekst.
 
-![Gøre det hurtigere med kommandoer](images/02-commands.png)
+![Gøre det hurtigere med kommandoer](images/06-commands.png)
 
 <a id="settings"></a>
 
@@ -83,7 +83,7 @@ Denne installation er version 0.0.1 · [Åbn downloadsiden](https://github.com/R
 2. Vælg Sprog for at skifte sprog på menuen og beskederne.
 3. Slå IRCop-menu og Autosvar til eller fra. Dine valg beholdes ved opdateringer.
 
-![Skifte sprog, IRCop og autosvar](images/04-settings.png)
+![Skifte sprog, IRCop og autosvar](images/07-settings.png)
 
 <a id="update"></a>
 
@@ -93,7 +93,7 @@ Denne installation er version 0.0.1 · [Åbn downloadsiden](https://github.com/R
 2. Når en ny version er ude, bliver du spurgt om at opdatere. Tryk Ja.
 3. Vil du tjekke med det samme? Skriv /sl update.
 
-![Holde scriptet opdateret](images/05-update.png)
+![Holde scriptet opdateret](images/08-update.png)
 
 <a id="phone"></a>
 
@@ -103,7 +103,7 @@ Denne installation er version 0.0.1 · [Åbn downloadsiden](https://github.com/R
 2. I HexDroid: tryk på menuen, Scripts og Import file, og vælg scoutlink.hex.
 3. Skriv /sl og nicket i en kanal for at åbne panelet med knapper.
 
-![Bruge ScoutLink på mobilen](images/06-phone.png)
+![Bruge ScoutLink på mobilen](images/09-phone.png)
 
 <a id="mirc-line"></a>
 
@@ -113,4 +113,4 @@ Denne installation er version 0.0.1 · [Åbn downloadsiden](https://github.com/R
 2. Indsæt linjen i mIRC og tryk Enter. Du skal bruge mIRC 7.56 eller nyere.
 3. Vent til der står ScoutLink OK. Vælg sprog og IRCop under ScoutLink, Indstillinger.
 
-![Installere i mIRC uden program](images/07-mirc-line.png)
+![Installere i mIRC uden program](images/10-mirc-line.png)

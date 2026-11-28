@@ -23,7 +23,7 @@ Den här installationen är version 0.0.1 · [Öppna nedladdningssidan](https://
 2. Välj ScoutLink, sedan Varna.
 3. Välj anledning. Varningen skickas i kanalen med en länk till reglerna.
 
-![Varna någon](images/01-menu.png)
+![Varna någon](images/01-warn.png)
 
 <a id="kick"></a>
 
@@ -33,7 +33,7 @@ Den här installationen är version 0.0.1 · [Öppna nedladdningssidan](https://
 2. Välj anledning. ChanServ kastar ut personen med anledningen.
 3. Finns inte anledningen? Välj Egen anledning och skriv den själv.
 
-![Kasta ut någon](images/01-menu.png)
+![Kasta ut någon](images/02-kick.png)
 
 <a id="ban"></a>
 
@@ -43,7 +43,7 @@ Den här installationen är version 0.0.1 · [Öppna nedladdningssidan](https://
 2. Välj anledning. Personen bannas och kastas ut.
 3. Bannet tas bort av sig självt efter 10 minuter. Kommer de tillbaka med nytt namn? Använd Hela adressen.
 
-![Stänga ute någon i 10 minuter](images/03-kickban.png)
+![Stänga ute någon i 10 minuter](images/03-ban.png)
 
 <a id="wrong"></a>
 
@@ -53,7 +53,7 @@ Den här installationen är version 0.0.1 · [Öppna nedladdningssidan](https://
 2. Välj kanalen för språket de skriver på, till exempel #english.
 3. De får ett meddelande på sitt eget språk om vart de ska gå.
 
-![Skicka någon till rätt kanal](images/01-menu.png)
+![Skicka någon till rätt kanal](images/04-wrong-channel.png)
 
 <a id="chat"></a>
 
@@ -63,7 +63,7 @@ Den här installationen är version 0.0.1 · [Öppna nedladdningssidan](https://
 2. Välj ett ämne, till exempel Läger eller Mat.
 3. Du ställer en vänlig fråga till dem i kanalen.
 
-![Få liv i kanalen](images/01-menu.png)
+![Få liv i kanalen](images/05-start-chat.png)
 
 <a id="commands"></a>
 
@@ -73,7 +73,7 @@ Den här installationen är version 0.0.1 · [Öppna nedladdningssidan](https://
 2. Åtgärd: w = varna, k = kick, kb = ban, kbh = ban hela adressen.
 3. Språk: d = danska, n = norska, s = svenska, e = engelska. Egen anledning: /kos Ola text.
 
-![Gå snabbare med kommandon](images/02-commands.png)
+![Gå snabbare med kommandon](images/06-commands.png)
 
 <a id="settings"></a>
 
@@ -83,7 +83,7 @@ Den här installationen är version 0.0.1 · [Öppna nedladdningssidan](https://
 2. Välj Språk för att byta språk på menyn och meddelandena.
 3. Slå på eller av IRCop-meny och Autosvar. Dina val behålls vid uppdateringar.
 
-![Byta språk, IRCop och autosvar](images/04-settings.png)
+![Byta språk, IRCop och autosvar](images/07-settings.png)
 
 <a id="update"></a>
 
@@ -93,7 +93,7 @@ Den här installationen är version 0.0.1 · [Öppna nedladdningssidan](https://
 2. När en ny version finns får du en fråga om att uppdatera. Tryck Ja.
 3. Vill du kolla direkt? Skriv /sl update.
 
-![Hålla skriptet uppdaterat](images/05-update.png)
+![Hålla skriptet uppdaterat](images/08-update.png)
 
 <a id="phone"></a>
 
@@ -103,7 +103,7 @@ Den här installationen är version 0.0.1 · [Öppna nedladdningssidan](https://
 2. I HexDroid: tryck på menyn, Scripts och Import file, och välj scoutlink.hex.
 3. Skriv /sl och nicket i en kanal för att öppna panelen med knappar.
 
-![Använda ScoutLink i mobilen](images/06-phone.png)
+![Använda ScoutLink i mobilen](images/09-phone.png)
 
 <a id="mirc-line"></a>
 
@@ -113,4 +113,4 @@ Den här installationen är version 0.0.1 · [Öppna nedladdningssidan](https://
 2. Klistra in raden i mIRC och tryck Enter. Du behöver mIRC 7.56 eller nyare.
 3. Vänta tills det står ScoutLink OK. Välj språk och IRCop under ScoutLink, Inställningar.
 
-![Installera i mIRC utan program](images/07-mirc-line.png)
+![Installera i mIRC utan program](images/10-mirc-line.png)

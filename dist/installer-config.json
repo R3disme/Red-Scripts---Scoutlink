@@ -420,7 +420,7 @@
      "Pick the reason. The warning is sent in the channel with a link to the rules."
     ]
    },
-   "image": "01-menu.png"
+   "image": "01-warn.png"
   },
   {
    "id": "kick",
@@ -452,7 +452,7 @@
      "Reason not listed? Choose Own reason and type it."
     ]
    },
-   "image": "01-menu.png"
+   "image": "02-kick.png"
   },
   {
    "id": "ban",
@@ -484,7 +484,7 @@
      "The ban is removed by itself after 10 minutes. Back with a new name? Use Whole address."
     ]
    },
-   "image": "03-kickban.png"
+   "image": "03-ban.png"
   },
   {
    "id": "wrong",
@@ -516,7 +516,7 @@
      "They get a message in their own language telling them where to go."
     ]
    },
-   "image": "01-menu.png"
+   "image": "04-wrong-channel.png"
   },
   {
    "id": "chat",
@@ -548,7 +548,7 @@
      "You ask them a friendly question in the channel."
     ]
    },
-   "image": "01-menu.png"
+   "image": "05-start-chat.png"
   },
   {
    "id": "commands",
@@ -580,7 +580,7 @@
      "Language: d = Danish, n = Norwegian, s = Swedish, e = English. Own reason: /koe Ola text."
     ]
    },
-   "image": "02-commands.png"
+   "image": "06-commands.png"
   },
   {
    "id": "settings",
@@ -612,7 +612,7 @@
      "Turn the IRCop menu and Auto reply on or off. Your choices are kept when updating."
     ]
    },
-   "image": "04-settings.png"
+   "image": "07-settings.png"
   },
   {
    "id": "update",
@@ -644,7 +644,7 @@
      "Want to check right now? Type /sl update."
     ]
    },
-   "image": "05-update.png"
+   "image": "08-update.png"
   },
   {
    "id": "phone",
@@ -676,7 +676,7 @@
      "Type /sl and the nick in a channel to open the panel with buttons."
     ]
    },
-   "image": "06-phone.png"
+   "image": "09-phone.png"
   },
   {
    "id": "mirc-line",
@@ -708,7 +708,7 @@
      "Wait until it says ScoutLink OK. Choose language and IRCop under ScoutLink, Settings."
     ]
    },
-   "image": "07-mirc-line.png"
+   "image": "10-mirc-line.png"
   }
  ],
  "scripts": {
@@ -751,6 +751,8 @@
     "autoreply": "Autosvar",
     "update": "Søg efter opdatering",
     "version": "Version",
+    "up_to_date": "du har den nyeste version",
+    "update_failed": "kunne ikke søge efter opdateringer",
     "on": "til",
     "off": "fra"
    },
@@ -773,6 +775,8 @@
     "autoreply": "Autosvar",
     "update": "Se etter oppdatering",
     "version": "Versjon",
+    "up_to_date": "du har nyeste versjon",
+    "update_failed": "kunne ikke se etter oppdateringer",
     "on": "på",
     "off": "av"
    },
@@ -795,6 +799,8 @@
     "autoreply": "Autosvar",
     "update": "Sök efter uppdatering",
     "version": "Version",
+    "up_to_date": "du har den senaste versionen",
+    "update_failed": "kunde inte söka efter uppdateringar",
     "on": "på",
     "off": "av"
    },
@@ -817,6 +823,8 @@
     "autoreply": "Auto reply",
     "update": "Check for update",
     "version": "Version",
+    "up_to_date": "you have the newest version",
+    "update_failed": "could not check for updates",
     "on": "on",
     "off": "off"
    }

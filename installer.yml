@@ -30,7 +30,7 @@ installer:
 
 guide:
   - id: warn
-    image: docs/guide/images/01-menu.png
+    image: docs/guide/images/01-warn.png
     title:
       "no": Advare noen
       da: Advare nogen
@@ -54,7 +54,7 @@ guide:
         - "Choose ScoutLink, then Warn."
         - "Pick the reason. The warning is sent in the channel with a link to the rules."
   - id: kick
-    image: docs/guide/images/01-menu.png
+    image: docs/guide/images/02-kick.png
     title:
       "no": Kaste ut noen
       da: Smide nogen ud
@@ -78,7 +78,7 @@ guide:
         - "Pick the reason. ChanServ kicks the person with that reason."
         - "Reason not listed? Choose Own reason and type it."
   - id: ban
-    image: docs/guide/images/03-kickban.png
+    image: docs/guide/images/03-ban.png
     title:
       "no": Stenge noen ute i 10 minutter
       da: Lukke nogen ude i 10 minutter
@@ -102,7 +102,7 @@ guide:
         - "Pick the reason. The person is banned and kicked."
         - "The ban is removed by itself after 10 minutes. Back with a new name? Use Whole address."
   - id: wrong
-    image: docs/guide/images/01-menu.png
+    image: docs/guide/images/04-wrong-channel.png
     title:
       "no": Sende noen til riktig kanal
       da: Sende nogen til den rigtige kanal
@@ -126,7 +126,7 @@ guide:
         - "Pick the channel for their language, for example #english."
         - "They get a message in their own language telling them where to go."
   - id: chat
-    image: docs/guide/images/01-menu.png
+    image: docs/guide/images/05-start-chat.png
     title:
       "no": Få liv i kanalen
       da: Få gang i kanalen
@@ -150,7 +150,7 @@ guide:
         - "Pick a topic, for example Camping or Food."
         - "You ask them a friendly question in the channel."
   - id: commands
-    image: docs/guide/images/02-commands.png
+    image: docs/guide/images/06-commands.png
     title:
       "no": Gjøre det raskere med kommandoer
       da: Gøre det hurtigere med kommandoer
@@ -174,7 +174,7 @@ guide:
         - "Action: w = warn, k = kick, kb = ban, kbh = ban whole address."
         - "Language: d = Danish, n = Norwegian, s = Swedish, e = English. Own reason: /koe Ola text."
   - id: settings
-    image: docs/guide/images/04-settings.png
+    image: docs/guide/images/07-settings.png
     title:
       "no": Bytte språk, IRCop og autosvar
       da: Skifte sprog, IRCop og autosvar
@@ -198,7 +198,7 @@ guide:
         - "Choose Language to change the language of the menu and messages."
         - "Turn the IRCop menu and Auto reply on or off. Your choices are kept when updating."
   - id: update
-    image: docs/guide/images/05-update.png
+    image: docs/guide/images/08-update.png
     title:
       "no": Holde scriptet oppdatert
       da: Holde scriptet opdateret
@@ -222,7 +222,7 @@ guide:
         - "When a new version is out you are asked to update. Press Yes."
         - "Want to check right now? Type /sl update."
   - id: phone
-    image: docs/guide/images/06-phone.png
+    image: docs/guide/images/09-phone.png
     title:
       "no": Bruke ScoutLink på mobilen
       da: Bruge ScoutLink på mobilen
@@ -246,7 +246,7 @@ guide:
         - "In HexDroid: tap the menu, Scripts and Import file, and choose scoutlink.hex."
         - "Type /sl and the nick in a channel to open the panel with buttons."
   - id: mirc-line
-    image: docs/guide/images/07-mirc-line.png
+    image: docs/guide/images/10-mirc-line.png
     title:
       "no": Installere i mIRC uten program
       da: Installere i mIRC uden program

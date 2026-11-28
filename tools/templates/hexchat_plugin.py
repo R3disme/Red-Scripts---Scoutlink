@@ -269,7 +269,7 @@ def _check_update(manual=False):
     def done(latest, error):
         if error or not latest:
             if manual:
-                hexchat.prnt("ScoutLink: kunne ikke sjekke etter oppdateringer")
+                hexchat.prnt("ScoutLink: {}".format(_t("update_failed")))
             return
         if _version_tuple(latest) > _version_tuple(__module_version__):
             if manual or DATA["update_mode"] == "auto":
@@ -277,7 +277,7 @@ def _check_update(manual=False):
             else:
                 hexchat.prnt("ScoutLink {} er klar (du har {}). Skriv /sl update for å oppdatere.".format(latest, __module_version__))
         elif manual:
-            hexchat.prnt("ScoutLink: du har nyeste versjon ({})".format(__module_version__))
+            hexchat.prnt("ScoutLink {}: {}".format(__module_version__, _t("up_to_date")))
 
     _background(work, done)
 

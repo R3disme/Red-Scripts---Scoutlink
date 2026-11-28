@@ -51,6 +51,10 @@ alias -l sl.t {
   return Søg efter opdatering
   :version.da
   return Version
+  :up_to_date.da
+  return du har den nyeste version
+  :update_failed.da
+  return kunne ikke søge efter opdateringer
   :on.da
   return til
   :off.da
@@ -91,6 +95,10 @@ alias -l sl.t {
   return Se etter oppdatering
   :version.no
   return Versjon
+  :up_to_date.no
+  return du har nyeste versjon
+  :update_failed.no
+  return kunne ikke se etter oppdateringer
   :on.no
   return på
   :off.no
@@ -131,6 +139,10 @@ alias -l sl.t {
   return Sök efter uppdatering
   :version.sv
   return Version
+  :up_to_date.sv
+  return du har den senaste versionen
+  :update_failed.sv
+  return kunde inte söka efter uppdateringar
   :on.sv
   return på
   :off.sv
@@ -171,6 +183,10 @@ alias -l sl.t {
   return Check for update
   :version.en
   return Version
+  :up_to_date.en
+  return you have the newest version
+  :update_failed.en
+  return could not check for updates
   :on.en
   return on
   :off.en
@@ -730,14 +746,14 @@ alias sl.upd.check {
 alias sl.upd.got {
   var %f = $scriptdir $+ scoutlink.version.tmp
   if ($urlget($1).state != ok) {
-    if (%sl.upd.manual) echo -a ScoutLink: $sl.t(update) - feil / failed
+    if (%sl.upd.manual) echo -a ScoutLink: $sl.t(update_failed)
     .remove $qt(%f)
     return
   }
   var %v = $remove($read(%f,n,1),v,$cr,$lf,$chr(32))
   .remove $qt(%f)
   if ($sl.newer(%v,$sl.ver)) .timersl.ask 1 1 sl.upd.ask %v
-  elseif (%sl.upd.manual) echo -a ScoutLink $sl.ver $+ : OK
+  elseif (%sl.upd.manual) echo -a ScoutLink $sl.ver $+ : $sl.t(up_to_date)
 }
 
 alias sl.upd.ask {
@@ -763,7 +779,8 @@ alias sl.upd.done {
   .timersl.reload 1 1 .reload -rs $qt($script)
 }
 
-on *:START:{
+on *:CONNECT:{
+  if ($timer(sl.upd)) return
   if ($version < 7.56) echo -a ScoutLink: mIRC 7.56+ trengs for automatiske oppdateringer / is needed for automatic updates
   .timersl.upd 0 86400 sl.upd.check
   .timersl.first 1 30 sl.upd.check

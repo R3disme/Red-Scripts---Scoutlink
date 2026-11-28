@@ -30,6 +30,8 @@ menu:
     autoreply: Autosvar
     update: Søg efter opdatering
     version: Version
+    up_to_date: du har den nyeste version
+    update_failed: kunne ikke søge efter opdateringer
     "on": til
     "off": fra
   "no":
@@ -51,6 +53,8 @@ menu:
     autoreply: Autosvar
     update: Se etter oppdatering
     version: Versjon
+    up_to_date: du har nyeste versjon
+    update_failed: kunne ikke se etter oppdateringer
     "on": på
     "off": av
   sv:
@@ -72,6 +76,8 @@ menu:
     autoreply: Autosvar
     update: Sök efter uppdatering
     version: Version
+    up_to_date: du har den senaste versionen
+    update_failed: kunde inte söka efter uppdateringar
     "on": på
     "off": av
   en:
@@ -93,6 +99,8 @@ menu:
     autoreply: Auto reply
     update: Check for update
     version: Version
+    up_to_date: you have the newest version
+    update_failed: could not check for updates
     "on": "on"
     "off": "off"
 

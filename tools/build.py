@@ -468,7 +468,7 @@ def build_mirc(data):
     A("alias sl.upd.got {")
     A("  var %f = $scriptdir $+ scoutlink.version.tmp")
     A("  if ($urlget($1).state != ok) {")
-    A("    if (%sl.upd.manual) echo -a ScoutLink: $sl.t(update) - feil / failed")
+    A("    if (%sl.upd.manual) echo -a ScoutLink: $sl.t(update_failed)")
     A("    .remove $qt(%f)")
     A("    return")
     A("  }")
@@ -478,7 +478,7 @@ def build_mirc(data):
         A("  if ($sl.newer(%v,$sl.ver)) .timersl.ask 1 1 sl.upd.ask %v")
     else:
         A("  if ($sl.newer(%v,$sl.ver)) sl.upd.get")
-    A("  elseif (%sl.upd.manual) echo -a ScoutLink $sl.ver $+ : OK")
+    A("  elseif (%sl.upd.manual) echo -a ScoutLink $sl.ver $+ : $sl.t(up_to_date)")
     A("}")
     A("")
     A("alias sl.upd.ask {")
@@ -504,7 +504,10 @@ def build_mirc(data):
     A("  .timersl.reload 1 1 .reload -rs $qt($script)")
     A("}")
     A("")
-    A("on *:START:{")
+    # NO: CONNECT i stedet for START, så mIRC ikke spør om "initialization commands" når scriptet lastes.
+    # EN: CONNECT instead of START, so mIRC does not ask about "initialization commands" when the script loads.
+    A("on *:CONNECT:{")
+    A("  if ($timer(sl.upd)) return")
     A("  if ($version < 7.56) echo -a ScoutLink: mIRC 7.56+ trengs for automatiske oppdateringer / is needed for automatic updates")
     A(f"  .timersl.upd 0 {data['update_hours'] * 3600} sl.upd.check")
     A("  .timersl.first 1 30 sl.upd.check")
