@@ -959,6 +959,18 @@ def build_guide(data, lang):
     others = " · ".join(f"[{data['ui_texts'][l]['lang_name']}]({l}.md)" for l in data["ui_langs"] if l != lang)
     L.append(f"{tx['this_version'].format(v=data['version'])} · [{tx['open_release']}](https://github.com/{data['repo']}/releases/latest) · {others}")
     L.append("")
+    feats = inst.get("features")
+    if feats:
+        items = (feats.get("items") or {}).get(lang)
+        title = (feats.get("title") or {}).get(lang)
+        if not items or not title:
+            raise BuildError(f"installer.yml: features mangler språket '{lang}' (title og items)")
+        L.append('<a id="features"></a>')
+        L.append("")
+        L.append(f"## {title}")
+        L.append("")
+        L.extend(f"- {item}" for item in items)
+        L.append("")
     L.append(f"## {tx['guide_pick']}")
     L.append("")
     for task in inst.get("guide", []):

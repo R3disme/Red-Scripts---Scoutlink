@@ -2,6 +2,24 @@
 
 Den här installationen är version 0.0.1 · [Öppna nedladdningssidan](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest) · [Norsk](no.md) · [Dansk](da.md) · [English](en.md)
 
+<a id="features"></a>
+
+## Funktioner
+
+- **Högerklicksmeny på varje nick**: varna, kicka och banna i 10 minuter, alltid med länk till reglerna.
+- **Fyra språk**: danska, norska, svenska och engelska. Under *Annat språk* skickar du meddelandet på det språk personen skriver på.
+- **Fel kanal**: skicka någon till rätt språkkanal (#english, #deutsch, #scandinavia (se) och fler) med ett meddelande på deras eget språk.
+- **Starta ett samtal**: vänliga frågor om läger, mat, hajker och märken som får tysta personer att prata.
+- **Ban på två sätt**: bara personen (`*!ident@host`) eller hela adressen (`*!*@host`) om de kommer tillbaka med ett nytt namn. Bannet tas bort av sig självt.
+- **Egen anledning**: skriv din egen text när ingen av anledningarna passar.
+- **Korta kommandon** för den som skriver snabbt, till exempel `/wcapss Ola` eller `/kbspams Ola`, och `/rules` eller `/safety` för att påminna alla om reglerna.
+- **ChanServ med ett klick**: op, deop, voice och devoice.
+- **IRCop-meny** (slås på i inställningarna): lägen, SAJoin/SAPart, Sanick, Nicklock, flood- och användargräns, topiclock och mer.
+- **Autosvar**: ett vänligt svar när någon skickar dig ett privat meddelande, med tips om att använda kanalen eller #help.
+- **Uppdaterar sig själv**: letar efter en ny version en gång per dygn och frågar innan den uppdaterar. Dina inställningar behålls.
+- **Fungerar i mIRC, ZoiteChat/HexChat och HexDroid**, med installationsprogram för Windows och Linux, eller en rad som du klistrar in i mIRC.
+- **Öva utan att skicka**: installationsprogrammet visar vad som skulle hända i kanalen, utan att skicka något.
+
 ## Vad vill du göra?
 
 - [Varna någon](#warn)

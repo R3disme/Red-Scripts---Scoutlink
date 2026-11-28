@@ -2,6 +2,24 @@
 
 This installer is version 0.0.1 · [Open the download page](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest) · [Norsk](no.md) · [Dansk](da.md) · [Svenska](sv.md)
 
+<a id="features"></a>
+
+## Features
+
+- **Right-click menu on every nick**: warn, kick and ban for 10 minutes, always with a link to the rules.
+- **Four languages**: Danish, Norwegian, Swedish and English. Under *Other language* you send the message in the language the person writes in.
+- **Wrong channel**: send someone to the right language channel (#english, #deutsch, #scandinavia (no) and more) with a message in their own language.
+- **Start a chat**: friendly questions about camp, food, hikes and badges that get quiet people talking.
+- **Two kinds of ban**: just the person (`*!ident@host`) or the whole address (`*!*@host`) if they come back with a new name. The ban removes itself.
+- **Own reason**: type your own text when none of the reasons fit.
+- **Short commands** for fast typists, for example `/wcapse Ola` or `/kbspame Ola`, plus `/rules` or `/safety` to remind everyone of the rules.
+- **ChanServ in one click**: op, deop, voice and devoice.
+- **IRCop menu** (turn it on in the settings): modes, SAJoin/SAPart, Sanick, Nicklock, flood and user limits, topic lock and more.
+- **Auto reply**: a friendly answer when someone sends you a private message, pointing them to the channel or #help.
+- **Updates itself**: checks for a new version once a day and asks before updating. Your settings are kept.
+- **Works in mIRC, ZoiteChat/HexChat and HexDroid**, with an installer for Windows and Linux, or one line you paste into mIRC.
+- **Practise without sending**: the installer shows what would happen in the channel without sending anything.
+
 ## What do you want to do?
 
 - [Warn someone](#warn)

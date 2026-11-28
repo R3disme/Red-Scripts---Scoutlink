@@ -2,6 +2,8 @@
 
 ChanOp- og IRCop-script for ScoutLink Scandinavia, laget for **mIRC** (Windows), **ZoiteChat/HexChat** (Linux og Windows) og **HexDroid** (Android). Alt lages fra én kilde, så alle klienter får de samme meldingene på dansk, norsk, svensk og engelsk.
 
+**Funksjoner:** [norsk](docs/guide/no.md#features) · [dansk](docs/guide/da.md#features) · [svensk](docs/guide/sv.md#features) · [engelsk](docs/guide/en.md#features)
+
 ## Installer
 
 Last ned fra [siste release](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest):
