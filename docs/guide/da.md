@@ -6,6 +6,8 @@ Denne installation er version 0.0.5 · [Åbn downloadsiden](https://github.com/R
 
 ## Funktioner
 
+- **Ban i valgt tid**: 5 minutter, 30 minutter, 1 time, 24 timer, egen tid eller permanent (kun for ops).
+- **Hurtigchat**: færdige hilsner, regler, hjælp, opmuntring og farvel, som siges i kanalen med ét klik.
 - **Højreklikmenu på hvert nick**: advar, kick og ban i 10 minutter, altid med link til reglerne.
 - **Fire sprog**: dansk, norsk, svensk og engelsk. Under *Andet sprog* sender du beskeden på det sprog personen skriver på.
 - **Forkert kanal**: send nogen til den rigtige sprogkanal (#english, #deutsch, #scandinavia (dk) og flere) med en besked på deres eget sprog.
@@ -42,6 +44,8 @@ Denne installation er version 0.0.5 · [Åbn downloadsiden](https://github.com/R
 - [Advare nogen](#warn)
 - [Smide nogen ud](#kick)
 - [Lukke nogen ude i 10 minutter](#ban)
+- [Ban i valgt tid](#bantime)
+- [Hurtigchat](#quickchat)
 - [Sende nogen til den rigtige kanal](#wrong)
 - [Få gang i kanalen](#chat)
 - [Gøre det hurtigere med kommandoer](#commands)
@@ -79,6 +83,26 @@ Denne installation er version 0.0.5 · [Åbn downloadsiden](https://github.com/R
 3. Bannet fjernes af sig selv efter 10 minutter. Kommer de tilbage med nyt navn? Brug Hele adressen.
 
 ![Lukke nogen ude i 10 minutter](images/03-ban.png)
+
+<a id="bantime"></a>
+
+## Ban i valgt tid
+
+1. Højreklik, vælg ScoutLink og Ban (vælg tid). Vælg 5 minutter, 30 minutter, 1 time eller 24 timer, så årsag.
+2. Egen tid lader dig skrive antallet af minutter selv. Permanent vises kun, hvis du er op i kanalen.
+3. Foretrækker du kommandoer? Skriv `/slban Ola 30 spam` (nick, minutter eller `perm`, og eventuelt årsag). I HexDroid findes 5, 10, 30, 60, 1440 og perm. Halloy har ikke ban, brug en anden klient til det.
+
+> 📷 *Skærmbillede af Ban (vælg tid)-menuen kommer.*
+
+<a id="quickchat"></a>
+
+## Hurtigchat
+
+1. Højreklik, vælg ScoutLink og Hurtigchat.
+2. Vælg kategori (Hilsen, Regler, Hjælp, Hold snakken i gang eller Farvel) og så beskeden. Den siges i den kanal, du står i.
+3. Uden menu: `/sl quick` viser listen, og `/sl quick 1 2` siger besked 2 i kategori 1. I Halloy hedder de for eksempel `/qd1_1`.
+
+> 📷 *Skærmbillede af Hurtigchat-menuen kommer.*
 
 <a id="wrong"></a>
 

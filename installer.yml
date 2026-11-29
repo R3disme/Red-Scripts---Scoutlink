@@ -250,21 +250,25 @@ support:
           - "Vil du ha ScoutLink-fargene: legg [scoutlink-dark.toml]({base}/scoutlink-dark.toml) og [scoutlink-light.toml]({base}/scoutlink-light.toml) i `themes`, og skriv `theme = { light = \"scoutlink-light\", dark = \"scoutlink-dark\" }` øverst i `config.toml`."
           - "Bruk de korte kommandoene, for eksempel `/wcapsn Ola` eller `/kspame Ola`. Ban gjør du i mIRC, ZoiteChat/HexChat, WeeChat eller irssi."
           - "Installasjonsprogrammet legger også inn serveren `chat.scoutlink.net` (port 6697, TLS) med #scandinavia og #help, uten passord, og kan installere Halloy for deg hvis du ikke har det."
+          - "**Testversjon (Linux og Windows):** installasjonsprogrammet kan også installere `Halloy (ScoutLink)`, en privat testversjon av Halloy. Den krever GitHub CLI (`gh`) med tilgang til det private arkivet. Uten tilgang får du beskjed om hvordan du ber om det. Programmet legges i `~/.local/bin/halloy-scoutlink`, det lages en menyoppføring, og samme server og kanaler settes opp i `~/.config/halloy/config.toml` med en `[scoutlink]`-seksjon for språket ditt. Finnes det ingen ferdig release, bygges den med `cargo` (installer Rust fra https://rustup.rs), og det kan ta en stund. På Windows laster installasjonsprogrammet bare ned den ferdige releasen (`halloy-scoutlink-windows-x86_64.zip`) til `%LOCALAPPDATA%\\Programs\\halloy-scoutlink`, legger til en snarvei i Start-menyen og bruker `%APPDATA%\\halloy\\config.toml`. Installer GitHub CLI fra https://cli.github.com og kjør `gh auth login` først."
         da:
           - "Kør installationsprogrammet, eller indsæt indholdet af [scoutlink-halloy.toml]({base}/scoutlink-halloy.toml) i Halloys `config.toml`."
           - "Vil du have ScoutLink-farverne: læg [scoutlink-dark.toml]({base}/scoutlink-dark.toml) og [scoutlink-light.toml]({base}/scoutlink-light.toml) i `themes`, og skriv `theme = { light = \"scoutlink-light\", dark = \"scoutlink-dark\" }` øverst i `config.toml`."
           - "Brug de korte kommandoer, for eksempel `/wcapsd Ola` eller `/kspame Ola`. Ban laver du i mIRC, ZoiteChat/HexChat, WeeChat eller irssi."
           - "Installationsprogrammet tilføjer også serveren `chat.scoutlink.net` (port 6697, TLS) med #scandinavia og #help, uden adgangskode, og kan installere Halloy for dig, hvis du ikke har det."
+          - "**Testversion (Linux og Windows):** installationsprogrammet kan også installere `Halloy (ScoutLink)`, en privat testversion af Halloy. Den kræver GitHub CLI (`gh`) med adgang til det private arkiv. Uden adgang får du besked om, hvordan du beder om det. Programmet lægges i `~/.local/bin/halloy-scoutlink`, der oprettes et menupunkt, og samme server og kanaler sættes op i `~/.config/halloy/config.toml` med en `[scoutlink]`-sektion til dit sprog. Findes der ingen færdig release, bygges den med `cargo` (installer Rust fra https://rustup.rs), og det kan tage et stykke tid. På Windows henter installationsprogrammet kun den færdige release (`halloy-scoutlink-windows-x86_64.zip`) til `%LOCALAPPDATA%\\Programs\\halloy-scoutlink`, opretter en genvej i Start-menuen og bruger `%APPDATA%\\halloy\\config.toml`. Installer GitHub CLI fra https://cli.github.com og kør `gh auth login` først."
         sv:
           - "Kör installationsprogrammet, eller klistra in innehållet i [scoutlink-halloy.toml]({base}/scoutlink-halloy.toml) i Halloys `config.toml`."
           - "Vill du ha ScoutLink-färgerna: lägg [scoutlink-dark.toml]({base}/scoutlink-dark.toml) och [scoutlink-light.toml]({base}/scoutlink-light.toml) i `themes`, och skriv `theme = { light = \"scoutlink-light\", dark = \"scoutlink-dark\" }` överst i `config.toml`."
           - "Använd de korta kommandona, till exempel `/wcapss Ola` eller `/kspame Ola`. Ban gör du i mIRC, ZoiteChat/HexChat, WeeChat eller irssi."
           - "Installationsprogrammet lägger också till servern `chat.scoutlink.net` (port 6697, TLS) med #scandinavia och #help, utan lösenord, och kan installera Halloy åt dig om du inte har det."
+          - "**Testversion (Linux och Windows):** installationsprogrammet kan också installera `Halloy (ScoutLink)`, en privat testversion av Halloy. Den kräver GitHub CLI (`gh`) med åtkomst till det privata arkivet. Utan åtkomst får du ett meddelande om hur du ber om det. Programmet läggs i `~/.local/bin/halloy-scoutlink`, en menypost skapas, och samma server och kanaler ställs in i `~/.config/halloy/config.toml` med en `[scoutlink]`-sektion för ditt språk. Finns ingen färdig release byggs den med `cargo` (installera Rust från https://rustup.rs), och det kan ta en stund. På Windows hämtar installationsprogrammet bara den färdiga releasen (`halloy-scoutlink-windows-x86_64.zip`) till `%LOCALAPPDATA%\\Programs\\halloy-scoutlink`, lägger till en genväg i Startmenyn och använder `%APPDATA%\\halloy\\config.toml`. Installera GitHub CLI från https://cli.github.com och kör `gh auth login` först."
         en:
           - "Run the installer, or paste the contents of [scoutlink-halloy.toml]({base}/scoutlink-halloy.toml) into Halloy's `config.toml`."
           - "For the ScoutLink colours: put [scoutlink-dark.toml]({base}/scoutlink-dark.toml) and [scoutlink-light.toml]({base}/scoutlink-light.toml) in `themes`, and add `theme = { light = \"scoutlink-light\", dark = \"scoutlink-dark\" }` at the top of `config.toml`."
           - "Use the short commands, for example `/wcapse Ola` or `/kspame Ola`. Bans are done in mIRC, ZoiteChat/HexChat, WeeChat or irssi."
           - "The installer also adds the server `chat.scoutlink.net` (port 6697, TLS) with #english and #help, no password, and can install Halloy for you if you do not have it."
+          - "**Test version (Linux and Windows):** the installer can also install `Halloy (ScoutLink)`, a private test build of Halloy. It needs the GitHub CLI (`gh`) with access to the private repository; without it you get a message on how to ask for access. The binary goes to `~/.local/bin/halloy-scoutlink`, a menu entry is added, and the same server and channels are set up in `~/.config/halloy/config.toml` with a `[scoutlink]` section for your language. If there is no ready-made release it is built with `cargo` (install Rust from https://rustup.rs), which can take a while. On Windows the installer only downloads the ready-made release (`halloy-scoutlink-windows-x86_64.zip`) to `%LOCALAPPDATA%\\Programs\\halloy-scoutlink`, adds a Start Menu shortcut, and uses `%APPDATA%\\halloy\\config.toml`; install GitHub CLI from https://cli.github.com and run `gh auth login` first."
 
 
 # NO: Funksjonslisten øverst i guiden på hvert språk
@@ -279,6 +283,8 @@ features:
     en: Features
   items:
     "no":
+      - "**Ban i valgt tid**: 5 minutter, 30 minutter, 1 time, 24 timer, egen tid eller permanent (bare for ops)."
+      - "**Hurtigchat**: ferdige hilsener, regler, hjelp, oppmuntring og farvel som sies i kanalen med ett klikk."
       - "**Høyreklikkmeny på hvert nick**: advar, kick og ban i 10 minutter, alltid med lenke til reglene."
       - "**Fire språk**: dansk, norsk, svensk og engelsk. Under *Annet språk* sender du meldingen på språket personen skriver på."
       - "**Feil kanal**: send noen til riktig språkkanal (#english, #deutsch, #scandinavia (no) og flere) med en melding på deres eget språk."
@@ -293,6 +299,8 @@ features:
       - "**Fungerer i mIRC, ZoiteChat/HexChat og HexDroid**, med installasjonsprogram for Windows og Linux, eller én linje du limer inn i mIRC."
       - "**Øv uten å sende**: installasjonsprogrammet viser hva som ville skjedd i kanalen, uten å sende noe."
     da:
+      - "**Ban i valgt tid**: 5 minutter, 30 minutter, 1 time, 24 timer, egen tid eller permanent (kun for ops)."
+      - "**Hurtigchat**: færdige hilsner, regler, hjælp, opmuntring og farvel, som siges i kanalen med ét klik."
       - "**Højreklikmenu på hvert nick**: advar, kick og ban i 10 minutter, altid med link til reglerne."
       - "**Fire sprog**: dansk, norsk, svensk og engelsk. Under *Andet sprog* sender du beskeden på det sprog personen skriver på."
       - "**Forkert kanal**: send nogen til den rigtige sprogkanal (#english, #deutsch, #scandinavia (dk) og flere) med en besked på deres eget sprog."
@@ -307,6 +315,8 @@ features:
       - "**Virker i mIRC, ZoiteChat/HexChat og HexDroid**, med installationsprogram til Windows og Linux, eller én linje du indsætter i mIRC."
       - "**Øv uden at sende**: installationsprogrammet viser, hvad der ville ske i kanalen, uden at sende noget."
     sv:
+      - "**Ban i vald tid**: 5 minuter, 30 minuter, 1 timme, 24 timmar, egen tid eller permanent (bara för ops)."
+      - "**Snabbchatt**: färdiga hälsningar, regler, hjälp, uppmuntran och hej då som sägs i kanalen med ett klick."
       - "**Högerklicksmeny på varje nick**: varna, kicka och banna i 10 minuter, alltid med länk till reglerna."
       - "**Fyra språk**: danska, norska, svenska och engelska. Under *Annat språk* skickar du meddelandet på det språk personen skriver på."
       - "**Fel kanal**: skicka någon till rätt språkkanal (#english, #deutsch, #scandinavia (se) och fler) med ett meddelande på deras eget språk."
@@ -321,6 +331,8 @@ features:
       - "**Fungerar i mIRC, ZoiteChat/HexChat och HexDroid**, med installationsprogram för Windows och Linux, eller en rad som du klistrar in i mIRC."
       - "**Öva utan att skicka**: installationsprogrammet visar vad som skulle hända i kanalen, utan att skicka något."
     en:
+      - "**Ban for a chosen time**: 5 minutes, 30 minutes, 1 hour, 24 hours, a custom time or permanent (ops only)."
+      - "**Quick chat**: ready-made greetings, rules, help, encouragement and goodbyes, said in the channel with one click."
       - "**Right-click menu on every nick**: warn, kick and ban for 10 minutes, always with a link to the rules."
       - "**Four languages**: Danish, Norwegian, Swedish and English. Under *Other language* you send the message in the language the person writes in."
       - "**Wrong channel**: send someone to the right language channel (#english, #deutsch, #scandinavia (no) and more) with a message in their own language."
@@ -408,6 +420,62 @@ guide:
         - "Right-click, choose ScoutLink and Ban 10 min."
         - "Pick the reason. The person is banned and kicked."
         - "The ban is removed by itself after 10 minutes. Back with a new name? Use Whole address."
+  - id: bantime
+    placeholder:
+      "no": "Skjermbilde av Ban (velg tid)-menyen kommer."
+      da: "Skærmbillede af Ban (vælg tid)-menuen kommer."
+      sv: "Skärmbild av Ban (välj tid)-menyn kommer."
+      en: "Screenshot of the Ban (pick a time) menu coming."
+    title:
+      "no": Ban i valgt tid
+      da: Ban i valgt tid
+      sv: Ban i vald tid
+      en: Ban for a chosen time
+    steps:
+      "no":
+        - "Høyreklikk, velg ScoutLink og Ban (velg tid). Velg 5 minutter, 30 minutter, 1 time eller 24 timer, så årsak."
+        - "Egen tid lar deg skrive antall minutter selv. Permanent vises bare hvis du er op i kanalen."
+        - "Foretrekker du kommandoer? Skriv `/slban Ola 30 spam` (nick, minutter eller `perm`, og eventuelt årsak). I HexDroid finnes 5, 10, 30, 60, 1440 og perm. I Halloy finnes ikke ban, der bruker du en annen klient."
+      da:
+        - "Højreklik, vælg ScoutLink og Ban (vælg tid). Vælg 5 minutter, 30 minutter, 1 time eller 24 timer, så årsag."
+        - "Egen tid lader dig skrive antallet af minutter selv. Permanent vises kun, hvis du er op i kanalen."
+        - "Foretrækker du kommandoer? Skriv `/slban Ola 30 spam` (nick, minutter eller `perm`, og eventuelt årsag). I HexDroid findes 5, 10, 30, 60, 1440 og perm. Halloy har ikke ban, brug en anden klient til det."
+      sv:
+        - "Högerklicka, välj ScoutLink och Ban (välj tid). Välj 5 minuter, 30 minuter, 1 timme eller 24 timmar, sedan anledning."
+        - "Egen tid låter dig skriva antal minuter själv. Permanent visas bara om du är op i kanalen."
+        - "Föredrar du kommandon? Skriv `/slban Ola 30 spam` (nick, minuter eller `perm`, och eventuellt anledning). I HexDroid finns 5, 10, 30, 60, 1440 och perm. Halloy har inte ban, använd en annan klient för det."
+      en:
+        - "Right-click, choose ScoutLink and Ban (pick a time). Choose 5 minutes, 30 minutes, 1 hour or 24 hours, then the reason."
+        - "Custom time lets you type the number of minutes. Permanent only shows if you are an op in the channel."
+        - "Prefer commands? Type `/slban Ola 30 spam` (nick, minutes or `perm`, and optionally a reason). HexDroid has 5, 10, 30, 60, 1440 and perm. Halloy has no ban, use another client for that."
+  - id: quickchat
+    placeholder:
+      "no": "Skjermbilde av Hurtigchat-menyen kommer."
+      da: "Skærmbillede af Hurtigchat-menuen kommer."
+      sv: "Skärmbild av Snabbchatt-menyn kommer."
+      en: "Screenshot of the Quick chat menu coming."
+    title:
+      "no": Hurtigchat
+      da: Hurtigchat
+      sv: Snabbchatt
+      en: Quick chat
+    steps:
+      "no":
+        - "Høyreklikk, velg ScoutLink og Hurtigchat."
+        - "Velg kategori (Hilsen, Regler, Hjelp, Hold praten i gang eller Farvel) og så meldingen. Den sies i kanalen du står i."
+        - "Uten meny: `/sl quick` viser listen, og `/sl quick 1 2` sier melding 2 i kategori 1. I Halloy heter de for eksempel `/qn1_1`."
+      da:
+        - "Højreklik, vælg ScoutLink og Hurtigchat."
+        - "Vælg kategori (Hilsen, Regler, Hjælp, Hold snakken i gang eller Farvel) og så beskeden. Den siges i den kanal, du står i."
+        - "Uden menu: `/sl quick` viser listen, og `/sl quick 1 2` siger besked 2 i kategori 1. I Halloy hedder de for eksempel `/qd1_1`."
+      sv:
+        - "Högerklicka, välj ScoutLink och Snabbchatt."
+        - "Välj kategori (Hälsningar, Regler, Hjälp, Håll samtalet igång eller Hej då) och sedan meddelandet. Det sägs i kanalen du står i."
+        - "Utan meny: `/sl quick` visar listan, och `/sl quick 1 2` säger meddelande 2 i kategori 1. I Halloy heter de till exempel `/qs1_1`."
+      en:
+        - "Right-click, choose ScoutLink and Quick chat."
+        - "Pick a category (Greetings, Rules, Help, Keep chatting or Goodbye) and then the message. It is said in the channel you are in."
+        - "Without a menu: `/sl quick` shows the list, and `/sl quick 1 2` says message 2 in category 1. In Halloy they are named like `/qe1_1`."
   - id: wrong
     image: docs/guide/images/04-wrong-channel.png
     title:

@@ -244,6 +244,24 @@ def load():
         for key, text in need(data["starters"], l, "starters").items():
             check_label(str(key), f"starters.{l} label")
             check_text(text, f"starters.{l}.{key}")
+    qc = need(data, "quickchat", "scripts.yaml")
+    ncat = None
+    for l in langs:
+        cats = need(qc, l, "quickchat")
+        if not isinstance(cats, list) or not cats:
+            raise BuildError(f"quickchat.{l} must be a list of categories")
+        if ncat is None:
+            ncat = len(cats)
+        elif len(cats) != ncat:
+            raise BuildError(f"quickchat.{l} must have {ncat} categories, like the first language")
+        for ci, c in enumerate(cats, 1):
+            check_label(need(c, "category", f"quickchat.{l}[{ci}]"), f"quickchat.{l}[{ci}].category")
+            items = need(c, "items", f"quickchat.{l}[{ci}]")
+            if not isinstance(items, list) or not items:
+                raise BuildError(f"quickchat.{l}[{ci}].items must be a list")
+            for ii, it in enumerate(items, 1):
+                check_label(need(it, "label", f"quickchat.{l}[{ci}].items[{ii}]"), f"quickchat.{l}[{ci}].items[{ii}].label")
+                check_text(need(it, "text", f"quickchat.{l}[{ci}].items[{ii}]"), f"quickchat.{l}[{ci}].items[{ii}].text", allowed=("{chan}",))
     for s in data["shortcuts"]:
         if s["action"] not in ("say", "me"):
             raise BuildError(f"shortcuts.{s['name']}: action must be say or me")
@@ -325,7 +343,11 @@ def command_names(data):
         names += [f"wo{s}", f"ko{s}", f"kbo{s}", f"kbho{s}"]
     for w in data["wrong_channel"]:
         names += [f"wc{w['id']}", f"kc{w['id']}"]
+    for l, info in data["languages"].items():
+        for ci, c in enumerate(data["quickchat"][l], 1):
+            names += [f"q{info['short']}{ci}_{ii}" for ii in range(1, len(c["items"]) + 1)]
     names += [s["name"] for s in data["shortcuts"]]
+    names.append("slban")
     return names
 
 
@@ -468,6 +490,45 @@ def build_mirc(data):
     A("  return")
     A("}")
     A("")
+    ncat = len(data["quickchat"][next(iter(langs))])
+    qmax = [max(len(data["quickchat"][l][c]["items"]) for l in langs) for c in range(ncat)]
+    A("alias -l sl.qn {")
+    A("  goto $1 $+ . $+ $sl.lang")
+    for l in langs:
+        for c in range(ncat):
+            A(f"  :{c + 1}.{l}")
+            A(f"  return {data['quickchat'][l][c]['category']}")
+    A("  :error")
+    A("  reseterror")
+    A("  return")
+    A("}")
+    A("")
+    A("alias -l sl.ql {")
+    A("  goto $1 $+ . $+ $sl.lang")
+    for l in langs:
+        for c in range(ncat):
+            for i, it in enumerate(data["quickchat"][l][c]["items"], 1):
+                A(f"  :{c + 1}.{i}.{l}")
+                A(f"  return {it['label']}")
+    A("  :error")
+    A("  reseterror")
+    A("  return")
+    A("}")
+    A("")
+    ids = " ".join(r["id"] for r in data["reasons"])
+    A("alias -l sl.bt {")
+    A(f"  goto $iif($istok({ids},$1,32),$1,x) $+ . $+ $sl.lang")
+    for l in langs:
+        for r in data["reasons"]:
+            A(f"  :{r['id']}.{l}")
+            A(f"  return {m_msg(ban_text(data, r, l), nick='$2')}")
+        A(f"  :x.{l}")
+        A(f"  return {data['endings'][l]['ban']}")
+    A("  :error")
+    A("  reseterror")
+    A("  return")
+    A("}")
+    A("")
     A("alias -l sl.go {")
     A("  goto $1 $+ . $+ $2 $+ . $+ $sl.lang")
     for l, info in langs.items():
@@ -481,6 +542,11 @@ def build_mirc(data):
             A(f"  :c.{i}.{l}")
             A(f"  say {m_msg(starter_text(text), nick='$3')}")
             A("  return")
+        for c, cat in enumerate(data["quickchat"][l], 1):
+            for i, it in enumerate(cat["items"], 1):
+                A(f"  :q.{c}.{i}.{l}")
+                A(f"  say {m_msg(it['text'])}")
+                A("  return")
         for act in ("w", "k", "kb", "kbh"):
             A(f"  :o{act}.x.{l}")
             A(f"  {act}o{s} $3 $4-")
@@ -497,15 +563,38 @@ def build_mirc(data):
     A("")
     # NO: Kjenner ikke mIRC adressen ennå, spør vi serveren (USERHOST) og kicker først når banet er satt.
     # EN: If mIRC does not know the address yet, ask the server (USERHOST) and kick only once the ban is set.
+    # NO: sl.kb <maskype> <sekunder, 0 = permanent> <kanal> <nick> <grunn>
+    # EN: sl.kb <mask type> <seconds, 0 = permanent> <channel> <nick> <reason>
     A("alias -l sl.kb {")
-    A("  if ($address($3,5)) {")
-    A(f"    ban -u{mins * 60} $2 $3 $1")
-    A("    msg ChanServ KICK $2 $3 $4-")
+    A("  if ($address($4,5)) {")
+    A("    if ($2) ban -u $+ $2 $3 $4 $1")
+    A("    else ban $3 $4 $1")
+    A("    msg ChanServ KICK $3 $4 $5-")
     A("    return")
     A("  }")
-    A("  set -u30 %sl.kb. $+ $3 $1 $2")
-    A("  set -u30 %sl.kbr. $+ $3 $4-")
-    A("  .userhost $3")
+    A("  set -u30 %sl.kb. $+ $4 $1 $2 $3")
+    A("  set -u30 %sl.kbr. $+ $4 $5-")
+    A("  .userhost $4")
+    A("}")
+    A("")
+    A("alias slban {")
+    A("  if (!$2) {")
+    A("    echo -a ScoutLink: /slban <nick> <minutes or perm> [reason-id]")
+    A("    return")
+    A("  }")
+    A("  if ($2 == perm) {")
+    A("    if ($me !isop $chan) {")
+    A("      echo -a ScoutLink: $sl.m(ban_perm_ops)")
+    A("      return")
+    A("    }")
+    A("    sl.kb 0 0 $chan $1 $sl.bt($3,$1)")
+    A("    return")
+    A("  }")
+    A("  if ($2 !isnum 1-) {")
+    A("    echo -a ScoutLink: /slban <nick> <minutes or perm> [reason-id]")
+    A("    return")
+    A("  }")
+    A("  sl.kb 0 $int($calc($2 * 60)) $chan $1 $sl.bt($3,$1)")
     A("}")
     A("")
     A("raw 302:*:{")
@@ -517,8 +606,10 @@ def build_mirc(data):
     A("      var %r = %sl.kbr. [ $+ [ %n ] ]")
     A("      unset %sl.kb. $+ %n %sl.kbr. $+ %n")
     A("      var %addr = %n $+ ! $+ $mid($gettok(%e,2,61),2)")
-    A(f"      ban -u{mins * 60} $gettok(%job,2,32) $mask(%addr,$gettok(%job,1,32))")
-    A("      msg ChanServ KICK $gettok(%job,2,32) %n %r")
+    A("      var %m = $mask(%addr,$gettok(%job,1,32))")
+    A("      if ($gettok(%job,2,32)) ban -u $+ $gettok(%job,2,32) $gettok(%job,3,32) %m")
+    A("      else ban $gettok(%job,3,32) %m")
+    A("      msg ChanServ KICK $gettok(%job,3,32) %n %r")
     A("      inc %hit")
     A("    }")
     A("    inc %i")
@@ -650,9 +741,25 @@ def build_mirc(data):
         A(f"  ...$sl.rl({r['id']}):sl.go kbh {r['id']} $1")
     A("  ...-")
     A("  ...$sl.t(other):sl.other kbh $1")
+    A("  .$sl.t(ban_for)")
+    for key, arg in (("ban_five", "5"), ("ban_thirty", "30"), ("ban_hour", "60"), ("ban_day", "1440")):
+        A(f"  ..$sl.t({key})")
+        for r in data["reasons"]:
+            A(f"  ...$sl.rl({r['id']}):slban $1 {arg} {r['id']}")
+    A("  ..$sl.t(ban_custom)")
+    for r in data["reasons"]:
+        A(f"  ...$sl.rl({r['id']}):slban $1 $$input($sl.t(ban_min_prompt),e,ScoutLink) {r['id']}")
+    A("  ..$iif($me isop $chan,$sl.t(ban_perm))")
+    for r in data["reasons"]:
+        A(f"  ...$sl.rl({r['id']}):slban $1 perm {r['id']}")
     A("  .$sl.t(chat)")
     for i in range(1, most + 1):
         A(f"  ..$sl.cl({i}):sl.go c {i} $1")
+    A("  .$sl.t(quick)")
+    for c in range(1, ncat + 1):
+        A(f"  ..$sl.qn({c})")
+        for i in range(1, qmax[c - 1] + 1):
+            A(f"  ...$sl.ql({c}.{i}):sl.go q {c}.{i} $1")
     A("  .-")
     A("  .ChanServ")
     for label, cmd in (("Op", "OP"), ("Deop", "DEOP"), ("Voice", "VOICE"), ("Devoice", "DEVOICE")):
@@ -682,6 +789,11 @@ def build_mirc(data):
         A(f"  ...{ml(data, l, 'chat')}")
         for key, text in data["starters"][l].items():
             A(f"  ....{key}:say {m_msg(starter_text(text))}")
+        A(f"  ...{ml(data, l, 'quick')}")
+        for cat in data["quickchat"][l]:
+            A(f"  ....{cat['category']}")
+            for it in cat["items"]:
+                A(f"  .....{it['label']}:say {m_msg(it['text'])}")
     A("  .$sl.t(settings)")
     A("  ..$sl.t(language)")
     for l, info in langs.items():
@@ -702,14 +814,14 @@ def build_mirc(data):
             else:
                 A(f"alias w{rid}{s} say {m_msg(warn_text(data, r, l), nick='$$1')}")
             A(f"alias k{rid}{s} msg ChanServ KICK $chan $$1 {m_msg(kick_text(data, r, l))}")
-            A(f"alias kb{rid}{s} sl.kb 0 $chan $$1 {m_msg(ban_text(data, r, l))}")
-            A(f"alias kbh{rid}{s} sl.kb 2 $chan $$1 {m_msg(ban_text(data, r, l))}")
+            A(f"alias kb{rid}{s} sl.kb 0 {mins * 60} $chan $$1 {m_msg(ban_text(data, r, l))}")
+            A(f"alias kbh{rid}{s} sl.kb 2 {mins * 60} $chan $$1 {m_msg(ban_text(data, r, l))}")
         rules = data["endings"][l]["rules"]
         ban = data["endings"][l]["ban"]
         A(f"alias wo{s} say $$1 - $$2- ( {rules} )")
         A(f"alias ko{s} msg ChanServ KICK $chan $$1 $$2- ( {rules} )")
-        A(f"alias kbo{s} sl.kb 0 $chan $$1 $$2- ( {ban} )")
-        A(f"alias kbho{s} sl.kb 2 $chan $$1 $$2- ( {ban} )")
+        A(f"alias kbo{s} sl.kb 0 {mins * 60} $chan $$1 $$2- ( {ban} )")
+        A(f"alias kbho{s} sl.kb 2 {mins * 60} $chan $$1 $$2- ( {ban} )")
     for w in data["wrong_channel"]:
         A(f"alias wc{w['id']} say {m_msg(wc_say(w), nick='$$1')}")
         A(f"alias kc{w['id']} msg ChanServ KICK $chan $$1 {m_msg(w['kick'])}")
@@ -737,7 +849,7 @@ def build_mirc(data):
 
 
 def client_payload(data):
-    payload = {k: data[k] for k in ("default_language", "languages", "menu", "messages", "endings", "kickban", "reasons", "wrong_channel", "starters", "shortcuts", "autoreply")}
+    payload = {k: data[k] for k in ("default_language", "languages", "menu", "messages", "endings", "kickban", "reasons", "wrong_channel", "starters", "quickchat", "shortcuts", "autoreply")}
     payload["ircop"] = data["ircop_tree"]["tree"]
     payload["base_url"] = base_url(data)
     payload["update_mode"] = data["update_mode"]
@@ -807,6 +919,9 @@ def build_halloy(data):
         aliases.append((f"ko{s}", f"/raw PRIVMSG ChanServ :KICK $channel $1 $2- ( {rules} )"))
         for i, text in enumerate(data["starters"][l].values(), 1):
             aliases.append((f"chat{s}{i}", f"/msg $channel {h(starter_text(text))}"))
+        for ci, cat in enumerate(data["quickchat"][l], 1):
+            for ii, it in enumerate(cat["items"], 1):
+                aliases.append((f"q{s}{ci}_{ii}", f"/msg $channel {h(it['text'])}"))
     for w in data["wrong_channel"]:
         aliases.append((f"wc{w['id']}", f"/msg $channel {h(wc_say(w))}"))
         aliases.append((f"kc{w['id']}", kick(w["kick"])))
@@ -855,6 +970,8 @@ def build_hexdroid(data):
     L.append("  set %sl_pk $map()")
     L.append("  set %sl_pc $map()")
     L.append("  set %sl_pt $map()")
+    L.append("  set %sl_pd $map()")
+    L.append(f"  set %sl_dur {mins * 60 * 1000}")
     L.append("  set %sl_seen $map()")
     L.append("  set %sl_ex $map()")
     L.append("  set %sl_mode w")
@@ -872,6 +989,9 @@ def build_hexdroid(data):
     for l in langs:
         for i, text in enumerate(data["starters"][l].values(), 1):
             L.append(f"  setat %sl_m st.{l}.{i} {hex_sub(starter_text(text))}")
+        for ci, cat in enumerate(data["quickchat"][l], 1):
+            for ii, it in enumerate(cat["items"], 1):
+                L.append(f"  setat %sl_m qc.{l}.{ci}.{ii} {hex_sub(it['text'])}")
         L.append(f"  setat %sl_m end.rules.{l} {data['endings'][l]['rules']}")
         L.append(f"  setat %sl_m end.ban.{l} {data['endings'][l]['ban']}")
     for it in data["ircop_tree"]["flat"]:
@@ -907,6 +1027,7 @@ def build_hexdroid(data):
     L.append("    setat %sl_pk %lk %k")
     L.append("    setat %sl_pc %lk %c")
     L.append("    setat %sl_pt %lk %sl_t")
+    L.append("    setat %sl_pd %lk %sl_dur")
     L.append("    raw USERHOST %n")
     L.append("  }")
     L.append("}")
@@ -922,12 +1043,13 @@ def build_hexdroid(data):
     L.append(f"  set -l %h $re_group($text, {rx}, 3)")
     L.append("  set -l %c $get(%sl_pc, %lk)")
     L.append("  set -l %t $get(%sl_pt, %lk)")
+    L.append("  set -l %d $get(%sl_pd, %lk)")
     L.append("  setat %sl_pk %lk 0")
     L.append("  if (%pk == kbi || %pk == kbh) {")
     L.append("    if (%pk == kbi) { set -l %mask *!%u@%h } else { set -l %mask *!*@%h }")
     L.append("    raw MODE %c +b %mask")
     L.append("    raw PRIVMSG ChanServ :KICK %c %nk %t")
-    L.append(f"    timer {mins * 60 * 1000} sl_unban %c %mask")
+    L.append("    if (%d != 0) { timer %d sl_unban %c %mask }")
     L.append("  }")
     L.append("  else {")
     L.append("    set -l %t $replace(%t, @@MI@@, *!%u@%h)")
@@ -1019,6 +1141,23 @@ def build_hexdroid(data):
     L.append("  toast Sendt")
     L.append("}")
     L.append("")
+    L.append("alias sl_quick { sl_act say qc.%sl_lang.$1.$2 %sl_nick %sl_chan | toast Sendt }")
+    L.append("alias sl_setdur { set %sl_dur $1 | toast OK }")
+    L.append("")
+    L.append("alias slban {")
+    L.append("  if (!$1 || !$2) { toast Bruk: /slban nick 5, 30, 60, 1440 eller perm | return }")
+    L.append("  set -l %prev %sl_dur")
+    L.append("  if ($2 == perm) { set %sl_dur 0 }")
+    L.append("  elseif ($2 == 5) { set %sl_dur 300000 }")
+    L.append("  elseif ($2 == 10) { set %sl_dur 600000 }")
+    L.append("  elseif ($2 == 30) { set %sl_dur 1800000 }")
+    L.append("  elseif ($2 == 60) { set %sl_dur 3600000 }")
+    L.append("  elseif ($2 == 1440) { set %sl_dur 86400000 }")
+    L.append("  else { toast Bruk: /slban nick 5, 30, 60, 1440 eller perm | return }")
+    L.append("  if ($3) { sl_act kbi b.$3.%sl_lang $1 $chan } else { sl_act kbi - $1 $chan ( $get(%sl_m, end.ban.%sl_lang) ) }")
+    L.append("  set %sl_dur %prev")
+    L.append("}")
+    L.append("")
     L.append("alias sl_start { sl_act say st.%sl_lang.$1 %sl_nick %sl_chan | toast Sendt }")
     L.append("alias sl_cs { sl_act cs $1 %sl_nick %sl_chan | toast Sendt }")
     L.append("")
@@ -1058,11 +1197,24 @@ def build_hexdroid(data):
         for w in data["wrong_channel"]:
             L.append(f'        button "{w["label"]}" sl_wc {w["id"]}')
         L.append("      }")
+        L.append(f'      text "{ml(data, l, "ban_for")}" bold')
+        L.append("      row gap 6 wrap {")
+        L.append(f'        button "{ml(data, l, "ban")}" sl_setdur {mins * 60 * 1000}')
+        for key, ms in (("ban_five", 300000), ("ban_thirty", 1800000), ("ban_hour", 3600000), ("ban_day", 86400000), ("ban_perm", 0)):
+            L.append(f'        button "{ml(data, l, key)}" sl_setdur {ms}')
+        L.append("      }")
         L.append(f'      text "{ml(data, l, "chat")}" bold')
         L.append("      row gap 6 wrap {")
         for i, key in enumerate(data["starters"][l], 1):
             L.append(f'        button "{key}" sl_start {i}')
         L.append("      }")
+        L.append(f'      text "{ml(data, l, "quick")}" bold')
+        for ci, cat in enumerate(data["quickchat"][l], 1):
+            L.append(f'      text "{cat["category"]}"')
+            L.append("      row gap 6 wrap {")
+            for ii, it in enumerate(cat["items"], 1):
+                L.append(f'        button "{it["label"]}" sl_quick {ci} {ii}')
+            L.append("      }")
         L.append('      text "ChanServ" bold')
         L.append("      row gap 6 wrap {")
         for label, cmd in (("Op", "OP"), ("Deop", "DEOP"), ("Voice", "VOICE"), ("Devoice", "DEVOICE")):

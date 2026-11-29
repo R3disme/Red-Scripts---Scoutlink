@@ -25,6 +25,24 @@ alias -l sl.t {
   return Ban 10 min
   :ban_wide.da
   return Hele adressen (*!*@host)
+  :quick.da
+  return Hurtigchat
+  :ban_for.da
+  return Ban (vælg tid)
+  :ban_five.da
+  return 5 minutter
+  :ban_thirty.da
+  return 30 minutter
+  :ban_hour.da
+  return 1 time
+  :ban_day.da
+  return 24 timer
+  :ban_custom.da
+  return Egen tid...
+  :ban_perm.da
+  return Permanent (kun for ops)
+  :ban_min_prompt.da
+  return Antal minutter
   :other.da
   return Egen grund...
   :other_prompt.da
@@ -69,6 +87,24 @@ alias -l sl.t {
   return Ban 10 min
   :ban_wide.no
   return Hele adressen (*!*@host)
+  :quick.no
+  return Hurtigchat
+  :ban_for.no
+  return Ban (velg tid)
+  :ban_five.no
+  return 5 minutter
+  :ban_thirty.no
+  return 30 minutter
+  :ban_hour.no
+  return 1 time
+  :ban_day.no
+  return 24 timer
+  :ban_custom.no
+  return Egen tid...
+  :ban_perm.no
+  return Permanent (bare for ops)
+  :ban_min_prompt.no
+  return Antall minutter
   :other.no
   return Egen grunn...
   :other_prompt.no
@@ -113,6 +149,24 @@ alias -l sl.t {
   return Banna 10 min
   :ban_wide.sv
   return Hela adressen (*!*@host)
+  :quick.sv
+  return Snabbchatt
+  :ban_for.sv
+  return Ban (välj tid)
+  :ban_five.sv
+  return 5 minuter
+  :ban_thirty.sv
+  return 30 minuter
+  :ban_hour.sv
+  return 1 timme
+  :ban_day.sv
+  return 24 timmar
+  :ban_custom.sv
+  return Egen tid...
+  :ban_perm.sv
+  return Permanent (bara för ops)
+  :ban_min_prompt.sv
+  return Antal minuter
   :other.sv
   return Egen anledning...
   :other_prompt.sv
@@ -157,6 +211,24 @@ alias -l sl.t {
   return Ban 10 min
   :ban_wide.en
   return Whole address (*!*@host)
+  :quick.en
+  return Quick chat
+  :ban_for.en
+  return Ban (pick a time)
+  :ban_five.en
+  return 5 minutes
+  :ban_thirty.en
+  return 30 minutes
+  :ban_hour.en
+  return 1 hour
+  :ban_day.en
+  return 24 hours
+  :ban_custom.en
+  return Custom time...
+  :ban_perm.en
+  return Permanent (ops only)
+  :ban_min_prompt.en
+  return Number of minutes
   :other.en
   return Own reason...
   :other_prompt.en
@@ -220,6 +292,8 @@ alias -l sl.m {
   return prøv igen om et sekund
   :old_mirc.da
   return mIRC 7.56 eller nyere skal bruges til opdateringer
+  :ban_perm_ops.da
+  return Permanent ban kræver, at du er op i kanalen
   :loaded_cmd.no
   return er klar - skriv /sl for hjelp
   :loaded.no
@@ -242,6 +316,8 @@ alias -l sl.m {
   return prøv igjen om et sekund
   :old_mirc.no
   return mIRC 7.56 eller nyere trengs for oppdateringer
+  :ban_perm_ops.no
+  return Permanent ban krever at du er op i kanalen
   :loaded_cmd.sv
   return är redo - skriv /sl för hjälp
   :loaded.sv
@@ -264,6 +340,8 @@ alias -l sl.m {
   return försök igen om en sekund
   :old_mirc.sv
   return mIRC 7.56 eller nyare behövs för uppdateringar
+  :ban_perm_ops.sv
+  return Permanent ban kräver att du är op i kanalen
   :loaded_cmd.en
   return is ready - type /sl for help
   :loaded.en
@@ -286,6 +364,8 @@ alias -l sl.m {
   return try again in a second
   :old_mirc.en
   return mIRC 7.56 or newer is needed for updates
+  :ban_perm_ops.en
+  return A permanent ban needs you to be an op in the channel
   :error
   reseterror
   return $1
@@ -485,6 +565,347 @@ alias -l sl.cl {
   return
 }
 
+alias -l sl.qn {
+  goto $1 $+ . $+ $sl.lang
+  :1.da
+  return Hilsen
+  :2.da
+  return Regler
+  :3.da
+  return Hjælp
+  :4.da
+  return Hold snakken i gang
+  :5.da
+  return Farvel
+  :1.no
+  return Hilsen
+  :2.no
+  return Regler
+  :3.no
+  return Hjelp
+  :4.no
+  return Hold praten i gang
+  :5.no
+  return Farvel
+  :1.sv
+  return Hälsningar
+  :2.sv
+  return Regler
+  :3.sv
+  return Hjälp
+  :4.sv
+  return Håll samtalet igång
+  :5.sv
+  return Hej då
+  :1.en
+  return Greetings
+  :2.en
+  return Rules
+  :3.en
+  return Help
+  :4.en
+  return Keep chatting
+  :5.en
+  return Goodbye
+  :error
+  reseterror
+  return
+}
+
+alias -l sl.ql {
+  goto $1 $+ . $+ $sl.lang
+  :1.1.da
+  return Velkommen
+  :1.2.da
+  return Hej
+  :1.3.da
+  return Ny her
+  :1.4.da
+  return God dag
+  :1.5.da
+  return Hyggeligt
+  :1.6.da
+  return Tilbage
+  :2.1.da
+  return Reglerne
+  :2.2.da
+  return Sikkerhed
+  :2.3.da
+  return Personlig info
+  :2.4.da
+  return Vær sød
+  :2.5.da
+  return Grimt sprog
+  :2.6.da
+  return Fremmede
+  :3.1.da
+  return Brug for hjælp
+  :3.2.da
+  return Kom med
+  :3.3.da
+  return Kaldenavn
+  :3.4.da
+  return Registrere
+  :3.5.da
+  return Andet sprog
+  :3.6.da
+  return Spørgsmål
+  :4.1.da
+  return Fortæl
+  :4.2.da
+  return Hvor flot
+  :4.3.da
+  return Hvad synes I
+  :4.4.da
+  return Stille
+  :4.5.da
+  return Godt klaret
+  :4.6.da
+  return Tak
+  :5.1.da
+  return Farvel
+  :5.2.da
+  return Godnat
+  :5.3.da
+  return Må gå
+  :5.4.da
+  return Vi ses
+  :5.5.da
+  return Vær beredt
+  :1.1.no
+  return Velkommen
+  :1.2.no
+  return Hei
+  :1.3.no
+  return Ny her
+  :1.4.no
+  return God dag
+  :1.5.no
+  return Hyggelig
+  :1.6.no
+  return Tilbake
+  :2.1.no
+  return Reglene
+  :2.2.no
+  return Sikkerhet
+  :2.3.no
+  return Personlig info
+  :2.4.no
+  return Vær snill
+  :2.5.no
+  return Stygt språk
+  :2.6.no
+  return Fremmede
+  :3.1.no
+  return Trenger hjelp
+  :3.2.no
+  return Bli med
+  :3.3.no
+  return Kallenavn
+  :3.4.no
+  return Registrere
+  :3.5.no
+  return Annet språk
+  :3.6.no
+  return Spørsmål
+  :4.1.no
+  return Fortell
+  :4.2.no
+  return Så flott
+  :4.3.no
+  return Hva synes dere
+  :4.4.no
+  return Stille
+  :4.5.no
+  return Bra jobbet
+  :4.6.no
+  return Takk
+  :5.1.no
+  return Hadet
+  :5.2.no
+  return God natt
+  :5.3.no
+  return Må gå
+  :5.4.no
+  return Snakkes
+  :5.5.no
+  return Vær beredt
+  :1.1.sv
+  return Välkommen
+  :1.2.sv
+  return Hej
+  :1.3.sv
+  return Ny här
+  :1.4.sv
+  return God dag
+  :1.5.sv
+  return Vad kul
+  :1.6.sv
+  return Tillbaka
+  :2.1.sv
+  return Reglerna
+  :2.2.sv
+  return Säkerhet
+  :2.3.sv
+  return Personlig info
+  :2.4.sv
+  return Var snäll
+  :2.5.sv
+  return Fult språk
+  :2.6.sv
+  return Främlingar
+  :3.1.sv
+  return Behöver hjälp
+  :3.2.sv
+  return Gå med
+  :3.3.sv
+  return Smeknamn
+  :3.4.sv
+  return Registrera
+  :3.5.sv
+  return Annat språk
+  :3.6.sv
+  return Fråga
+  :4.1.sv
+  return Berätta
+  :4.2.sv
+  return Vad bra
+  :4.3.sv
+  return Vad tycker ni
+  :4.4.sv
+  return Tyst
+  :4.5.sv
+  return Bra jobbat
+  :4.6.sv
+  return Tack
+  :5.1.sv
+  return Hej då
+  :5.2.sv
+  return Godnatt
+  :5.3.sv
+  return Måste gå
+  :5.4.sv
+  return Vi ses
+  :5.5.sv
+  return Var redo
+  :1.1.en
+  return Welcome
+  :1.2.en
+  return Hello
+  :1.3.en
+  return New here
+  :1.4.en
+  return Good day
+  :1.5.en
+  return Glad you came
+  :1.6.en
+  return Welcome back
+  :2.1.en
+  return The rules
+  :2.2.en
+  return Safety
+  :2.3.en
+  return Personal info
+  :2.4.en
+  return Be kind
+  :2.5.en
+  return Bad language
+  :2.6.en
+  return Strangers
+  :3.1.en
+  return Need help
+  :3.2.en
+  return Join a channel
+  :3.3.en
+  return Nickname
+  :3.4.en
+  return Register
+  :3.5.en
+  return Other language
+  :3.6.en
+  return Question
+  :4.1.en
+  return Tell us
+  :4.2.en
+  return Sounds great
+  :4.3.en
+  return What do you think
+  :4.4.en
+  return Quiet
+  :4.5.en
+  return Well done
+  :4.6.en
+  return Thanks
+  :5.1.en
+  return Bye
+  :5.2.en
+  return Good night
+  :5.3.en
+  return Have to go
+  :5.4.en
+  return See you
+  :5.5.en
+  return Be prepared
+  :error
+  reseterror
+  return
+}
+
+alias -l sl.bt {
+  goto $iif($istok(swear spam caps date nick,$1,32),$1,x) $+ . $+ $sl.lang
+  :swear.da
+  return Det er ikke tilladt at bande på ScoutLink! ( For mere information, se www.scoutlink.net/banned )
+  :spam.da
+  return Vær venlig ikke at floode kanalen. ( For mere information, se www.scoutlink.net/banned )
+  :caps.da
+  return Brug ikke store bogstaver - det er som at RÅBE! ( For mere information, se www.scoutlink.net/banned )
+  :date.da
+  return ScoutLink er en spejderchat - IKKE en datingside. ( For mere information, se www.scoutlink.net/banned )
+  :nick.da
+  return Dit nick er upassende for ScoutLink. Skift det venligst! ( For mere information, se www.scoutlink.net/banned )
+  :x.da
+  return For mere information, se www.scoutlink.net/banned
+  :swear.no
+  return Stygt språk er ikke tillatt i kanalen! ( For mer informasjon, se www.scoutlink.net/banned )
+  :spam.no
+  return Ikke flood kanalen! ( For mer informasjon, se www.scoutlink.net/banned )
+  :caps.no
+  return Ikke bruk store bokstaver! Det regnes som ROPING! ( For mer informasjon, se www.scoutlink.net/banned )
+  :date.no
+  return ScoutLink er en speiderchat - IKKE et sted for å finne kjæreste. ( For mer informasjon, se www.scoutlink.net/banned )
+  :nick.no
+  return Nicket ditt er upassende. Vennligst bytt det! ( For mer informasjon, se www.scoutlink.net/banned )
+  :x.no
+  return For mer informasjon, se www.scoutlink.net/banned
+  :swear.sv
+  return Det är inte tillåtet att svära på ScoutLink! ( För mer information, se www.scoutlink.net/banned )
+  :spam.sv
+  return Översvämma inte kanalen med skräp och struntprat. ( För mer information, se www.scoutlink.net/banned )
+  :caps.sv
+  return Använd inte stora bokstäver - det räknas som att SKRIKA! ( För mer information, se www.scoutlink.net/banned )
+  :date.sv
+  return ScoutLink är en scoutchatt - INTE ett ställe att dejta på! ( För mer information, se www.scoutlink.net/banned )
+  :nick.sv
+  return Ditt nick är olämpligt för ScoutLink. Byt det, tack! ( För mer information, se www.scoutlink.net/banned )
+  :x.sv
+  return För mer information, se www.scoutlink.net/banned
+  :swear.en
+  return No swearing allowed on ScoutLink! ( For more information go to www.scoutlink.net/banned )
+  :spam.en
+  return Please don't flood the channel with rubbish. ( For more information go to www.scoutlink.net/banned )
+  :caps.en
+  return Don't use capital letters - it counts as SHOUTING! ( For more information go to www.scoutlink.net/banned )
+  :date.en
+  return ScoutLink is a scout chat - NOT a dating service. ( For more information go to www.scoutlink.net/banned )
+  :nick.en
+  return Your nick is not suitable for ScoutLink. Please change it! ( For more information go to www.scoutlink.net/banned )
+  :x.en
+  return For more information go to www.scoutlink.net/banned
+  :error
+  reseterror
+  return
+}
+
 alias -l sl.go {
   goto $1 $+ . $+ $2 $+ . $+ $sl.lang
   :w.swear.da
@@ -600,6 +1021,93 @@ alias -l sl.go {
   return
   :c.18.da
   say $3 $+ , har du sovet i telt? Hvordan gik det? :)
+  return
+  :q.1.1.da
+  say Velkommen til $chan $+ ! Det er hyggeligt, at du er her :)
+  return
+  :q.1.2.da
+  say Hej og goddag! Dejligt at se dig her i $chan
+  return
+  :q.1.3.da
+  say Er du ny her? Spørg endelig om hvad som helst, vi hjælper dig :)
+  return
+  :q.1.4.da
+  say God dag, spejdervenner! Hvordan går det med jer i dag?
+  return
+  :q.1.5.da
+  say Hvor er det hyggeligt, at du kiggede forbi $chan i dag!
+  return
+  :q.1.6.da
+  say Velkommen tilbage! Dejligt at se dig igen :)
+  return
+  :q.2.1.da
+  say Husk at læse vores regler på https://www.scoutlink.net/rules
+  return
+  :q.2.2.da
+  say Læs sikkerhedsinformationen på https://www.scoutlink.net/safety/ før du chatter
+  return
+  :q.2.3.da
+  say Del aldrig telefonnummer, adresse eller adgangskode i chatten, hverken her eller privat
+  return
+  :q.2.4.da
+  say Husk at være sød og høflig over for alle i $chan
+  return
+  :q.2.5.da
+  say Grimt sprog hører ikke til her, tak fordi du holder tonen god
+  return
+  :q.2.6.da
+  say Mød aldrig nogen, du har truffet på nettet, uden at en voksen ved det
+  return
+  :q.3.1.da
+  say Har du brug for hjælp? Skriv i kanalen #help, så kommer en voksen og hjælper dig
+  return
+  :q.3.2.da
+  say Du kan komme ind i en kanal ved at skrive /join og navnet, for eksempel /join #scandinavia
+  return
+  :q.3.3.da
+  say Vil du have et eget kaldenavn? Skriv /nick og det navn, du vil have, for eksempel /nick Ole
+  return
+  :q.3.4.da
+  say Du kan registrere dit kaldenavn med /msg NickServ REGISTER adgangskode e-mail, men spørg en voksen først
+  return
+  :q.3.5.da
+  say Vil du tale et andet sprog? Skriv /list for at se alle kanalerne
+  return
+  :q.3.6.da
+  say Har du et spørgsmål om ScoutLink? Se https://www.scoutlink.net eller spørg her i kanalen
+  return
+  :q.4.1.da
+  say Fortæl endelig lidt om din spejdergruppe, det vil vi gerne høre!
+  return
+  :q.4.2.da
+  say Hvor flot! Fortæl mere :)
+  return
+  :q.4.3.da
+  say Hvad synes I andre? Alle er velkomne til at være med i snakken!
+  return
+  :q.4.4.da
+  say Det blev lidt stille her, hvad har I lavet i spejder på det seneste?
+  return
+  :q.4.5.da
+  say Godt klaret, alle sammen, I er seje!
+  return
+  :q.4.6.da
+  say Tak fordi du er så rar at snakke med :)
+  return
+  :q.5.1.da
+  say Farvel og tak for snakken, kom endelig snart igen :)
+  return
+  :q.5.2.da
+  say Godnat og sov godt!
+  return
+  :q.5.3.da
+  say Jeg må desværre gå nu, god fornøjelse videre, alle sammen!
+  return
+  :q.5.4.da
+  say Vi ses snart! Hav en dejlig dag :)
+  return
+  :q.5.5.da
+  say God tur videre, og vær beredt!
   return
   :ow.x.da
   wod $3 $4-
@@ -727,6 +1235,93 @@ alias -l sl.go {
   :c.18.no
   say $3 $+ , har du sovet i telt? Hvordan gikk det? :)
   return
+  :q.1.1.no
+  say Velkommen til $chan $+ ! Hyggelig at du er her :)
+  return
+  :q.1.2.no
+  say Hei og hallo! Fint å se deg her i $chan
+  return
+  :q.1.3.no
+  say Er du ny her? Spør gjerne om hva som helst, vi hjelper deg :)
+  return
+  :q.1.4.no
+  say God dag, speidervenner! Hvordan går det med dere i dag?
+  return
+  :q.1.5.no
+  say Så hyggelig at du kom innom $chan i dag!
+  return
+  :q.1.6.no
+  say Velkommen tilbake! Så fint å se deg igjen :)
+  return
+  :q.2.1.no
+  say Husk å lese reglene våre på https://www.scoutlink.net/rules
+  return
+  :q.2.2.no
+  say Les sikkerhetsinformasjonen på https://www.scoutlink.net/safety/ før du chatter
+  return
+  :q.2.3.no
+  say Ikke del telefonnummer, adresse eller passord i chatten, hverken her eller privat
+  return
+  :q.2.4.no
+  say Husk å være snill og høflig mot alle i $chan
+  return
+  :q.2.5.no
+  say Stygt språk hører ikke hjemme her, takk for at du holder tonen god
+  return
+  :q.2.6.no
+  say Møt aldri noen du har truffet på nettet uten at en voksen vet om det
+  return
+  :q.3.1.no
+  say Trenger du hjelp? Skriv i kanalen #help, så kommer en voksen og hjelper deg
+  return
+  :q.3.2.no
+  say Du kan bli med i en kanal ved å skrive /join og navnet, for eksempel /join #scandinavia
+  return
+  :q.3.3.no
+  say Vil du ha et eget kallenavn? Skriv /nick og navnet du vil ha, for eksempel /nick Ola
+  return
+  :q.3.4.no
+  say Du kan registrere kallenavnet ditt med /msg NickServ REGISTER passord e-post, men spør en voksen først
+  return
+  :q.3.5.no
+  say Vil du snakke et annet språk? Skriv /list for å se alle kanalene
+  return
+  :q.3.6.no
+  say Har du et spørsmål om ScoutLink? Se https://www.scoutlink.net eller spør her i kanalen
+  return
+  :q.4.1.no
+  say Fortell gjerne litt om speidergruppa di, det vil vi gjerne høre!
+  return
+  :q.4.2.no
+  say Så flott! Fortell mer :)
+  return
+  :q.4.3.no
+  say Hva synes dere andre? Alle er velkomne til å bli med i praten!
+  return
+  :q.4.4.no
+  say Det ble litt stille her, hva har dere gjort på speideren i det siste?
+  return
+  :q.4.5.no
+  say Bra jobbet, alle sammen, dere er flotte!
+  return
+  :q.4.6.no
+  say Takk for at du er så hyggelig å prate med :)
+  return
+  :q.5.1.no
+  say Hadet bra! Takk for praten, kom gjerne tilbake snart :)
+  return
+  :q.5.2.no
+  say God natt og sov godt!
+  return
+  :q.5.3.no
+  say Jeg må dessverre gå nå, ha det gøy videre, alle sammen!
+  return
+  :q.5.4.no
+  say Snakkes snart! Ha en fin dag :)
+  return
+  :q.5.5.no
+  say Ha en fin tur videre, og vær beredt!
+  return
   :ow.x.no
   won $3 $4-
   return
@@ -853,6 +1448,93 @@ alias -l sl.go {
   :c.18.sv
   say $3 $+ , har du sovit i tält? Hur gick det? :)
   return
+  :q.1.1.sv
+  say Välkommen till $chan $+ ! Vad kul att du är här :)
+  return
+  :q.1.2.sv
+  say Hej och hallå! Roligt att se dig här i $chan
+  return
+  :q.1.3.sv
+  say Är du ny här? Fråga gärna vad som helst, vi hjälper dig :)
+  return
+  :q.1.4.sv
+  say God dag, scoutkompisar! Hur mår ni idag?
+  return
+  :q.1.5.sv
+  say Vad kul att du tittade in i $chan idag!
+  return
+  :q.1.6.sv
+  say Välkommen tillbaka! Kul att se dig igen :)
+  return
+  :q.2.1.sv
+  say Kom ihåg att läsa våra regler på https://www.scoutlink.net/rules
+  return
+  :q.2.2.sv
+  say Läs säkerhetsinformationen på https://www.scoutlink.net/safety/ innan du chattar
+  return
+  :q.2.3.sv
+  say Dela aldrig telefonnummer, adress eller lösenord i chatten, varken här eller privat
+  return
+  :q.2.4.sv
+  say Kom ihåg att vara snäll och artig mot alla i $chan
+  return
+  :q.2.5.sv
+  say Fult språk hör inte hemma här, tack för att du håller en bra ton
+  return
+  :q.2.6.sv
+  say Träffa aldrig någon du bara känner från nätet utan att en vuxen vet om det
+  return
+  :q.3.1.sv
+  say Behöver du hjälp? Skriv i kanalen #help, så kommer en vuxen och hjälper dig
+  return
+  :q.3.2.sv
+  say Du går med i en kanal genom att skriva /join och namnet, till exempel /join #scandinavia
+  return
+  :q.3.3.sv
+  say Vill du ha ett eget smeknamn? Skriv /nick och namnet du vill ha, till exempel /nick Olle
+  return
+  :q.3.4.sv
+  say Du kan registrera ditt smeknamn med /msg NickServ REGISTER lösenord e-post, men fråga en vuxen först
+  return
+  :q.3.5.sv
+  say Vill du prata ett annat språk? Skriv /list för att se alla kanaler
+  return
+  :q.3.6.sv
+  say Har du en fråga om ScoutLink? Titta på https://www.scoutlink.net eller fråga här i kanalen
+  return
+  :q.4.1.sv
+  say Berätta gärna lite om din scoutkår, det vill vi gärna höra!
+  return
+  :q.4.2.sv
+  say Vad bra! Berätta mer :)
+  return
+  :q.4.3.sv
+  say Vad tycker ni andra? Alla får vara med i snacket!
+  return
+  :q.4.4.sv
+  say Det blev lite tyst här, vad har ni gjort på scouterna på sistone?
+  return
+  :q.4.5.sv
+  say Bra jobbat allihop, ni är fantastiska!
+  return
+  :q.4.6.sv
+  say Tack för att du är så trevlig att prata med :)
+  return
+  :q.5.1.sv
+  say Hej då och tack för snacket, kom gärna tillbaka snart :)
+  return
+  :q.5.2.sv
+  say Godnatt och sov gott!
+  return
+  :q.5.3.sv
+  say Jag måste tyvärr gå nu, ha det kul allihop!
+  return
+  :q.5.4.sv
+  say Vi ses snart! Ha en fin dag :)
+  return
+  :q.5.5.sv
+  say Ha en fin tur vidare, och var redo!
+  return
   :ow.x.sv
   wos $3 $4-
   return
@@ -973,6 +1655,93 @@ alias -l sl.go {
   :c.16.en
   say $3 $+ , have you slept in a tent? How did it go? :)
   return
+  :q.1.1.en
+  say Welcome to $chan $+ ! Great to have you here :)
+  return
+  :q.1.2.en
+  say Hello and hi! Nice to see you in $chan
+  return
+  :q.1.3.en
+  say Are you new here? Ask us anything, we are happy to help :)
+  return
+  :q.1.4.en
+  say Good day, fellow Scouts! How is everyone doing today?
+  return
+  :q.1.5.en
+  say So glad you popped into $chan today!
+  return
+  :q.1.6.en
+  say Welcome back! Lovely to see you again :)
+  return
+  :q.2.1.en
+  say Please remember to read our rules at https://www.scoutlink.net/rules
+  return
+  :q.2.2.en
+  say Read the safety info at https://www.scoutlink.net/safety/ before you chat
+  return
+  :q.2.3.en
+  say Never share your phone number, address or passwords in the chat, here or in private
+  return
+  :q.2.4.en
+  say Please be kind and polite to everyone in $chan
+  return
+  :q.2.5.en
+  say Bad language does not belong here, thanks for keeping the chat friendly
+  return
+  :q.2.6.en
+  say Never meet anyone you only know from the internet without a grown-up knowing
+  return
+  :q.3.1.en
+  say Need help? Write in the channel #help and a grown-up will come and help you
+  return
+  :q.3.2.en
+  say You can join a channel by typing /join and its name, for example /join #english
+  return
+  :q.3.3.en
+  say Want a nickname of your own? Type /nick and the name you want, for example /nick Sam
+  return
+  :q.3.4.en
+  say You can register your nickname with /msg NickServ REGISTER password email, but ask a grown-up first
+  return
+  :q.3.5.en
+  say Want to chat in another language? Type /list to see all the channels
+  return
+  :q.3.6.en
+  say Got a question about ScoutLink? Have a look at https://www.scoutlink.net or ask here in the channel
+  return
+  :q.4.1.en
+  say Tell us a bit about your Scout group, we would love to hear it!
+  return
+  :q.4.2.en
+  say That sounds great! Tell us more :)
+  return
+  :q.4.3.en
+  say What do the rest of you think? Everyone is welcome to join in!
+  return
+  :q.4.4.en
+  say It got a bit quiet in here, what have you been up to at Scouts lately?
+  return
+  :q.4.5.en
+  say Well done, everyone, you are awesome!
+  return
+  :q.4.6.en
+  say Thank you for being so nice to talk to :)
+  return
+  :q.5.1.en
+  say Goodbye and thanks for the chat, come back soon :)
+  return
+  :q.5.2.en
+  say Good night and sleep well!
+  return
+  :q.5.3.en
+  say I am afraid I have to go now, have fun, everyone!
+  return
+  :q.5.4.en
+  say See you soon! Have a lovely day :)
+  return
+  :q.5.5.en
+  say Have a great trip, and be prepared!
+  return
   :ow.x.en
   woe $3 $4-
   return
@@ -996,14 +1765,35 @@ alias -l sl.other {
 }
 
 alias -l sl.kb {
-  if ($address($3,5)) {
-    ban -u600 $2 $3 $1
-    msg ChanServ KICK $2 $3 $4-
+  if ($address($4,5)) {
+    if ($2) ban -u $+ $2 $3 $4 $1
+    else ban $3 $4 $1
+    msg ChanServ KICK $3 $4 $5-
     return
   }
-  set -u30 %sl.kb. $+ $3 $1 $2
-  set -u30 %sl.kbr. $+ $3 $4-
-  .userhost $3
+  set -u30 %sl.kb. $+ $4 $1 $2 $3
+  set -u30 %sl.kbr. $+ $4 $5-
+  .userhost $4
+}
+
+alias slban {
+  if (!$2) {
+    echo -a ScoutLink: /slban <nick> <minutes or perm> [reason-id]
+    return
+  }
+  if ($2 == perm) {
+    if ($me !isop $chan) {
+      echo -a ScoutLink: $sl.m(ban_perm_ops)
+      return
+    }
+    sl.kb 0 0 $chan $1 $sl.bt($3,$1)
+    return
+  }
+  if ($2 !isnum 1-) {
+    echo -a ScoutLink: /slban <nick> <minutes or perm> [reason-id]
+    return
+  }
+  sl.kb 0 $int($calc($2 * 60)) $chan $1 $sl.bt($3,$1)
 }
 
 raw 302:*:{
@@ -1015,8 +1805,10 @@ raw 302:*:{
       var %r = %sl.kbr. [ $+ [ %n ] ]
       unset %sl.kb. $+ %n %sl.kbr. $+ %n
       var %addr = %n $+ ! $+ $mid($gettok(%e,2,61),2)
-      ban -u600 $gettok(%job,2,32) $mask(%addr,$gettok(%job,1,32))
-      msg ChanServ KICK $gettok(%job,2,32) %n %r
+      var %m = $mask(%addr,$gettok(%job,1,32))
+      if ($gettok(%job,2,32)) ban -u $+ $gettok(%job,2,32) $gettok(%job,3,32) %m
+      else ban $gettok(%job,3,32) %m
+      msg ChanServ KICK $gettok(%job,3,32) %n %r
       inc %hit
     }
     inc %i
@@ -1175,6 +1967,43 @@ menu nicklist {
   ...$sl.rl(nick):sl.go kbh nick $1
   ...-
   ...$sl.t(other):sl.other kbh $1
+  .$sl.t(ban_for)
+  ..$sl.t(ban_five)
+  ...$sl.rl(swear):slban $1 5 swear
+  ...$sl.rl(spam):slban $1 5 spam
+  ...$sl.rl(caps):slban $1 5 caps
+  ...$sl.rl(date):slban $1 5 date
+  ...$sl.rl(nick):slban $1 5 nick
+  ..$sl.t(ban_thirty)
+  ...$sl.rl(swear):slban $1 30 swear
+  ...$sl.rl(spam):slban $1 30 spam
+  ...$sl.rl(caps):slban $1 30 caps
+  ...$sl.rl(date):slban $1 30 date
+  ...$sl.rl(nick):slban $1 30 nick
+  ..$sl.t(ban_hour)
+  ...$sl.rl(swear):slban $1 60 swear
+  ...$sl.rl(spam):slban $1 60 spam
+  ...$sl.rl(caps):slban $1 60 caps
+  ...$sl.rl(date):slban $1 60 date
+  ...$sl.rl(nick):slban $1 60 nick
+  ..$sl.t(ban_day)
+  ...$sl.rl(swear):slban $1 1440 swear
+  ...$sl.rl(spam):slban $1 1440 spam
+  ...$sl.rl(caps):slban $1 1440 caps
+  ...$sl.rl(date):slban $1 1440 date
+  ...$sl.rl(nick):slban $1 1440 nick
+  ..$sl.t(ban_custom)
+  ...$sl.rl(swear):slban $1 $$input($sl.t(ban_min_prompt),e,ScoutLink) swear
+  ...$sl.rl(spam):slban $1 $$input($sl.t(ban_min_prompt),e,ScoutLink) spam
+  ...$sl.rl(caps):slban $1 $$input($sl.t(ban_min_prompt),e,ScoutLink) caps
+  ...$sl.rl(date):slban $1 $$input($sl.t(ban_min_prompt),e,ScoutLink) date
+  ...$sl.rl(nick):slban $1 $$input($sl.t(ban_min_prompt),e,ScoutLink) nick
+  ..$iif($me isop $chan,$sl.t(ban_perm))
+  ...$sl.rl(swear):slban $1 perm swear
+  ...$sl.rl(spam):slban $1 perm spam
+  ...$sl.rl(caps):slban $1 perm caps
+  ...$sl.rl(date):slban $1 perm date
+  ...$sl.rl(nick):slban $1 perm nick
   .$sl.t(chat)
   ..$sl.cl(1):sl.go c 1 $1
   ..$sl.cl(2):sl.go c 2 $1
@@ -1194,6 +2023,41 @@ menu nicklist {
   ..$sl.cl(16):sl.go c 16 $1
   ..$sl.cl(17):sl.go c 17 $1
   ..$sl.cl(18):sl.go c 18 $1
+  .$sl.t(quick)
+  ..$sl.qn(1)
+  ...$sl.ql(1.1):sl.go q 1.1 $1
+  ...$sl.ql(1.2):sl.go q 1.2 $1
+  ...$sl.ql(1.3):sl.go q 1.3 $1
+  ...$sl.ql(1.4):sl.go q 1.4 $1
+  ...$sl.ql(1.5):sl.go q 1.5 $1
+  ...$sl.ql(1.6):sl.go q 1.6 $1
+  ..$sl.qn(2)
+  ...$sl.ql(2.1):sl.go q 2.1 $1
+  ...$sl.ql(2.2):sl.go q 2.2 $1
+  ...$sl.ql(2.3):sl.go q 2.3 $1
+  ...$sl.ql(2.4):sl.go q 2.4 $1
+  ...$sl.ql(2.5):sl.go q 2.5 $1
+  ...$sl.ql(2.6):sl.go q 2.6 $1
+  ..$sl.qn(3)
+  ...$sl.ql(3.1):sl.go q 3.1 $1
+  ...$sl.ql(3.2):sl.go q 3.2 $1
+  ...$sl.ql(3.3):sl.go q 3.3 $1
+  ...$sl.ql(3.4):sl.go q 3.4 $1
+  ...$sl.ql(3.5):sl.go q 3.5 $1
+  ...$sl.ql(3.6):sl.go q 3.6 $1
+  ..$sl.qn(4)
+  ...$sl.ql(4.1):sl.go q 4.1 $1
+  ...$sl.ql(4.2):sl.go q 4.2 $1
+  ...$sl.ql(4.3):sl.go q 4.3 $1
+  ...$sl.ql(4.4):sl.go q 4.4 $1
+  ...$sl.ql(4.5):sl.go q 4.5 $1
+  ...$sl.ql(4.6):sl.go q 4.6 $1
+  ..$sl.qn(5)
+  ...$sl.ql(5.1):sl.go q 5.1 $1
+  ...$sl.ql(5.2):sl.go q 5.2 $1
+  ...$sl.ql(5.3):sl.go q 5.3 $1
+  ...$sl.ql(5.4):sl.go q 5.4 $1
+  ...$sl.ql(5.5):sl.go q 5.5 $1
   .-
   .ChanServ
   ..Op:msg ChanServ OP $chan $1
@@ -1309,6 +2173,41 @@ menu nicklist {
   ....Sport:say $1 $+ , dyrker du nogen sport ved siden af spejder?
   ....Natur:say $1 $+ , hvad er det flotteste sted, du har været i naturen?
   ....Telt:say $1 $+ , har du sovet i telt? Hvordan gik det? :)
+  ...Hurtigchat
+  ....Hilsen
+  .....Velkommen:say Velkommen til $chan $+ ! Det er hyggeligt, at du er her :)
+  .....Hej:say Hej og goddag! Dejligt at se dig her i $chan
+  .....Ny her:say Er du ny her? Spørg endelig om hvad som helst, vi hjælper dig :)
+  .....God dag:say God dag, spejdervenner! Hvordan går det med jer i dag?
+  .....Hyggeligt:say Hvor er det hyggeligt, at du kiggede forbi $chan i dag!
+  .....Tilbage:say Velkommen tilbage! Dejligt at se dig igen :)
+  ....Regler
+  .....Reglerne:say Husk at læse vores regler på https://www.scoutlink.net/rules
+  .....Sikkerhed:say Læs sikkerhedsinformationen på https://www.scoutlink.net/safety/ før du chatter
+  .....Personlig info:say Del aldrig telefonnummer, adresse eller adgangskode i chatten, hverken her eller privat
+  .....Vær sød:say Husk at være sød og høflig over for alle i $chan
+  .....Grimt sprog:say Grimt sprog hører ikke til her, tak fordi du holder tonen god
+  .....Fremmede:say Mød aldrig nogen, du har truffet på nettet, uden at en voksen ved det
+  ....Hjælp
+  .....Brug for hjælp:say Har du brug for hjælp? Skriv i kanalen #help, så kommer en voksen og hjælper dig
+  .....Kom med:say Du kan komme ind i en kanal ved at skrive /join og navnet, for eksempel /join #scandinavia
+  .....Kaldenavn:say Vil du have et eget kaldenavn? Skriv /nick og det navn, du vil have, for eksempel /nick Ole
+  .....Registrere:say Du kan registrere dit kaldenavn med /msg NickServ REGISTER adgangskode e-mail, men spørg en voksen først
+  .....Andet sprog:say Vil du tale et andet sprog? Skriv /list for at se alle kanalerne
+  .....Spørgsmål:say Har du et spørgsmål om ScoutLink? Se https://www.scoutlink.net eller spørg her i kanalen
+  ....Hold snakken i gang
+  .....Fortæl:say Fortæl endelig lidt om din spejdergruppe, det vil vi gerne høre!
+  .....Hvor flot:say Hvor flot! Fortæl mere :)
+  .....Hvad synes I:say Hvad synes I andre? Alle er velkomne til at være med i snakken!
+  .....Stille:say Det blev lidt stille her, hvad har I lavet i spejder på det seneste?
+  .....Godt klaret:say Godt klaret, alle sammen, I er seje!
+  .....Tak:say Tak fordi du er så rar at snakke med :)
+  ....Farvel
+  .....Farvel:say Farvel og tak for snakken, kom endelig snart igen :)
+  .....Godnat:say Godnat og sov godt!
+  .....Må gå:say Jeg må desværre gå nu, god fornøjelse videre, alle sammen!
+  .....Vi ses:say Vi ses snart! Hav en dejlig dag :)
+  .....Vær beredt:say God tur videre, og vær beredt!
   ..Norsk
   ...Advar
   ....Banning:wswearn $1
@@ -1353,6 +2252,41 @@ menu nicklist {
   ....Sport:say $1 $+ , driver du med noe sport ved siden av speideren?
   ....Natur:say $1 $+ , hva er det fineste stedet du har vært i naturen?
   ....Telt:say $1 $+ , har du sovet i telt? Hvordan gikk det? :)
+  ...Hurtigchat
+  ....Hilsen
+  .....Velkommen:say Velkommen til $chan $+ ! Hyggelig at du er her :)
+  .....Hei:say Hei og hallo! Fint å se deg her i $chan
+  .....Ny her:say Er du ny her? Spør gjerne om hva som helst, vi hjelper deg :)
+  .....God dag:say God dag, speidervenner! Hvordan går det med dere i dag?
+  .....Hyggelig:say Så hyggelig at du kom innom $chan i dag!
+  .....Tilbake:say Velkommen tilbake! Så fint å se deg igjen :)
+  ....Regler
+  .....Reglene:say Husk å lese reglene våre på https://www.scoutlink.net/rules
+  .....Sikkerhet:say Les sikkerhetsinformasjonen på https://www.scoutlink.net/safety/ før du chatter
+  .....Personlig info:say Ikke del telefonnummer, adresse eller passord i chatten, hverken her eller privat
+  .....Vær snill:say Husk å være snill og høflig mot alle i $chan
+  .....Stygt språk:say Stygt språk hører ikke hjemme her, takk for at du holder tonen god
+  .....Fremmede:say Møt aldri noen du har truffet på nettet uten at en voksen vet om det
+  ....Hjelp
+  .....Trenger hjelp:say Trenger du hjelp? Skriv i kanalen #help, så kommer en voksen og hjelper deg
+  .....Bli med:say Du kan bli med i en kanal ved å skrive /join og navnet, for eksempel /join #scandinavia
+  .....Kallenavn:say Vil du ha et eget kallenavn? Skriv /nick og navnet du vil ha, for eksempel /nick Ola
+  .....Registrere:say Du kan registrere kallenavnet ditt med /msg NickServ REGISTER passord e-post, men spør en voksen først
+  .....Annet språk:say Vil du snakke et annet språk? Skriv /list for å se alle kanalene
+  .....Spørsmål:say Har du et spørsmål om ScoutLink? Se https://www.scoutlink.net eller spør her i kanalen
+  ....Hold praten i gang
+  .....Fortell:say Fortell gjerne litt om speidergruppa di, det vil vi gjerne høre!
+  .....Så flott:say Så flott! Fortell mer :)
+  .....Hva synes dere:say Hva synes dere andre? Alle er velkomne til å bli med i praten!
+  .....Stille:say Det ble litt stille her, hva har dere gjort på speideren i det siste?
+  .....Bra jobbet:say Bra jobbet, alle sammen, dere er flotte!
+  .....Takk:say Takk for at du er så hyggelig å prate med :)
+  ....Farvel
+  .....Hadet:say Hadet bra! Takk for praten, kom gjerne tilbake snart :)
+  .....God natt:say God natt og sov godt!
+  .....Må gå:say Jeg må dessverre gå nå, ha det gøy videre, alle sammen!
+  .....Snakkes:say Snakkes snart! Ha en fin dag :)
+  .....Vær beredt:say Ha en fin tur videre, og vær beredt!
   ..Svenska
   ...Varna
   ....Svordomar:wswears $1
@@ -1397,6 +2331,41 @@ menu nicklist {
   ....Sport:say $1 $+ , håller du på med någon sport vid sidan av scouterna?
   ....Natur:say $1 $+ , vilket är det finaste stället du har varit på i naturen?
   ....Tält:say $1 $+ , har du sovit i tält? Hur gick det? :)
+  ...Snabbchatt
+  ....Hälsningar
+  .....Välkommen:say Välkommen till $chan $+ ! Vad kul att du är här :)
+  .....Hej:say Hej och hallå! Roligt att se dig här i $chan
+  .....Ny här:say Är du ny här? Fråga gärna vad som helst, vi hjälper dig :)
+  .....God dag:say God dag, scoutkompisar! Hur mår ni idag?
+  .....Vad kul:say Vad kul att du tittade in i $chan idag!
+  .....Tillbaka:say Välkommen tillbaka! Kul att se dig igen :)
+  ....Regler
+  .....Reglerna:say Kom ihåg att läsa våra regler på https://www.scoutlink.net/rules
+  .....Säkerhet:say Läs säkerhetsinformationen på https://www.scoutlink.net/safety/ innan du chattar
+  .....Personlig info:say Dela aldrig telefonnummer, adress eller lösenord i chatten, varken här eller privat
+  .....Var snäll:say Kom ihåg att vara snäll och artig mot alla i $chan
+  .....Fult språk:say Fult språk hör inte hemma här, tack för att du håller en bra ton
+  .....Främlingar:say Träffa aldrig någon du bara känner från nätet utan att en vuxen vet om det
+  ....Hjälp
+  .....Behöver hjälp:say Behöver du hjälp? Skriv i kanalen #help, så kommer en vuxen och hjälper dig
+  .....Gå med:say Du går med i en kanal genom att skriva /join och namnet, till exempel /join #scandinavia
+  .....Smeknamn:say Vill du ha ett eget smeknamn? Skriv /nick och namnet du vill ha, till exempel /nick Olle
+  .....Registrera:say Du kan registrera ditt smeknamn med /msg NickServ REGISTER lösenord e-post, men fråga en vuxen först
+  .....Annat språk:say Vill du prata ett annat språk? Skriv /list för att se alla kanaler
+  .....Fråga:say Har du en fråga om ScoutLink? Titta på https://www.scoutlink.net eller fråga här i kanalen
+  ....Håll samtalet igång
+  .....Berätta:say Berätta gärna lite om din scoutkår, det vill vi gärna höra!
+  .....Vad bra:say Vad bra! Berätta mer :)
+  .....Vad tycker ni:say Vad tycker ni andra? Alla får vara med i snacket!
+  .....Tyst:say Det blev lite tyst här, vad har ni gjort på scouterna på sistone?
+  .....Bra jobbat:say Bra jobbat allihop, ni är fantastiska!
+  .....Tack:say Tack för att du är så trevlig att prata med :)
+  ....Hej då
+  .....Hej då:say Hej då och tack för snacket, kom gärna tillbaka snart :)
+  .....Godnatt:say Godnatt och sov gott!
+  .....Måste gå:say Jag måste tyvärr gå nu, ha det kul allihop!
+  .....Vi ses:say Vi ses snart! Ha en fin dag :)
+  .....Var redo:say Ha en fin tur vidare, och var redo!
   ..English
   ...Warn
   ....Swearing:wsweare $1
@@ -1439,6 +2408,41 @@ menu nicklist {
   ....Sport:say $1 $+ , do you do any sport besides Scouting?
   ....Nature:say $1 $+ , what is the most beautiful place you have been in nature?
   ....Tent:say $1 $+ , have you slept in a tent? How did it go? :)
+  ...Quick chat
+  ....Greetings
+  .....Welcome:say Welcome to $chan $+ ! Great to have you here :)
+  .....Hello:say Hello and hi! Nice to see you in $chan
+  .....New here:say Are you new here? Ask us anything, we are happy to help :)
+  .....Good day:say Good day, fellow Scouts! How is everyone doing today?
+  .....Glad you came:say So glad you popped into $chan today!
+  .....Welcome back:say Welcome back! Lovely to see you again :)
+  ....Rules
+  .....The rules:say Please remember to read our rules at https://www.scoutlink.net/rules
+  .....Safety:say Read the safety info at https://www.scoutlink.net/safety/ before you chat
+  .....Personal info:say Never share your phone number, address or passwords in the chat, here or in private
+  .....Be kind:say Please be kind and polite to everyone in $chan
+  .....Bad language:say Bad language does not belong here, thanks for keeping the chat friendly
+  .....Strangers:say Never meet anyone you only know from the internet without a grown-up knowing
+  ....Help
+  .....Need help:say Need help? Write in the channel #help and a grown-up will come and help you
+  .....Join a channel:say You can join a channel by typing /join and its name, for example /join #english
+  .....Nickname:say Want a nickname of your own? Type /nick and the name you want, for example /nick Sam
+  .....Register:say You can register your nickname with /msg NickServ REGISTER password email, but ask a grown-up first
+  .....Other language:say Want to chat in another language? Type /list to see all the channels
+  .....Question:say Got a question about ScoutLink? Have a look at https://www.scoutlink.net or ask here in the channel
+  ....Keep chatting
+  .....Tell us:say Tell us a bit about your Scout group, we would love to hear it!
+  .....Sounds great:say That sounds great! Tell us more :)
+  .....What do you think:say What do the rest of you think? Everyone is welcome to join in!
+  .....Quiet:say It got a bit quiet in here, what have you been up to at Scouts lately?
+  .....Well done:say Well done, everyone, you are awesome!
+  .....Thanks:say Thank you for being so nice to talk to :)
+  ....Goodbye
+  .....Bye:say Goodbye and thanks for the chat, come back soon :)
+  .....Good night:say Good night and sleep well!
+  .....Have to go:say I am afraid I have to go now, have fun, everyone!
+  .....See you:say See you soon! Have a lovely day :)
+  .....Be prepared:say Have a great trip, and be prepared!
   .$sl.t(settings)
   ..$sl.t(language)
   ...$style($iif($sl.lang == da,1,0)) Dansk:sl.set lang da
@@ -1454,100 +2458,100 @@ menu nicklist {
 
 alias wsweard say $$1 - Vær venlig at lade være med at bande. ( Læs vores regler på www.scoutlink.net/rules )
 alias ksweard msg ChanServ KICK $chan $$1 Det er ikke tilladt at bande på ScoutLink! ( Læs vores regler på www.scoutlink.net/rules )
-alias kbsweard sl.kb 0 $chan $$1 Det er ikke tilladt at bande på ScoutLink! ( For mere information, se www.scoutlink.net/banned )
-alias kbhsweard sl.kb 2 $chan $$1 Det er ikke tilladt at bande på ScoutLink! ( For mere information, se www.scoutlink.net/banned )
+alias kbsweard sl.kb 0 600 $chan $$1 Det er ikke tilladt at bande på ScoutLink! ( For mere information, se www.scoutlink.net/banned )
+alias kbhsweard sl.kb 2 600 $chan $$1 Det er ikke tilladt at bande på ScoutLink! ( For mere information, se www.scoutlink.net/banned )
 alias wspamd say $$1 - Vær venlig ikke at floode. ( Læs vores regler på www.scoutlink.net/rules )
 alias kspamd msg ChanServ KICK $chan $$1 Vær venlig ikke at floode kanalen. ( Læs vores regler på www.scoutlink.net/rules )
-alias kbspamd sl.kb 0 $chan $$1 Vær venlig ikke at floode kanalen. ( For mere information, se www.scoutlink.net/banned )
-alias kbhspamd sl.kb 2 $chan $$1 Vær venlig ikke at floode kanalen. ( For mere information, se www.scoutlink.net/banned )
+alias kbspamd sl.kb 0 600 $chan $$1 Vær venlig ikke at floode kanalen. ( For mere information, se www.scoutlink.net/banned )
+alias kbhspamd sl.kb 2 600 $chan $$1 Vær venlig ikke at floode kanalen. ( For mere information, se www.scoutlink.net/banned )
 alias wcapsd say $$1 - Brug ikke store bogstaver! - det er som at RÅBE! ( Læs vores regler på www.scoutlink.net/rules )
 alias kcapsd msg ChanServ KICK $chan $$1 Brug ikke store bogstaver - det er som at RÅBE! ( Læs vores regler på www.scoutlink.net/rules )
-alias kbcapsd sl.kb 0 $chan $$1 Brug ikke store bogstaver - det er som at RÅBE! ( For mere information, se www.scoutlink.net/banned )
-alias kbhcapsd sl.kb 2 $chan $$1 Brug ikke store bogstaver - det er som at RÅBE! ( For mere information, se www.scoutlink.net/banned )
+alias kbcapsd sl.kb 0 600 $chan $$1 Brug ikke store bogstaver - det er som at RÅBE! ( For mere information, se www.scoutlink.net/banned )
+alias kbhcapsd sl.kb 2 600 $chan $$1 Brug ikke store bogstaver - det er som at RÅBE! ( For mere information, se www.scoutlink.net/banned )
 alias wdated say $$1 - ScoutLink er en spejderchat - IKKE et sted at finde en kæreste. ( Læs vores regler på www.scoutlink.net/rules )
 alias kdated msg ChanServ KICK $chan $$1 ScoutLink er en spejderchat - IKKE en datingside. ( Læs vores regler på www.scoutlink.net/rules )
-alias kbdated sl.kb 0 $chan $$1 ScoutLink er en spejderchat - IKKE en datingside. ( For mere information, se www.scoutlink.net/banned )
-alias kbhdated sl.kb 2 $chan $$1 ScoutLink er en spejderchat - IKKE en datingside. ( For mere information, se www.scoutlink.net/banned )
+alias kbdated sl.kb 0 600 $chan $$1 ScoutLink er en spejderchat - IKKE en datingside. ( For mere information, se www.scoutlink.net/banned )
+alias kbhdated sl.kb 2 600 $chan $$1 ScoutLink er en spejderchat - IKKE en datingside. ( For mere information, se www.scoutlink.net/banned )
 alias wnickd msg $$1 Dit nick er upassende for ScoutLink. Skift det med kommandoen /nick nytnick, hvor du erstatter nytnick med dit NYE nick. ( Læs vores regler på www.scoutlink.net/rules )
 alias knickd msg ChanServ KICK $chan $$1 Dit nick er upassende for ScoutLink. Skift det venligst! ( Læs vores regler på www.scoutlink.net/rules )
-alias kbnickd sl.kb 0 $chan $$1 Dit nick er upassende for ScoutLink. Skift det venligst! ( For mere information, se www.scoutlink.net/banned )
-alias kbhnickd sl.kb 2 $chan $$1 Dit nick er upassende for ScoutLink. Skift det venligst! ( For mere information, se www.scoutlink.net/banned )
+alias kbnickd sl.kb 0 600 $chan $$1 Dit nick er upassende for ScoutLink. Skift det venligst! ( For mere information, se www.scoutlink.net/banned )
+alias kbhnickd sl.kb 2 600 $chan $$1 Dit nick er upassende for ScoutLink. Skift det venligst! ( For mere information, se www.scoutlink.net/banned )
 alias wod say $$1 - $$2- ( Læs vores regler på www.scoutlink.net/rules )
 alias kod msg ChanServ KICK $chan $$1 $$2- ( Læs vores regler på www.scoutlink.net/rules )
-alias kbod sl.kb 0 $chan $$1 $$2- ( For mere information, se www.scoutlink.net/banned )
-alias kbhod sl.kb 2 $chan $$1 $$2- ( For mere information, se www.scoutlink.net/banned )
+alias kbod sl.kb 0 600 $chan $$1 $$2- ( For mere information, se www.scoutlink.net/banned )
+alias kbhod sl.kb 2 600 $chan $$1 $$2- ( For mere information, se www.scoutlink.net/banned )
 alias wswearn say $$1 - Vær så snill og IKKE bann! ( Les reglene våre på www.scoutlink.net/rules )
 alias kswearn msg ChanServ KICK $chan $$1 Stygt språk er ikke tillatt i kanalen! ( Les reglene våre på www.scoutlink.net/rules )
-alias kbswearn sl.kb 0 $chan $$1 Stygt språk er ikke tillatt i kanalen! ( For mer informasjon, se www.scoutlink.net/banned )
-alias kbhswearn sl.kb 2 $chan $$1 Stygt språk er ikke tillatt i kanalen! ( For mer informasjon, se www.scoutlink.net/banned )
+alias kbswearn sl.kb 0 600 $chan $$1 Stygt språk er ikke tillatt i kanalen! ( For mer informasjon, se www.scoutlink.net/banned )
+alias kbhswearn sl.kb 2 600 $chan $$1 Stygt språk er ikke tillatt i kanalen! ( For mer informasjon, se www.scoutlink.net/banned )
 alias wspamn say $$1 - Ikke flood kanalen! (ikke send masse unødvendige meldinger) ( Les reglene våre på www.scoutlink.net/rules )
 alias kspamn msg ChanServ KICK $chan $$1 Ikke flood kanalen! ( Les reglene våre på www.scoutlink.net/rules )
-alias kbspamn sl.kb 0 $chan $$1 Ikke flood kanalen! ( For mer informasjon, se www.scoutlink.net/banned )
-alias kbhspamn sl.kb 2 $chan $$1 Ikke flood kanalen! ( For mer informasjon, se www.scoutlink.net/banned )
+alias kbspamn sl.kb 0 600 $chan $$1 Ikke flood kanalen! ( For mer informasjon, se www.scoutlink.net/banned )
+alias kbhspamn sl.kb 2 600 $chan $$1 Ikke flood kanalen! ( For mer informasjon, se www.scoutlink.net/banned )
 alias wcapsn say $$1 - Ikke bruk store bokstaver - det regnes som ROPING! ( Les reglene våre på www.scoutlink.net/rules )
 alias kcapsn msg ChanServ KICK $chan $$1 Ikke bruk store bokstaver! Det regnes som ROPING! ( Les reglene våre på www.scoutlink.net/rules )
-alias kbcapsn sl.kb 0 $chan $$1 Ikke bruk store bokstaver! Det regnes som ROPING! ( For mer informasjon, se www.scoutlink.net/banned )
-alias kbhcapsn sl.kb 2 $chan $$1 Ikke bruk store bokstaver! Det regnes som ROPING! ( For mer informasjon, se www.scoutlink.net/banned )
+alias kbcapsn sl.kb 0 600 $chan $$1 Ikke bruk store bokstaver! Det regnes som ROPING! ( For mer informasjon, se www.scoutlink.net/banned )
+alias kbhcapsn sl.kb 2 600 $chan $$1 Ikke bruk store bokstaver! Det regnes som ROPING! ( For mer informasjon, se www.scoutlink.net/banned )
 alias wdaten say $$1 - ScoutLink er en speiderchat - IKKE et sted for å finne kjæreste. ( Les reglene våre på www.scoutlink.net/rules )
 alias kdaten msg ChanServ KICK $chan $$1 ScoutLink er en speiderchat - IKKE et sted for å finne kjæreste. ( Les reglene våre på www.scoutlink.net/rules )
-alias kbdaten sl.kb 0 $chan $$1 ScoutLink er en speiderchat - IKKE et sted for å finne kjæreste. ( For mer informasjon, se www.scoutlink.net/banned )
-alias kbhdaten sl.kb 2 $chan $$1 ScoutLink er en speiderchat - IKKE et sted for å finne kjæreste. ( For mer informasjon, se www.scoutlink.net/banned )
+alias kbdaten sl.kb 0 600 $chan $$1 ScoutLink er en speiderchat - IKKE et sted for å finne kjæreste. ( For mer informasjon, se www.scoutlink.net/banned )
+alias kbhdaten sl.kb 2 600 $chan $$1 ScoutLink er en speiderchat - IKKE et sted for å finne kjæreste. ( For mer informasjon, se www.scoutlink.net/banned )
 alias wnickn msg $$1 Nicket ditt er upassende for ScoutLink. Bytt det med kommandoen /nick nyttnick, der du bytter ut nyttnick med det NYE nicket ditt. ( Les reglene våre på www.scoutlink.net/rules )
 alias knickn msg ChanServ KICK $chan $$1 Nicket ditt er upassende. Vennligst bytt det! ( Les reglene våre på www.scoutlink.net/rules )
-alias kbnickn sl.kb 0 $chan $$1 Nicket ditt er upassende. Vennligst bytt det! ( For mer informasjon, se www.scoutlink.net/banned )
-alias kbhnickn sl.kb 2 $chan $$1 Nicket ditt er upassende. Vennligst bytt det! ( For mer informasjon, se www.scoutlink.net/banned )
+alias kbnickn sl.kb 0 600 $chan $$1 Nicket ditt er upassende. Vennligst bytt det! ( For mer informasjon, se www.scoutlink.net/banned )
+alias kbhnickn sl.kb 2 600 $chan $$1 Nicket ditt er upassende. Vennligst bytt det! ( For mer informasjon, se www.scoutlink.net/banned )
 alias won say $$1 - $$2- ( Les reglene våre på www.scoutlink.net/rules )
 alias kon msg ChanServ KICK $chan $$1 $$2- ( Les reglene våre på www.scoutlink.net/rules )
-alias kbon sl.kb 0 $chan $$1 $$2- ( For mer informasjon, se www.scoutlink.net/banned )
-alias kbhon sl.kb 2 $chan $$1 $$2- ( For mer informasjon, se www.scoutlink.net/banned )
+alias kbon sl.kb 0 600 $chan $$1 $$2- ( For mer informasjon, se www.scoutlink.net/banned )
+alias kbhon sl.kb 2 600 $chan $$1 $$2- ( For mer informasjon, se www.scoutlink.net/banned )
 alias wswears say $$1 - Svär inte här. ( Läs reglerna på www.scoutlink.net/rules )
 alias kswears msg ChanServ KICK $chan $$1 Det är inte tillåtet att svära på ScoutLink! ( Läs reglerna på www.scoutlink.net/rules )
-alias kbswears sl.kb 0 $chan $$1 Det är inte tillåtet att svära på ScoutLink! ( För mer information, se www.scoutlink.net/banned )
-alias kbhswears sl.kb 2 $chan $$1 Det är inte tillåtet att svära på ScoutLink! ( För mer information, se www.scoutlink.net/banned )
+alias kbswears sl.kb 0 600 $chan $$1 Det är inte tillåtet att svära på ScoutLink! ( För mer information, se www.scoutlink.net/banned )
+alias kbhswears sl.kb 2 600 $chan $$1 Det är inte tillåtet att svära på ScoutLink! ( För mer information, se www.scoutlink.net/banned )
 alias wspams say $$1 - Översvämma inte kanalen med skräp och struntprat. ( Läs reglerna på www.scoutlink.net/rules )
 alias kspams msg ChanServ KICK $chan $$1 Översvämma inte kanalen med skräp och struntprat. ( Läs reglerna på www.scoutlink.net/rules )
-alias kbspams sl.kb 0 $chan $$1 Översvämma inte kanalen med skräp och struntprat. ( För mer information, se www.scoutlink.net/banned )
-alias kbhspams sl.kb 2 $chan $$1 Översvämma inte kanalen med skräp och struntprat. ( För mer information, se www.scoutlink.net/banned )
+alias kbspams sl.kb 0 600 $chan $$1 Översvämma inte kanalen med skräp och struntprat. ( För mer information, se www.scoutlink.net/banned )
+alias kbhspams sl.kb 2 600 $chan $$1 Översvämma inte kanalen med skräp och struntprat. ( För mer information, se www.scoutlink.net/banned )
 alias wcapss say $$1 - Använd inte stora bokstäver - det räknas som att skrika och det gör ont i öronen! ( Läs reglerna på www.scoutlink.net/rules )
 alias kcapss msg ChanServ KICK $chan $$1 Använd inte stora bokstäver - det räknas som att SKRIKA! ( Läs reglerna på www.scoutlink.net/rules )
-alias kbcapss sl.kb 0 $chan $$1 Använd inte stora bokstäver - det räknas som att SKRIKA! ( För mer information, se www.scoutlink.net/banned )
-alias kbhcapss sl.kb 2 $chan $$1 Använd inte stora bokstäver - det räknas som att SKRIKA! ( För mer information, se www.scoutlink.net/banned )
+alias kbcapss sl.kb 0 600 $chan $$1 Använd inte stora bokstäver - det räknas som att SKRIKA! ( För mer information, se www.scoutlink.net/banned )
+alias kbhcapss sl.kb 2 600 $chan $$1 Använd inte stora bokstäver - det räknas som att SKRIKA! ( För mer information, se www.scoutlink.net/banned )
 alias wdates say $$1 - ScoutLink är en scoutchatt - INTE ett ställe att dejta på! ( Läs reglerna på www.scoutlink.net/rules )
 alias kdates msg ChanServ KICK $chan $$1 ScoutLink är en scoutchatt - INTE ett ställe att dejta på! ( Läs reglerna på www.scoutlink.net/rules )
-alias kbdates sl.kb 0 $chan $$1 ScoutLink är en scoutchatt - INTE ett ställe att dejta på! ( För mer information, se www.scoutlink.net/banned )
-alias kbhdates sl.kb 2 $chan $$1 ScoutLink är en scoutchatt - INTE ett ställe att dejta på! ( För mer information, se www.scoutlink.net/banned )
+alias kbdates sl.kb 0 600 $chan $$1 ScoutLink är en scoutchatt - INTE ett ställe att dejta på! ( För mer information, se www.scoutlink.net/banned )
+alias kbhdates sl.kb 2 600 $chan $$1 ScoutLink är en scoutchatt - INTE ett ställe att dejta på! ( För mer information, se www.scoutlink.net/banned )
 alias wnicks msg $$1 Ditt nick är olämpligt för ScoutLink. Byt det med kommandot /nick nyttnick, där du byter ut nyttnick mot ditt NYA nick. ( Läs reglerna på www.scoutlink.net/rules )
 alias knicks msg ChanServ KICK $chan $$1 Ditt nick är olämpligt för ScoutLink. Byt det, tack! ( Läs reglerna på www.scoutlink.net/rules )
-alias kbnicks sl.kb 0 $chan $$1 Ditt nick är olämpligt för ScoutLink. Byt det, tack! ( För mer information, se www.scoutlink.net/banned )
-alias kbhnicks sl.kb 2 $chan $$1 Ditt nick är olämpligt för ScoutLink. Byt det, tack! ( För mer information, se www.scoutlink.net/banned )
+alias kbnicks sl.kb 0 600 $chan $$1 Ditt nick är olämpligt för ScoutLink. Byt det, tack! ( För mer information, se www.scoutlink.net/banned )
+alias kbhnicks sl.kb 2 600 $chan $$1 Ditt nick är olämpligt för ScoutLink. Byt det, tack! ( För mer information, se www.scoutlink.net/banned )
 alias wos say $$1 - $$2- ( Läs reglerna på www.scoutlink.net/rules )
 alias kos msg ChanServ KICK $chan $$1 $$2- ( Läs reglerna på www.scoutlink.net/rules )
-alias kbos sl.kb 0 $chan $$1 $$2- ( För mer information, se www.scoutlink.net/banned )
-alias kbhos sl.kb 2 $chan $$1 $$2- ( För mer information, se www.scoutlink.net/banned )
+alias kbos sl.kb 0 600 $chan $$1 $$2- ( För mer information, se www.scoutlink.net/banned )
+alias kbhos sl.kb 2 600 $chan $$1 $$2- ( För mer information, se www.scoutlink.net/banned )
 alias wsweare say $$1 - Please do NOT swear in here. ( Read our rules at www.scoutlink.net/rules )
 alias ksweare msg ChanServ KICK $chan $$1 No swearing allowed on ScoutLink! ( Read our rules at www.scoutlink.net/rules )
-alias kbsweare sl.kb 0 $chan $$1 No swearing allowed on ScoutLink! ( For more information go to www.scoutlink.net/banned )
-alias kbhsweare sl.kb 2 $chan $$1 No swearing allowed on ScoutLink! ( For more information go to www.scoutlink.net/banned )
+alias kbsweare sl.kb 0 600 $chan $$1 No swearing allowed on ScoutLink! ( For more information go to www.scoutlink.net/banned )
+alias kbhsweare sl.kb 2 600 $chan $$1 No swearing allowed on ScoutLink! ( For more information go to www.scoutlink.net/banned )
 alias wspame say $$1 - Please don't flood the channel with rubbish. ( Read our rules at www.scoutlink.net/rules )
 alias kspame msg ChanServ KICK $chan $$1 Please don't flood the channel with rubbish. ( Read our rules at www.scoutlink.net/rules )
-alias kbspame sl.kb 0 $chan $$1 Please don't flood the channel with rubbish. ( For more information go to www.scoutlink.net/banned )
-alias kbhspame sl.kb 2 $chan $$1 Please don't flood the channel with rubbish. ( For more information go to www.scoutlink.net/banned )
+alias kbspame sl.kb 0 600 $chan $$1 Please don't flood the channel with rubbish. ( For more information go to www.scoutlink.net/banned )
+alias kbhspame sl.kb 2 600 $chan $$1 Please don't flood the channel with rubbish. ( For more information go to www.scoutlink.net/banned )
 alias wcapse say $$1 - Please don't use capital letters - it counts as SHOUTING and it hurts our ears! ( Read our rules at www.scoutlink.net/rules )
 alias kcapse msg ChanServ KICK $chan $$1 Don't use capital letters - it counts as SHOUTING! ( Read our rules at www.scoutlink.net/rules )
-alias kbcapse sl.kb 0 $chan $$1 Don't use capital letters - it counts as SHOUTING! ( For more information go to www.scoutlink.net/banned )
-alias kbhcapse sl.kb 2 $chan $$1 Don't use capital letters - it counts as SHOUTING! ( For more information go to www.scoutlink.net/banned )
+alias kbcapse sl.kb 0 600 $chan $$1 Don't use capital letters - it counts as SHOUTING! ( For more information go to www.scoutlink.net/banned )
+alias kbhcapse sl.kb 2 600 $chan $$1 Don't use capital letters - it counts as SHOUTING! ( For more information go to www.scoutlink.net/banned )
 alias wdatee say $$1 - ScoutLink is a scout chat - NOT a dating service. ( Read our rules at www.scoutlink.net/rules )
 alias kdatee msg ChanServ KICK $chan $$1 ScoutLink is a scout chat - NOT a dating service. ( Read our rules at www.scoutlink.net/rules )
-alias kbdatee sl.kb 0 $chan $$1 ScoutLink is a scout chat - NOT a dating service. ( For more information go to www.scoutlink.net/banned )
-alias kbhdatee sl.kb 2 $chan $$1 ScoutLink is a scout chat - NOT a dating service. ( For more information go to www.scoutlink.net/banned )
+alias kbdatee sl.kb 0 600 $chan $$1 ScoutLink is a scout chat - NOT a dating service. ( For more information go to www.scoutlink.net/banned )
+alias kbhdatee sl.kb 2 600 $chan $$1 ScoutLink is a scout chat - NOT a dating service. ( For more information go to www.scoutlink.net/banned )
 alias wnicke msg $$1 Your nick is not suitable for ScoutLink. Please change it with the command /nick newnick, replacing newnick with your NEW nick. ( Read our rules at www.scoutlink.net/rules )
 alias knicke msg ChanServ KICK $chan $$1 Your nick is not suitable for ScoutLink. Please change it! ( Read our rules at www.scoutlink.net/rules )
-alias kbnicke sl.kb 0 $chan $$1 Your nick is not suitable for ScoutLink. Please change it! ( For more information go to www.scoutlink.net/banned )
-alias kbhnicke sl.kb 2 $chan $$1 Your nick is not suitable for ScoutLink. Please change it! ( For more information go to www.scoutlink.net/banned )
+alias kbnicke sl.kb 0 600 $chan $$1 Your nick is not suitable for ScoutLink. Please change it! ( For more information go to www.scoutlink.net/banned )
+alias kbhnicke sl.kb 2 600 $chan $$1 Your nick is not suitable for ScoutLink. Please change it! ( For more information go to www.scoutlink.net/banned )
 alias woe say $$1 - $$2- ( Read our rules at www.scoutlink.net/rules )
 alias koe msg ChanServ KICK $chan $$1 $$2- ( Read our rules at www.scoutlink.net/rules )
-alias kboe sl.kb 0 $chan $$1 $$2- ( For more information go to www.scoutlink.net/banned )
-alias kbhoe sl.kb 2 $chan $$1 $$2- ( For more information go to www.scoutlink.net/banned )
+alias kboe sl.kb 0 600 $chan $$1 $$2- ( For more information go to www.scoutlink.net/banned )
+alias kbhoe sl.kb 2 600 $chan $$1 $$2- ( For more information go to www.scoutlink.net/banned )
 alias wceng say $$1 - If you want to write in English, please /part $chan and /join #english
 alias kceng msg ChanServ KICK $chan $$1 If you want to write in English, please /join #english
 alias wcesp say $$1 - Si quieres hablar en español, escribe /part $chan y /join #espanol

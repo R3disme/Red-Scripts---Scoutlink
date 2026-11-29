@@ -148,9 +148,10 @@ def _masks(userhost):
     }
 
 
-def _kickban(chan, nick, kind, text):
+def _kickban(chan, nick, kind, text, minutes=None):
     ctx = hexchat.get_context()
-    minutes = DATA["kickban"]["minutes"]
+    if minutes is None:
+        minutes = DATA["kickban"]["minutes"]
 
     def go(userhost):
         mask = _masks(userhost)["{mask_ident}" if kind == "ident" else "{mask_host}"]
@@ -164,9 +165,55 @@ def _kickban(chan, nick, kind, text):
                 pass
             return False
 
-        hexchat.hook_timer(minutes * 60 * 1000, unban)
+        if minutes > 0:
+            hexchat.hook_timer(minutes * 60 * 1000, unban)
 
     _with_userhost(nick, go)
+
+
+def _minutes(word):
+    if word.lower() in ("perm", "permanent", "0"):
+        return 0
+    value = int(word)
+    if value < 1:
+        raise ValueError(word)
+    return value
+
+
+def _am_op(chan):
+    me = hexchat.get_info("nick") or ""
+    for u in hexchat.get_list("users") or []:
+        if hexchat.nickcmp(u.nick, me) == 0:
+            return bool(u.prefix) and u.prefix[0] in "@&~"
+    return False
+
+
+def _timed_ban(chan, nick, minutes, reason_id):
+    lang = _current_lang()
+    end = _ending(lang, "ban")
+    if reason_id:
+        r = _reason(reason_id)
+        if r is None:
+            raise KeyError(reason_id)
+        text = "{} ( {} )".format(_fill(r["kick"][lang], nick, chan), end)
+    else:
+        text = end
+    if minutes == 0 and not _am_op(chan):
+        hexchat.prnt("ScoutLink: " + _m("ban_perm_ops"))
+        return
+    _kickban(chan, nick, "ident", text, minutes)
+
+
+def _quick(lang, ci, ii, chan):
+    cat = DATA["quickchat"][lang][ci - 1]
+    _say(chan, cat["items"][ii - 1]["text"].replace("{chan}", chan))
+
+
+def _quick_list():
+    lang = _current_lang()
+    for ci, cat in enumerate(DATA["quickchat"][lang], 1):
+        hexchat.prnt("  {} {}: {}".format(ci, cat["category"], ", ".join(
+            "{}={}".format(ii, it["label"]) for ii, it in enumerate(cat["items"], 1))))
 
 
 def _raw(item, nick, chan, answer=""):
@@ -201,6 +248,7 @@ def _usage():
     p("  /sl warno|kicko|kbo|kbho <lang> <nick> <text>")
     p("  /sl wc|kc <channel-id> <nick>   /sl start <lang> <nr> <nick>")
     p("  /sl op|deop|voice|devoice <nick>")
+    p("  /slban <nick> <minutes|perm> [reason-id]   /sl quick [<lang>] <category> <nr>")
     p("  /sl update   /sl ircop   /sl autoreply   /sl lang <{}>   /sl version".format("|".join(DATA["languages"])))
     p("  {}: {}".format(_m("reasons"), ", ".join(r["id"] for r in DATA["reasons"])))
     p("  {}: {}".format(_m("langs"), ", ".join(DATA["languages"])))
@@ -361,6 +409,19 @@ def run(args):
             items = list(DATA["starters"][lang].values())
             nick = args[3]
             _say(chan, "{}, {}".format(nick, _fill(items[int(args[2]) - 1], nick, chan)))
+        elif action == "ban":
+            _timed_ban(chan, args[1], _minutes(args[2]), args[3] if len(args) > 3 else "")
+        elif action == "bani":
+            _timed_ban(chan, args[2], _minutes(args[3]), args[1])
+        elif action == "banask":
+            hexchat.command('getstr " " "sl bani {} {}" "{}"'.format(args[1], args[2], _t("ban_min_prompt")))
+        elif action == "quick":
+            if len(args) < 3:
+                _quick_list()
+                return
+            lang = _lang(args[1]) if len(args) > 3 else _current_lang()
+            first = 2 if len(args) > 3 else 1
+            _quick(lang, int(args[first]), int(args[first + 1]), chan)
         elif action == "raw":
             if not _ircop():
                 hexchat.prnt("ScoutLink: " + _m("ircop_off"))
@@ -468,6 +529,14 @@ def _reason_menu(base, act, other, lang, wrong=None):
         _menu("{}/{}".format(base, _t("other", lang)), "sl ask {} {} %s".format(other, lang))
 
 
+def _quick_menu(base, lang):
+    _menu(base)
+    for ci, cat in enumerate(DATA["quickchat"][lang], 1):
+        _menu("{}/{}".format(base, cat["category"]))
+        for ii, it in enumerate(cat["items"], 1):
+            _menu("{}/{}/{}".format(base, cat["category"], it["label"]), "sl quick {} {} {}".format(lang, ci, ii))
+
+
 def _build_menu():
     hexchat.command('menu del "{}"'.format(ROOT))
     lang = _current_lang()
@@ -477,10 +546,21 @@ def _build_menu():
     ban = "{}/{}".format(ROOT, _t("ban"))
     _reason_menu(ban, "kb", "kbo", lang)
     _reason_menu("{}/{}".format(ban, _t("ban_wide")), "kbh", "kbho", lang)
+    dur = "{}/{}".format(ROOT, _t("ban_for"))
+    _menu(dur)
+    for key, arg in (("ban_five", "5"), ("ban_thirty", "30"), ("ban_hour", "60"), ("ban_day", "1440"), ("ban_perm", "perm")):
+        _menu("{}/{}".format(dur, _t(key)))
+        for r in DATA["reasons"]:
+            _menu("{}/{}/{}".format(dur, _t(key), r["label"][lang]), "sl bani {} %s {}".format(r["id"], arg))
+    _menu("{}/{}".format(dur, _t("ban_custom")))
+    for r in DATA["reasons"]:
+        _menu("{}/{}/{}".format(dur, _t("ban_custom"), r["label"][lang]), "sl banask {} %s".format(r["id"]))
     chat = "{}/{}".format(ROOT, _t("chat"))
     _menu(chat)
     for i, key in enumerate(DATA["starters"][lang], 1):
         _menu("{}/{}".format(chat, key), "sl start {} {} %s".format(lang, i))
+    quick = "{}/{}".format(ROOT, _t("quick"))
+    _quick_menu(quick, lang)
     _menu(ROOT + "/-")
     _menu(ROOT + "/ChanServ")
     for label in ("Op", "Deop", "Voice", "Devoice"):
@@ -500,6 +580,7 @@ def _build_menu():
         _menu(c)
         for i, key in enumerate(DATA["starters"][l], 1):
             _menu("{}/{}".format(c, key), "sl start {} {} %s".format(l, i))
+        _quick_menu("{}/{}".format(base, _t("quick", l)), l)
     settings = "{}/{}".format(ROOT, _t("settings"))
     _menu(settings)
     _menu("{}/{}".format(settings, _t("language")))
@@ -524,6 +605,7 @@ def _unload(_userdata):
 def _register():
     _flatten(DATA["ircop"])
     hexchat.hook_command("SL", _cmd_sl, help="/SL update | ircop | autoreply | lang <{}> | version".format("|".join(DATA["languages"])))
+    hexchat.hook_command("SLBAN", _make_alias(["ban"], True), help="/SLBAN <nick> <minutes|perm> [reason-id]")
     for lang, info in DATA["languages"].items():
         s = info["short"]
         for r in DATA["reasons"]:

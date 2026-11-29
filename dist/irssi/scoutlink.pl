@@ -45,6 +45,15 @@ my $DATA = JSON::PP->new->decode(<<'__JSON__');
    "kick": "Kick",
    "ban": "Ban {minutes} min",
    "ban_wide": "Hele adressen (*!*@host)",
+   "quick": "Hurtigchat",
+   "ban_for": "Ban (vælg tid)",
+   "ban_five": "5 minutter",
+   "ban_thirty": "30 minutter",
+   "ban_hour": "1 time",
+   "ban_day": "24 timer",
+   "ban_custom": "Egen tid...",
+   "ban_perm": "Permanent (kun for ops)",
+   "ban_min_prompt": "Antal minutter",
    "other": "Egen grund...",
    "other_prompt": "Grund",
    "wrong": "Forkert kanal",
@@ -69,6 +78,15 @@ my $DATA = JSON::PP->new->decode(<<'__JSON__');
    "kick": "Kick",
    "ban": "Ban {minutes} min",
    "ban_wide": "Hele adressen (*!*@host)",
+   "quick": "Hurtigchat",
+   "ban_for": "Ban (velg tid)",
+   "ban_five": "5 minutter",
+   "ban_thirty": "30 minutter",
+   "ban_hour": "1 time",
+   "ban_day": "24 timer",
+   "ban_custom": "Egen tid...",
+   "ban_perm": "Permanent (bare for ops)",
+   "ban_min_prompt": "Antall minutter",
    "other": "Egen grunn...",
    "other_prompt": "Grunn",
    "wrong": "Feil kanal",
@@ -93,6 +111,15 @@ my $DATA = JSON::PP->new->decode(<<'__JSON__');
    "kick": "Kicka",
    "ban": "Banna {minutes} min",
    "ban_wide": "Hela adressen (*!*@host)",
+   "quick": "Snabbchatt",
+   "ban_for": "Ban (välj tid)",
+   "ban_five": "5 minuter",
+   "ban_thirty": "30 minuter",
+   "ban_hour": "1 timme",
+   "ban_day": "24 timmar",
+   "ban_custom": "Egen tid...",
+   "ban_perm": "Permanent (bara för ops)",
+   "ban_min_prompt": "Antal minuter",
    "other": "Egen anledning...",
    "other_prompt": "Anledning",
    "wrong": "Fel kanal",
@@ -117,6 +144,15 @@ my $DATA = JSON::PP->new->decode(<<'__JSON__');
    "kick": "Kick",
    "ban": "Ban {minutes} min",
    "ban_wide": "Whole address (*!*@host)",
+   "quick": "Quick chat",
+   "ban_for": "Ban (pick a time)",
+   "ban_five": "5 minutes",
+   "ban_thirty": "30 minutes",
+   "ban_hour": "1 hour",
+   "ban_day": "24 hours",
+   "ban_custom": "Custom time...",
+   "ban_perm": "Permanent (ops only)",
+   "ban_min_prompt": "Number of minutes",
    "other": "Own reason...",
    "other_prompt": "Reason",
    "wrong": "Wrong channel",
@@ -148,7 +184,8 @@ my $DATA = JSON::PP->new->decode(<<'__JSON__');
    "update_broken": "opdateringen mislykkedes",
    "ircop_off": "IRCop-menuen er slået fra (/sl ircop)",
    "retry": "prøv igen om et sekund",
-   "old_mirc": "mIRC 7.56 eller nyere skal bruges til opdateringer"
+   "old_mirc": "mIRC 7.56 eller nyere skal bruges til opdateringer",
+   "ban_perm_ops": "Permanent ban kræver, at du er op i kanalen"
   },
   "no": {
    "loaded_cmd": "er klar - skriv /sl for hjelp",
@@ -161,7 +198,8 @@ my $DATA = JSON::PP->new->decode(<<'__JSON__');
    "update_broken": "oppdateringen feilet",
    "ircop_off": "IRCop-menyen er av (/sl ircop)",
    "retry": "prøv igjen om et sekund",
-   "old_mirc": "mIRC 7.56 eller nyere trengs for oppdateringer"
+   "old_mirc": "mIRC 7.56 eller nyere trengs for oppdateringer",
+   "ban_perm_ops": "Permanent ban krever at du er op i kanalen"
   },
   "sv": {
    "loaded_cmd": "är redo - skriv /sl för hjälp",
@@ -174,7 +212,8 @@ my $DATA = JSON::PP->new->decode(<<'__JSON__');
    "update_broken": "uppdateringen misslyckades",
    "ircop_off": "IRCop-menyn är avstängd (/sl ircop)",
    "retry": "försök igen om en sekund",
-   "old_mirc": "mIRC 7.56 eller nyare behövs för uppdateringar"
+   "old_mirc": "mIRC 7.56 eller nyare behövs för uppdateringar",
+   "ban_perm_ops": "Permanent ban kräver att du är op i kanalen"
   },
   "en": {
    "loaded_cmd": "is ready - type /sl for help",
@@ -187,7 +226,8 @@ my $DATA = JSON::PP->new->decode(<<'__JSON__');
    "update_broken": "the update failed",
    "ircop_off": "the IRCop menu is off (/sl ircop)",
    "retry": "try again in a second",
-   "old_mirc": "mIRC 7.56 or newer is needed for updates"
+   "old_mirc": "mIRC 7.56 or newer is needed for updates",
+   "ban_perm_ops": "A permanent ban needs you to be an op in the channel"
   }
  },
  "endings": {
@@ -477,6 +517,580 @@ my $DATA = JSON::PP->new->decode(<<'__JSON__');
    "Tent": "have you slept in a tent? How did it go? :)"
   }
  },
+ "quickchat": {
+  "no": [
+   {
+    "category": "Hilsen",
+    "items": [
+     {
+      "label": "Velkommen",
+      "text": "Velkommen til {chan}! Hyggelig at du er her :)"
+     },
+     {
+      "label": "Hei",
+      "text": "Hei og hallo! Fint å se deg her i {chan}"
+     },
+     {
+      "label": "Ny her",
+      "text": "Er du ny her? Spør gjerne om hva som helst, vi hjelper deg :)"
+     },
+     {
+      "label": "God dag",
+      "text": "God dag, speidervenner! Hvordan går det med dere i dag?"
+     },
+     {
+      "label": "Hyggelig",
+      "text": "Så hyggelig at du kom innom {chan} i dag!"
+     },
+     {
+      "label": "Tilbake",
+      "text": "Velkommen tilbake! Så fint å se deg igjen :)"
+     }
+    ]
+   },
+   {
+    "category": "Regler",
+    "items": [
+     {
+      "label": "Reglene",
+      "text": "Husk å lese reglene våre på https://www.scoutlink.net/rules"
+     },
+     {
+      "label": "Sikkerhet",
+      "text": "Les sikkerhetsinformasjonen på https://www.scoutlink.net/safety/ før du chatter"
+     },
+     {
+      "label": "Personlig info",
+      "text": "Ikke del telefonnummer, adresse eller passord i chatten, hverken her eller privat"
+     },
+     {
+      "label": "Vær snill",
+      "text": "Husk å være snill og høflig mot alle i {chan}"
+     },
+     {
+      "label": "Stygt språk",
+      "text": "Stygt språk hører ikke hjemme her, takk for at du holder tonen god"
+     },
+     {
+      "label": "Fremmede",
+      "text": "Møt aldri noen du har truffet på nettet uten at en voksen vet om det"
+     }
+    ]
+   },
+   {
+    "category": "Hjelp",
+    "items": [
+     {
+      "label": "Trenger hjelp",
+      "text": "Trenger du hjelp? Skriv i kanalen #help, så kommer en voksen og hjelper deg"
+     },
+     {
+      "label": "Bli med",
+      "text": "Du kan bli med i en kanal ved å skrive /join og navnet, for eksempel /join #scandinavia"
+     },
+     {
+      "label": "Kallenavn",
+      "text": "Vil du ha et eget kallenavn? Skriv /nick og navnet du vil ha, for eksempel /nick Ola"
+     },
+     {
+      "label": "Registrere",
+      "text": "Du kan registrere kallenavnet ditt med /msg NickServ REGISTER passord e-post, men spør en voksen først"
+     },
+     {
+      "label": "Annet språk",
+      "text": "Vil du snakke et annet språk? Skriv /list for å se alle kanalene"
+     },
+     {
+      "label": "Spørsmål",
+      "text": "Har du et spørsmål om ScoutLink? Se https://www.scoutlink.net eller spør her i kanalen"
+     }
+    ]
+   },
+   {
+    "category": "Hold praten i gang",
+    "items": [
+     {
+      "label": "Fortell",
+      "text": "Fortell gjerne litt om speidergruppa di, det vil vi gjerne høre!"
+     },
+     {
+      "label": "Så flott",
+      "text": "Så flott! Fortell mer :)"
+     },
+     {
+      "label": "Hva synes dere",
+      "text": "Hva synes dere andre? Alle er velkomne til å bli med i praten!"
+     },
+     {
+      "label": "Stille",
+      "text": "Det ble litt stille her, hva har dere gjort på speideren i det siste?"
+     },
+     {
+      "label": "Bra jobbet",
+      "text": "Bra jobbet, alle sammen, dere er flotte!"
+     },
+     {
+      "label": "Takk",
+      "text": "Takk for at du er så hyggelig å prate med :)"
+     }
+    ]
+   },
+   {
+    "category": "Farvel",
+    "items": [
+     {
+      "label": "Hadet",
+      "text": "Hadet bra! Takk for praten, kom gjerne tilbake snart :)"
+     },
+     {
+      "label": "God natt",
+      "text": "God natt og sov godt!"
+     },
+     {
+      "label": "Må gå",
+      "text": "Jeg må dessverre gå nå, ha det gøy videre, alle sammen!"
+     },
+     {
+      "label": "Snakkes",
+      "text": "Snakkes snart! Ha en fin dag :)"
+     },
+     {
+      "label": "Vær beredt",
+      "text": "Ha en fin tur videre, og vær beredt!"
+     }
+    ]
+   }
+  ],
+  "da": [
+   {
+    "category": "Hilsen",
+    "items": [
+     {
+      "label": "Velkommen",
+      "text": "Velkommen til {chan}! Det er hyggeligt, at du er her :)"
+     },
+     {
+      "label": "Hej",
+      "text": "Hej og goddag! Dejligt at se dig her i {chan}"
+     },
+     {
+      "label": "Ny her",
+      "text": "Er du ny her? Spørg endelig om hvad som helst, vi hjælper dig :)"
+     },
+     {
+      "label": "God dag",
+      "text": "God dag, spejdervenner! Hvordan går det med jer i dag?"
+     },
+     {
+      "label": "Hyggeligt",
+      "text": "Hvor er det hyggeligt, at du kiggede forbi {chan} i dag!"
+     },
+     {
+      "label": "Tilbage",
+      "text": "Velkommen tilbage! Dejligt at se dig igen :)"
+     }
+    ]
+   },
+   {
+    "category": "Regler",
+    "items": [
+     {
+      "label": "Reglerne",
+      "text": "Husk at læse vores regler på https://www.scoutlink.net/rules"
+     },
+     {
+      "label": "Sikkerhed",
+      "text": "Læs sikkerhedsinformationen på https://www.scoutlink.net/safety/ før du chatter"
+     },
+     {
+      "label": "Personlig info",
+      "text": "Del aldrig telefonnummer, adresse eller adgangskode i chatten, hverken her eller privat"
+     },
+     {
+      "label": "Vær sød",
+      "text": "Husk at være sød og høflig over for alle i {chan}"
+     },
+     {
+      "label": "Grimt sprog",
+      "text": "Grimt sprog hører ikke til her, tak fordi du holder tonen god"
+     },
+     {
+      "label": "Fremmede",
+      "text": "Mød aldrig nogen, du har truffet på nettet, uden at en voksen ved det"
+     }
+    ]
+   },
+   {
+    "category": "Hjælp",
+    "items": [
+     {
+      "label": "Brug for hjælp",
+      "text": "Har du brug for hjælp? Skriv i kanalen #help, så kommer en voksen og hjælper dig"
+     },
+     {
+      "label": "Kom med",
+      "text": "Du kan komme ind i en kanal ved at skrive /join og navnet, for eksempel /join #scandinavia"
+     },
+     {
+      "label": "Kaldenavn",
+      "text": "Vil du have et eget kaldenavn? Skriv /nick og det navn, du vil have, for eksempel /nick Ole"
+     },
+     {
+      "label": "Registrere",
+      "text": "Du kan registrere dit kaldenavn med /msg NickServ REGISTER adgangskode e-mail, men spørg en voksen først"
+     },
+     {
+      "label": "Andet sprog",
+      "text": "Vil du tale et andet sprog? Skriv /list for at se alle kanalerne"
+     },
+     {
+      "label": "Spørgsmål",
+      "text": "Har du et spørgsmål om ScoutLink? Se https://www.scoutlink.net eller spørg her i kanalen"
+     }
+    ]
+   },
+   {
+    "category": "Hold snakken i gang",
+    "items": [
+     {
+      "label": "Fortæl",
+      "text": "Fortæl endelig lidt om din spejdergruppe, det vil vi gerne høre!"
+     },
+     {
+      "label": "Hvor flot",
+      "text": "Hvor flot! Fortæl mere :)"
+     },
+     {
+      "label": "Hvad synes I",
+      "text": "Hvad synes I andre? Alle er velkomne til at være med i snakken!"
+     },
+     {
+      "label": "Stille",
+      "text": "Det blev lidt stille her, hvad har I lavet i spejder på det seneste?"
+     },
+     {
+      "label": "Godt klaret",
+      "text": "Godt klaret, alle sammen, I er seje!"
+     },
+     {
+      "label": "Tak",
+      "text": "Tak fordi du er så rar at snakke med :)"
+     }
+    ]
+   },
+   {
+    "category": "Farvel",
+    "items": [
+     {
+      "label": "Farvel",
+      "text": "Farvel og tak for snakken, kom endelig snart igen :)"
+     },
+     {
+      "label": "Godnat",
+      "text": "Godnat og sov godt!"
+     },
+     {
+      "label": "Må gå",
+      "text": "Jeg må desværre gå nu, god fornøjelse videre, alle sammen!"
+     },
+     {
+      "label": "Vi ses",
+      "text": "Vi ses snart! Hav en dejlig dag :)"
+     },
+     {
+      "label": "Vær beredt",
+      "text": "God tur videre, og vær beredt!"
+     }
+    ]
+   }
+  ],
+  "sv": [
+   {
+    "category": "Hälsningar",
+    "items": [
+     {
+      "label": "Välkommen",
+      "text": "Välkommen till {chan}! Vad kul att du är här :)"
+     },
+     {
+      "label": "Hej",
+      "text": "Hej och hallå! Roligt att se dig här i {chan}"
+     },
+     {
+      "label": "Ny här",
+      "text": "Är du ny här? Fråga gärna vad som helst, vi hjälper dig :)"
+     },
+     {
+      "label": "God dag",
+      "text": "God dag, scoutkompisar! Hur mår ni idag?"
+     },
+     {
+      "label": "Vad kul",
+      "text": "Vad kul att du tittade in i {chan} idag!"
+     },
+     {
+      "label": "Tillbaka",
+      "text": "Välkommen tillbaka! Kul att se dig igen :)"
+     }
+    ]
+   },
+   {
+    "category": "Regler",
+    "items": [
+     {
+      "label": "Reglerna",
+      "text": "Kom ihåg att läsa våra regler på https://www.scoutlink.net/rules"
+     },
+     {
+      "label": "Säkerhet",
+      "text": "Läs säkerhetsinformationen på https://www.scoutlink.net/safety/ innan du chattar"
+     },
+     {
+      "label": "Personlig info",
+      "text": "Dela aldrig telefonnummer, adress eller lösenord i chatten, varken här eller privat"
+     },
+     {
+      "label": "Var snäll",
+      "text": "Kom ihåg att vara snäll och artig mot alla i {chan}"
+     },
+     {
+      "label": "Fult språk",
+      "text": "Fult språk hör inte hemma här, tack för att du håller en bra ton"
+     },
+     {
+      "label": "Främlingar",
+      "text": "Träffa aldrig någon du bara känner från nätet utan att en vuxen vet om det"
+     }
+    ]
+   },
+   {
+    "category": "Hjälp",
+    "items": [
+     {
+      "label": "Behöver hjälp",
+      "text": "Behöver du hjälp? Skriv i kanalen #help, så kommer en vuxen och hjälper dig"
+     },
+     {
+      "label": "Gå med",
+      "text": "Du går med i en kanal genom att skriva /join och namnet, till exempel /join #scandinavia"
+     },
+     {
+      "label": "Smeknamn",
+      "text": "Vill du ha ett eget smeknamn? Skriv /nick och namnet du vill ha, till exempel /nick Olle"
+     },
+     {
+      "label": "Registrera",
+      "text": "Du kan registrera ditt smeknamn med /msg NickServ REGISTER lösenord e-post, men fråga en vuxen först"
+     },
+     {
+      "label": "Annat språk",
+      "text": "Vill du prata ett annat språk? Skriv /list för att se alla kanaler"
+     },
+     {
+      "label": "Fråga",
+      "text": "Har du en fråga om ScoutLink? Titta på https://www.scoutlink.net eller fråga här i kanalen"
+     }
+    ]
+   },
+   {
+    "category": "Håll samtalet igång",
+    "items": [
+     {
+      "label": "Berätta",
+      "text": "Berätta gärna lite om din scoutkår, det vill vi gärna höra!"
+     },
+     {
+      "label": "Vad bra",
+      "text": "Vad bra! Berätta mer :)"
+     },
+     {
+      "label": "Vad tycker ni",
+      "text": "Vad tycker ni andra? Alla får vara med i snacket!"
+     },
+     {
+      "label": "Tyst",
+      "text": "Det blev lite tyst här, vad har ni gjort på scouterna på sistone?"
+     },
+     {
+      "label": "Bra jobbat",
+      "text": "Bra jobbat allihop, ni är fantastiska!"
+     },
+     {
+      "label": "Tack",
+      "text": "Tack för att du är så trevlig att prata med :)"
+     }
+    ]
+   },
+   {
+    "category": "Hej då",
+    "items": [
+     {
+      "label": "Hej då",
+      "text": "Hej då och tack för snacket, kom gärna tillbaka snart :)"
+     },
+     {
+      "label": "Godnatt",
+      "text": "Godnatt och sov gott!"
+     },
+     {
+      "label": "Måste gå",
+      "text": "Jag måste tyvärr gå nu, ha det kul allihop!"
+     },
+     {
+      "label": "Vi ses",
+      "text": "Vi ses snart! Ha en fin dag :)"
+     },
+     {
+      "label": "Var redo",
+      "text": "Ha en fin tur vidare, och var redo!"
+     }
+    ]
+   }
+  ],
+  "en": [
+   {
+    "category": "Greetings",
+    "items": [
+     {
+      "label": "Welcome",
+      "text": "Welcome to {chan}! Great to have you here :)"
+     },
+     {
+      "label": "Hello",
+      "text": "Hello and hi! Nice to see you in {chan}"
+     },
+     {
+      "label": "New here",
+      "text": "Are you new here? Ask us anything, we are happy to help :)"
+     },
+     {
+      "label": "Good day",
+      "text": "Good day, fellow Scouts! How is everyone doing today?"
+     },
+     {
+      "label": "Glad you came",
+      "text": "So glad you popped into {chan} today!"
+     },
+     {
+      "label": "Welcome back",
+      "text": "Welcome back! Lovely to see you again :)"
+     }
+    ]
+   },
+   {
+    "category": "Rules",
+    "items": [
+     {
+      "label": "The rules",
+      "text": "Please remember to read our rules at https://www.scoutlink.net/rules"
+     },
+     {
+      "label": "Safety",
+      "text": "Read the safety info at https://www.scoutlink.net/safety/ before you chat"
+     },
+     {
+      "label": "Personal info",
+      "text": "Never share your phone number, address or passwords in the chat, here or in private"
+     },
+     {
+      "label": "Be kind",
+      "text": "Please be kind and polite to everyone in {chan}"
+     },
+     {
+      "label": "Bad language",
+      "text": "Bad language does not belong here, thanks for keeping the chat friendly"
+     },
+     {
+      "label": "Strangers",
+      "text": "Never meet anyone you only know from the internet without a grown-up knowing"
+     }
+    ]
+   },
+   {
+    "category": "Help",
+    "items": [
+     {
+      "label": "Need help",
+      "text": "Need help? Write in the channel #help and a grown-up will come and help you"
+     },
+     {
+      "label": "Join a channel",
+      "text": "You can join a channel by typing /join and its name, for example /join #english"
+     },
+     {
+      "label": "Nickname",
+      "text": "Want a nickname of your own? Type /nick and the name you want, for example /nick Sam"
+     },
+     {
+      "label": "Register",
+      "text": "You can register your nickname with /msg NickServ REGISTER password email, but ask a grown-up first"
+     },
+     {
+      "label": "Other language",
+      "text": "Want to chat in another language? Type /list to see all the channels"
+     },
+     {
+      "label": "Question",
+      "text": "Got a question about ScoutLink? Have a look at https://www.scoutlink.net or ask here in the channel"
+     }
+    ]
+   },
+   {
+    "category": "Keep chatting",
+    "items": [
+     {
+      "label": "Tell us",
+      "text": "Tell us a bit about your Scout group, we would love to hear it!"
+     },
+     {
+      "label": "Sounds great",
+      "text": "That sounds great! Tell us more :)"
+     },
+     {
+      "label": "What do you think",
+      "text": "What do the rest of you think? Everyone is welcome to join in!"
+     },
+     {
+      "label": "Quiet",
+      "text": "It got a bit quiet in here, what have you been up to at Scouts lately?"
+     },
+     {
+      "label": "Well done",
+      "text": "Well done, everyone, you are awesome!"
+     },
+     {
+      "label": "Thanks",
+      "text": "Thank you for being so nice to talk to :)"
+     }
+    ]
+   },
+   {
+    "category": "Goodbye",
+    "items": [
+     {
+      "label": "Bye",
+      "text": "Goodbye and thanks for the chat, come back soon :)"
+     },
+     {
+      "label": "Good night",
+      "text": "Good night and sleep well!"
+     },
+     {
+      "label": "Have to go",
+      "text": "I am afraid I have to go now, have fun, everyone!"
+     },
+     {
+      "label": "See you",
+      "text": "See you soon! Have a lovely day :)"
+     },
+     {
+      "label": "Be prepared",
+      "text": "Have a great trip, and be prepared!"
+     }
+    ]
+   }
+  ]
+ },
  "shortcuts": [
   {
    "name": "rules",
@@ -656,27 +1270,29 @@ sub kick {
 }
 
 sub ban_now {
-    my ($server, $chan, $nick, $kind, $text, $userhost) = @_;
+    my ($server, $chan, $nick, $kind, $text, $minutes, $userhost) = @_;
     my ($user, $host) = split /\@/, $userhost, 2;
     my $mask = $kind eq 'ident' ? "*!$user\@$host" : "*!*\@$host";
     send_cmd($server, "MODE $chan +b $mask");
     kick($server, $chan, $nick, $text);
+    return unless $minutes > 0;
     my $tag = $server->{tag};
-    Irssi::timeout_add_once($DATA->{kickban}{minutes} * 60 * 1000, sub {
+    Irssi::timeout_add_once($minutes * 60 * 1000, sub {
         my $s = Irssi::server_find_tag($tag);
         $s->command("MODE $chan -b $mask") if $s;
     }, undef);
 }
 
 sub kickban {
-    my ($server, $chan, $nick, $kind, $text) = @_;
+    my ($server, $chan, $nick, $kind, $text, $minutes) = @_;
+    $minutes = $DATA->{kickban}{minutes} unless defined $minutes;
     my $c = $server->channel_find($chan);
     my $n = $c ? $c->nick_find($nick) : undef;
     if ($n && $n->{host} && $n->{host} =~ /\@/) {
-        ban_now($server, $chan, $nick, $kind, $text, $n->{host});
+        ban_now($server, $chan, $nick, $kind, $text, $minutes, $n->{host});
         return;
     }
-    $pending{ $server->{tag} . "\t" . lc $nick } = [$chan, $nick, $kind, $text];
+    $pending{ $server->{tag} . "\t" . lc $nick } = [$chan, $nick, $kind, $text, $minutes];
     $server->send_raw("USERHOST $nick");
 }
 
@@ -697,6 +1313,41 @@ sub on_302 {
     Irssi::signal_stop() if $hit;
 }
 
+sub parse_minutes {
+    my ($w) = @_;
+    return 0 if $w =~ /^(perm|permanent|0)$/i;
+    return $w + 0 if $w =~ /^\d+$/ && $w > 0;
+    return undef;
+}
+
+sub timed_ban {
+    my ($server, $chan, $nick, $word, $rid) = @_;
+    my $minutes = parse_minutes($word);
+    return usage() unless defined $minutes;
+    my $lang = lang_now();
+    my $end = $DATA->{endings}{$lang}{ban};
+    my $text = $end;
+    if (length $rid) {
+        my $r = find_by($DATA->{reasons}, $rid) or return usage();
+        $text = fill($r->{kick}{$lang}, $nick, $chan) . " ( $end )";
+    }
+    if ($minutes == 0) {
+        my $c = $server->channel_find($chan);
+        return say_me(msg_t('ban_perm_ops')) unless $c && $c->{chanop};
+    }
+    return kickban($server, $chan, $nick, 'ident', $text, $minutes);
+}
+
+sub quick_list {
+    my $lang = lang_now();
+    my $ci = 0;
+    for my $cat (@{ $DATA->{quickchat}{$lang} }) {
+        $ci++;
+        my $ii = 0;
+        Irssi::print("  $ci $cat->{category}: " . join(', ', map { ++$ii . "=$_->{label}" } @{ $cat->{items} }));
+    }
+}
+
 sub warn_user {
     my ($server, $r, $lang, $nick, $chan) = @_;
     my $body = fill($r->{warn}{$lang}, $nick, $chan);
@@ -713,6 +1364,7 @@ sub usage {
     Irssi::print("  /w<reason><lang> <nick>   /k<reason><lang> <nick>   /kb<reason><lang> <nick>   /kbh<reason><lang> <nick>");
     Irssi::print("  /wo<lang> /ko<lang> /kbo<lang> /kbho<lang> <nick> <text>");
     Irssi::print("  /wc<id> /kc<id> <nick>   /sl start <lang> <nr> <nick>   /sl op|deop|voice|devoice <nick>");
+    Irssi::print("  /slban <nick> <minutes|perm> [reason-id]   /sl quick [<lang>] <category> <nr>");
     Irssi::print("  /sl update   /sl autoreply   /sl lang <" . join('|', sort keys %{ $DATA->{languages} }) . ">   /sl version");
     Irssi::print("  " . msg_t('reasons') . ": " . join(', ', map { $_->{id} } @{ $DATA->{reasons} }));
     Irssi::print("  " . msg_t('langs') . ": " . join(', ', map { "$_ ($DATA->{languages}{$_}{short})" } sort keys %{ $DATA->{languages} }));
@@ -761,6 +1413,18 @@ sub run {
         return usage() unless $w;
         return send_cmd($server, "MSG $chan $nick - " . fill($w->{say}, $nick, $chan)) if $act eq 'wc';
         return kick($server, $chan, $nick, fill($w->{kick}, $nick, $chan));
+    }
+    if ($act eq 'ban' && @a >= 2) {
+        return timed_ban($server, $chan, $a[0], $a[1], $a[2] // '');
+    }
+    if ($act eq 'quick') {
+        return quick_list() if @a < 2;
+        my $lang = @a > 2 ? (code($a[0]) or return usage()) : lang_now();
+        my ($ci, $ii) = @a > 2 ? @a[1, 2] : @a[0, 1];
+        my $cat = $DATA->{quickchat}{$lang}[$ci - 1] or return usage();
+        my $item = $cat->{items}[$ii - 1] or return usage();
+        (my $out = $item->{text}) =~ s/\{chan\}/$chan/g;
+        return send_cmd($server, "MSG $chan $out");
     }
     if ($act eq 'start' && @a >= 3) {
         my $lang = code($a[0]) or return usage();
@@ -911,6 +1575,7 @@ for my $lang (keys %{ $DATA->{languages} }) {
     alias("kbo$s", ['kbo', $lang], 1);
     alias("kbho$s", ['kbho', $lang], 1);
 }
+alias('slban', ['ban'], 1);
 for my $w (@{ $DATA->{wrong_channel} }) {
     alias("wc$w->{id}", ['wc', $w->{id}]);
     alias("kc$w->{id}", ['kc', $w->{id}]);

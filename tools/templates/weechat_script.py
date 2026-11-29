@@ -93,21 +93,24 @@ def _unban(data, _remaining):
     return weechat.WEECHAT_RC_OK
 
 
-def _ban_now(buffer, chan, nick, kind, text, userhost):
+def _ban_now(buffer, chan, nick, kind, text, minutes, userhost):
     user, _, host = userhost.partition("@")
     mask = "*!{}@{}".format(user, host) if kind == "ident" else "*!*@{}".format(host)
     _cmd(buffer, "/mode {} +b {}".format(chan, mask))
     _kick(buffer, chan, nick, text)
-    weechat.hook_timer(DATA["kickban"]["minutes"] * 60 * 1000, 0, 1, "_unban", "\t".join((buffer, chan, mask)))
+    if minutes > 0:
+        weechat.hook_timer(minutes * 60 * 1000, 0, 1, "_unban", "\t".join((buffer, chan, mask)))
 
 
-def _kickban(buffer, chan, nick, kind, text):
+def _kickban(buffer, chan, nick, kind, text, minutes=None):
     server, _ = _ctx(buffer)
+    if minutes is None:
+        minutes = DATA["kickban"]["minutes"]
     userhost = _host(server, chan, nick)
     if userhost:
-        _ban_now(buffer, chan, nick, kind, text, userhost)
+        _ban_now(buffer, chan, nick, kind, text, minutes, userhost)
         return
-    _pending[(server, nick.lower())] = (buffer, chan, nick, kind, text)
+    _pending[(server, nick.lower())] = (buffer, chan, nick, kind, text, minutes)
     weechat.command(buffer, "/quote -server {} USERHOST {}".format(server, nick))
 
 
@@ -125,6 +128,49 @@ def _on_302(_data, signal, signal_data):
     return weechat.WEECHAT_RC_OK
 
 
+def _minutes(word):
+    if word.lower() in ("perm", "permanent", "0"):
+        return 0
+    value = int(word)
+    if value < 1:
+        raise ValueError(word)
+    return value
+
+
+def _am_op(server, chan):
+    me = weechat.info_get("irc_nick", server)
+    il = weechat.infolist_get("irc_nick", "", "{},{},{}".format(server, chan, me))
+    prefix = ""
+    if il:
+        if weechat.infolist_next(il):
+            prefix = weechat.infolist_string(il, "prefix")
+        weechat.infolist_free(il)
+    return bool(prefix.strip()) and prefix.strip()[0] in "@&~"
+
+
+def _timed_ban(buffer, chan, nick, minutes, reason_id):
+    server, _ = _ctx(buffer)
+    lang = _lang()
+    end = DATA["endings"][lang]["ban"]
+    if reason_id:
+        r = _find(DATA["reasons"], "id", reason_id)
+        if r is None:
+            raise KeyError(reason_id)
+        text = "{} ( {} )".format(_fill(r["kick"][lang], nick, chan), end)
+    else:
+        text = end
+    if minutes == 0 and not _am_op(server, chan):
+        _say_me(buffer, _m("ban_perm_ops"))
+        return
+    _kickban(buffer, chan, nick, "ident", text, minutes)
+
+
+def _quick_list(buffer):
+    for ci, cat in enumerate(DATA["quickchat"][_lang()], 1):
+        weechat.prnt(buffer, "  {} {}: {}".format(ci, cat["category"], ", ".join(
+            "{}={}".format(ii, it["label"]) for ii, it in enumerate(cat["items"], 1))))
+
+
 def _warn(buffer, r, lang, nick, chan):
     body = _fill(r["warn"][lang], nick, chan)
     end = DATA["endings"][lang]["rules"]
@@ -140,6 +186,7 @@ def _usage(buffer):
     p("  /w<reason><lang> <nick>   /k<reason><lang> <nick>   /kb<reason><lang> <nick>   /kbh<reason><lang> <nick>")
     p("  /wo<lang> /ko<lang> /kbo<lang> /kbho<lang> <nick> <text>")
     p("  /wc<id> /kc<id> <nick>   /sl start <lang> <nr> <nick>   /sl op|deop|voice|devoice <nick>")
+    p("  /slban <nick> <minutes|perm> [reason-id]   /sl quick [<lang>] <category> <nr>")
     p("  /sl update   /sl autoreply   /sl lang <{}>   /sl version".format("|".join(DATA["languages"])))
     p("  {}: {}".format(_m("reasons"), ", ".join(r["id"] for r in DATA["reasons"])))
     p("  {}: {}".format(_m("langs"), ", ".join("{} ({})".format(l, i["short"]) for l, i in DATA["languages"].items())))
@@ -199,6 +246,16 @@ def run(buffer, args):
                 _cmd(buffer, "/msg {} {} - {}".format(chan, nick, _fill(w["say"], nick, chan)))
             else:
                 _kick(buffer, chan, nick, _fill(w["kick"], nick, chan))
+        elif a == "ban":
+            _timed_ban(buffer, chan, args[1], _minutes(args[2]), args[3] if len(args) > 3 else "")
+        elif a == "quick":
+            if len(args) < 3:
+                _quick_list(buffer)
+                return
+            lang = _code(args[1]) if len(args) > 3 else _lang()
+            first = 2 if len(args) > 3 else 1
+            item = DATA["quickchat"][lang][int(args[first]) - 1]["items"][int(args[first + 1]) - 1]
+            _cmd(buffer, "/msg {} {}".format(chan, item["text"].replace("{chan}", chan)))
         elif a == "start":
             lang = _code(args[1])
             items = list(DATA["starters"][lang].values())
@@ -323,6 +380,7 @@ def _register():
         _cbs[name] = (prefix, takes_text)
         weechat.hook_command(name, "ScoutLink", "<nick>" + (" <text>" if takes_text else ""), "", "%(nicks)", "_alias_cb", name)
 
+    alias("slban", ["ban"], True)
     for lang, info in DATA["languages"].items():
         s = info["short"]
         for r in DATA["reasons"]:

@@ -99,12 +99,14 @@
    "halloy_server_added": "ScoutLink-serveren er lagt til i Halloy ({chans}, kallenavn {nick})",
    "halloy_server_kept": "Halloy har allerede en ScoutLink-server, den er ikke endret",
    "halloy_test": "Halloy (ScoutLink) – testversjon",
-   "halloy_test_desc": "Privat testversjon av Halloy med ScoutLink-funksjoner. Bare Linux, og du trenger tilgang.",
+   "halloy_test_desc": "Privat testversjon av Halloy med ScoutLink-funksjoner. Bare Linux og Windows, og du trenger tilgang.",
    "halloy_test_installing": "Installerer Halloy (ScoutLink) ... dette kan ta lang tid hvis den må bygges",
    "halloy_test_installed": "Halloy (ScoutLink) er installert",
    "halloy_test_noaccess": "Dette er en privat testversjon av Halloy. Hvis du vil ha tilgang for å prøve den, send R3d en melding enten på IRC (ScoutLink, nick R3d) eller Discord (akai_shi.).",
    "halloy_test_nocargo": "Cargo mangler. Installer Rust fra https://rustup.rs og start installasjonsprogrammet på nytt.",
    "halloy_test_failed": "Fikk ikke installert Halloy (ScoutLink): {e}",
+   "halloy_test_norelease_win": "Det finnes ingen Windows-versjon å laste ned ennå. Prøv igjen senere.",
+   "halloy_test_nogh_win": "GitHub CLI mangler. Installer det fra https://cli.github.com, kjør `gh auth login`, og start installasjonsprogrammet på nytt. Dette er en privat testversjon av Halloy. Hvis du vil ha tilgang for å prøve den, send R3d en melding enten på IRC (ScoutLink, nick R3d) eller Discord (akai_shi.).",
    "show_guide": "Vis guiden",
    "guide_title": "Slik bruker du ScoutLink",
    "guide_pick": "Hva vil du gjøre?",
@@ -214,12 +216,14 @@
    "halloy_server_added": "ScoutLink-serveren er tilføjet i Halloy ({chans}, kaldenavn {nick})",
    "halloy_server_kept": "Halloy har allerede en ScoutLink-server, den er ikke ændret",
    "halloy_test": "Halloy (ScoutLink) – testversion",
-   "halloy_test_desc": "Privat testversion af Halloy med ScoutLink-funktioner. Kun Linux, og du skal have adgang.",
+   "halloy_test_desc": "Privat testversion af Halloy med ScoutLink-funktioner. Kun Linux og Windows, og du skal have adgang.",
    "halloy_test_installing": "Installerer Halloy (ScoutLink) ... det kan tage lang tid, hvis den skal bygges",
    "halloy_test_installed": "Halloy (ScoutLink) er installeret",
    "halloy_test_noaccess": "Dette er en privat testversion af Halloy. Hvis du vil have adgang til at prøve den, så send R3d en besked enten på IRC (ScoutLink, nick R3d) eller Discord (akai_shi.).",
    "halloy_test_nocargo": "Cargo mangler. Installer Rust fra https://rustup.rs og start installationsprogrammet igen.",
    "halloy_test_failed": "Kunne ikke installere Halloy (ScoutLink): {e}",
+   "halloy_test_norelease_win": "Der er endnu ingen Windows-version at hente. Prøv igen senere.",
+   "halloy_test_nogh_win": "GitHub CLI mangler. Installer det fra https://cli.github.com, kør `gh auth login`, og start installationsprogrammet igen. Dette er en privat testversion af Halloy. Hvis du vil have adgang til at prøve den, så send R3d en besked enten på IRC (ScoutLink, nick R3d) eller Discord (akai_shi.).",
    "show_guide": "Vis guiden",
    "guide_title": "Sådan bruger du ScoutLink",
    "guide_pick": "Hvad vil du gøre?",
@@ -329,12 +333,14 @@
    "halloy_server_added": "ScoutLink-servern har lagts till i Halloy ({chans}, smeknamn {nick})",
    "halloy_server_kept": "Halloy har redan en ScoutLink-server, den är inte ändrad",
    "halloy_test": "Halloy (ScoutLink) – testversion",
-   "halloy_test_desc": "Privat testversion av Halloy med ScoutLink-funktioner. Bara Linux, och du behöver ha åtkomst.",
+   "halloy_test_desc": "Privat testversion av Halloy med ScoutLink-funktioner. Bara Linux och Windows, och du behöver ha åtkomst.",
    "halloy_test_installing": "Installerar Halloy (ScoutLink) ... det kan ta lång tid om den måste byggas",
    "halloy_test_installed": "Halloy (ScoutLink) är installerat",
    "halloy_test_noaccess": "Det här är en privat testversion av Halloy. Om du vill ha åtkomst för att prova den, skicka ett meddelande till R3d antingen på IRC (ScoutLink, nick R3d) eller Discord (akai_shi.).",
    "halloy_test_nocargo": "Cargo saknas. Installera Rust från https://rustup.rs och starta installationsprogrammet igen.",
    "halloy_test_failed": "Det gick inte att installera Halloy (ScoutLink): {e}",
+   "halloy_test_norelease_win": "Det finns ännu ingen Windows-version att ladda ner. Försök igen senare.",
+   "halloy_test_nogh_win": "GitHub CLI saknas. Installera det från https://cli.github.com, kör `gh auth login` och starta installationsprogrammet igen. Det här är en privat testversion av Halloy. Om du vill ha åtkomst för att prova den, skicka ett meddelande till R3d antingen på IRC (ScoutLink, nick R3d) eller Discord (akai_shi.).",
    "show_guide": "Visa guiden",
    "guide_title": "Så använder du ScoutLink",
    "guide_pick": "Vad vill du göra?",
@@ -444,12 +450,14 @@
    "halloy_server_added": "The ScoutLink server was added to Halloy ({chans}, nickname {nick})",
    "halloy_server_kept": "Halloy already has a ScoutLink server, it was not changed",
    "halloy_test": "Halloy (ScoutLink) test version",
-   "halloy_test_desc": "Private test build of Halloy with ScoutLink features. Linux only, and you need access.",
+   "halloy_test_desc": "Private test build of Halloy with ScoutLink features. Linux and Windows only, and you need access.",
    "halloy_test_installing": "Installing Halloy (ScoutLink) ... this can take a long time if it has to be built",
    "halloy_test_installed": "Halloy (ScoutLink) is installed",
    "halloy_test_noaccess": "This is a private test version of Halloy. If you want access to try it, send R3d a message on either IRC (ScoutLink, nick R3d) or Discord (akai_shi.).",
    "halloy_test_nocargo": "Cargo is missing. Install Rust from https://rustup.rs and start the installer again.",
    "halloy_test_failed": "Could not install Halloy (ScoutLink): {e}",
+   "halloy_test_norelease_win": "There is no Windows build to download yet. Try again later.",
+   "halloy_test_nogh_win": "GitHub CLI is missing. Install it from https://cli.github.com, run `gh auth login`, and start the installer again. This is a private test version of Halloy. If you want access to try it, send R3d a message on either IRC (ScoutLink, nick R3d) or Discord (akai_shi.).",
    "show_guide": "Show the guide",
    "guide_title": "How to use ScoutLink",
    "guide_pick": "What do you want to do?",
@@ -614,6 +622,82 @@
     "en": "03-ban.png"
    },
    "placeholder": null
+  },
+  {
+   "id": "bantime",
+   "title": {
+    "no": "Ban i valgt tid",
+    "da": "Ban i valgt tid",
+    "sv": "Ban i vald tid",
+    "en": "Ban for a chosen time"
+   },
+   "steps": {
+    "no": [
+     "Høyreklikk, velg ScoutLink og Ban (velg tid). Velg 5 minutter, 30 minutter, 1 time eller 24 timer, så årsak.",
+     "Egen tid lar deg skrive antall minutter selv. Permanent vises bare hvis du er op i kanalen.",
+     "Foretrekker du kommandoer? Skriv `/slban Ola 30 spam` (nick, minutter eller `perm`, og eventuelt årsak). I HexDroid finnes 5, 10, 30, 60, 1440 og perm. I Halloy finnes ikke ban, der bruker du en annen klient."
+    ],
+    "da": [
+     "Højreklik, vælg ScoutLink og Ban (vælg tid). Vælg 5 minutter, 30 minutter, 1 time eller 24 timer, så årsag.",
+     "Egen tid lader dig skrive antallet af minutter selv. Permanent vises kun, hvis du er op i kanalen.",
+     "Foretrækker du kommandoer? Skriv `/slban Ola 30 spam` (nick, minutter eller `perm`, og eventuelt årsag). I HexDroid findes 5, 10, 30, 60, 1440 og perm. Halloy har ikke ban, brug en anden klient til det."
+    ],
+    "sv": [
+     "Högerklicka, välj ScoutLink och Ban (välj tid). Välj 5 minuter, 30 minuter, 1 timme eller 24 timmar, sedan anledning.",
+     "Egen tid låter dig skriva antal minuter själv. Permanent visas bara om du är op i kanalen.",
+     "Föredrar du kommandon? Skriv `/slban Ola 30 spam` (nick, minuter eller `perm`, och eventuellt anledning). I HexDroid finns 5, 10, 30, 60, 1440 och perm. Halloy har inte ban, använd en annan klient för det."
+    ],
+    "en": [
+     "Right-click, choose ScoutLink and Ban (pick a time). Choose 5 minutes, 30 minutes, 1 hour or 24 hours, then the reason.",
+     "Custom time lets you type the number of minutes. Permanent only shows if you are an op in the channel.",
+     "Prefer commands? Type `/slban Ola 30 spam` (nick, minutes or `perm`, and optionally a reason). HexDroid has 5, 10, 30, 60, 1440 and perm. Halloy has no ban, use another client for that."
+    ]
+   },
+   "image": null,
+   "placeholder": {
+    "no": "Skjermbilde av Ban (velg tid)-menyen kommer.",
+    "da": "Skærmbillede af Ban (vælg tid)-menuen kommer.",
+    "sv": "Skärmbild av Ban (välj tid)-menyn kommer.",
+    "en": "Screenshot of the Ban (pick a time) menu coming."
+   }
+  },
+  {
+   "id": "quickchat",
+   "title": {
+    "no": "Hurtigchat",
+    "da": "Hurtigchat",
+    "sv": "Snabbchatt",
+    "en": "Quick chat"
+   },
+   "steps": {
+    "no": [
+     "Høyreklikk, velg ScoutLink og Hurtigchat.",
+     "Velg kategori (Hilsen, Regler, Hjelp, Hold praten i gang eller Farvel) og så meldingen. Den sies i kanalen du står i.",
+     "Uten meny: `/sl quick` viser listen, og `/sl quick 1 2` sier melding 2 i kategori 1. I Halloy heter de for eksempel `/qn1_1`."
+    ],
+    "da": [
+     "Højreklik, vælg ScoutLink og Hurtigchat.",
+     "Vælg kategori (Hilsen, Regler, Hjælp, Hold snakken i gang eller Farvel) og så beskeden. Den siges i den kanal, du står i.",
+     "Uden menu: `/sl quick` viser listen, og `/sl quick 1 2` siger besked 2 i kategori 1. I Halloy hedder de for eksempel `/qd1_1`."
+    ],
+    "sv": [
+     "Högerklicka, välj ScoutLink och Snabbchatt.",
+     "Välj kategori (Hälsningar, Regler, Hjälp, Håll samtalet igång eller Hej då) och sedan meddelandet. Det sägs i kanalen du står i.",
+     "Utan meny: `/sl quick` visar listan, och `/sl quick 1 2` säger meddelande 2 i kategori 1. I Halloy heter de till exempel `/qs1_1`."
+    ],
+    "en": [
+     "Right-click, choose ScoutLink and Quick chat.",
+     "Pick a category (Greetings, Rules, Help, Keep chatting or Goodbye) and then the message. It is said in the channel you are in.",
+     "Without a menu: `/sl quick` shows the list, and `/sl quick 1 2` says message 2 in category 1. In Halloy they are named like `/qe1_1`."
+    ]
+   },
+   "image": null,
+   "placeholder": {
+    "no": "Skjermbilde av Hurtigchat-menyen kommer.",
+    "da": "Skærmbillede af Hurtigchat-menuen kommer.",
+    "sv": "Skärmbild av Snabbchatt-menyn kommer.",
+    "en": "Screenshot of the Quick chat menu coming."
+   }
   },
   {
    "id": "wrong",
@@ -909,6 +993,15 @@
     "kick": "Kick",
     "ban": "Ban {minutes} min",
     "ban_wide": "Hele adressen (*!*@host)",
+    "quick": "Hurtigchat",
+    "ban_for": "Ban (vælg tid)",
+    "ban_five": "5 minutter",
+    "ban_thirty": "30 minutter",
+    "ban_hour": "1 time",
+    "ban_day": "24 timer",
+    "ban_custom": "Egen tid...",
+    "ban_perm": "Permanent (kun for ops)",
+    "ban_min_prompt": "Antal minutter",
     "other": "Egen grund...",
     "other_prompt": "Grund",
     "wrong": "Forkert kanal",
@@ -933,6 +1026,15 @@
     "kick": "Kick",
     "ban": "Ban {minutes} min",
     "ban_wide": "Hele adressen (*!*@host)",
+    "quick": "Hurtigchat",
+    "ban_for": "Ban (velg tid)",
+    "ban_five": "5 minutter",
+    "ban_thirty": "30 minutter",
+    "ban_hour": "1 time",
+    "ban_day": "24 timer",
+    "ban_custom": "Egen tid...",
+    "ban_perm": "Permanent (bare for ops)",
+    "ban_min_prompt": "Antall minutter",
     "other": "Egen grunn...",
     "other_prompt": "Grunn",
     "wrong": "Feil kanal",
@@ -957,6 +1059,15 @@
     "kick": "Kicka",
     "ban": "Banna {minutes} min",
     "ban_wide": "Hela adressen (*!*@host)",
+    "quick": "Snabbchatt",
+    "ban_for": "Ban (välj tid)",
+    "ban_five": "5 minuter",
+    "ban_thirty": "30 minuter",
+    "ban_hour": "1 timme",
+    "ban_day": "24 timmar",
+    "ban_custom": "Egen tid...",
+    "ban_perm": "Permanent (bara för ops)",
+    "ban_min_prompt": "Antal minuter",
     "other": "Egen anledning...",
     "other_prompt": "Anledning",
     "wrong": "Fel kanal",
@@ -981,6 +1092,15 @@
     "kick": "Kick",
     "ban": "Ban {minutes} min",
     "ban_wide": "Whole address (*!*@host)",
+    "quick": "Quick chat",
+    "ban_for": "Ban (pick a time)",
+    "ban_five": "5 minutes",
+    "ban_thirty": "30 minutes",
+    "ban_hour": "1 hour",
+    "ban_day": "24 hours",
+    "ban_custom": "Custom time...",
+    "ban_perm": "Permanent (ops only)",
+    "ban_min_prompt": "Number of minutes",
     "other": "Own reason...",
     "other_prompt": "Reason",
     "wrong": "Wrong channel",
