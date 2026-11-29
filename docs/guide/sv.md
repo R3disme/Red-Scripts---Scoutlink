@@ -1,6 +1,6 @@
 # ScoutLink Scripts - Så använder du ScoutLink
 
-Den här installationen är version 0.0.5 · [Öppna nedladdningssidan](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest) · [Norsk](no.md) · [Dansk](da.md) · [English](en.md)
+Den här installationen är version 0.0.6 · [Öppna nedladdningssidan](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest) · [Norsk](no.md) · [Dansk](da.md) · [English](en.md)
 
 <a id="features"></a>
 

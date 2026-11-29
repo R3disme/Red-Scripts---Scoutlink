@@ -3,7 +3,7 @@
 # DA: repository afgør hvor installationen og scripts henter opdateringer fra
 # EN: repository decides where installers and scripts download updates from
 repository: R3disme/Red-Scripts---Scoutlink
-version: 0.0.5
+version: 0.0.6
 
 release:
   auto: true
