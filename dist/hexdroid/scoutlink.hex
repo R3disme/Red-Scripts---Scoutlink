@@ -113,6 +113,16 @@ on LOAD {
   setat %sl_m st.da.6 @@NICK@@, hvilken leg er din yndlingsleg til spejder?
   setat %sl_m st.da.7 @@NICK@@, hvad vil du arbejde med, når du bliver stor?
   setat %sl_m st.da.8 @@NICK@@, har du været på spejderlejr? Hvad er det bedste ved at være på lejr?
+  setat %sl_m st.da.9 @@NICK@@, hvad er dit yndlingsdyr?
+  setat %sl_m st.da.10 @@NICK@@, hvad er din yndlingssang at synge ved bålet?
+  setat %sl_m st.da.11 @@NICK@@, hvad kan du bedst lide at lave ved bålet?
+  setat %sl_m st.da.12 @@NICK@@, hvilket knob er du bedst til?
+  setat %sl_m st.da.13 @@NICK@@, hvad hedder din spejdergruppe, og hvor ligger den?
+  setat %sl_m st.da.14 @@NICK@@, hvad kan du allerbedst lide at lave i din fritid?
+  setat %sl_m st.da.15 @@NICK@@, hvilken film har du set for nylig, som du kan anbefale?
+  setat %sl_m st.da.16 @@NICK@@, dyrker du nogen sport ved siden af spejder?
+  setat %sl_m st.da.17 @@NICK@@, hvad er det flotteste sted, du har været i naturen?
+  setat %sl_m st.da.18 @@NICK@@, har du sovet i telt? Hvordan gik det? :)
   setat %sl_m end.rules.da Læs vores regler på www.scoutlink.net/rules
   setat %sl_m end.ban.da For mere information, se www.scoutlink.net/banned
   setat %sl_m st.no.1 @@NICK@@, hva synes du er den aller artigste speideraktiviteten?
@@ -123,6 +133,16 @@ on LOAD {
   setat %sl_m st.no.6 @@NICK@@, hvilken lek er din favorittlek i speideren?
   setat %sl_m st.no.7 @@NICK@@, hva har du lyst til å jobbe med når du blir stor?
   setat %sl_m st.no.8 @@NICK@@, har du vært på speiderleir? Hva er det beste med å være på leir?
+  setat %sl_m st.no.9 @@NICK@@, hva er ditt favorittdyr?
+  setat %sl_m st.no.10 @@NICK@@, hvilken sang liker du best å synge rundt bålet?
+  setat %sl_m st.no.11 @@NICK@@, hva liker du best å gjøre ved bålet?
+  setat %sl_m st.no.12 @@NICK@@, hvilken knute er du best på?
+  setat %sl_m st.no.13 @@NICK@@, hva heter speidergruppa di, og hvor holder dere til?
+  setat %sl_m st.no.14 @@NICK@@, hva liker du aller best å gjøre på fritida?
+  setat %sl_m st.no.15 @@NICK@@, hvilken film har du sett i det siste som du kan anbefale?
+  setat %sl_m st.no.16 @@NICK@@, driver du med noe sport ved siden av speideren?
+  setat %sl_m st.no.17 @@NICK@@, hva er det fineste stedet du har vært i naturen?
+  setat %sl_m st.no.18 @@NICK@@, har du sovet i telt? Hvordan gikk det? :)
   setat %sl_m end.rules.no Les reglene våre på www.scoutlink.net/rules
   setat %sl_m end.ban.no For mer informasjon, se www.scoutlink.net/banned
   setat %sl_m st.sv.1 @@NICK@@, vad tycker du är den roligaste scoutaktiviteten?
@@ -133,6 +153,16 @@ on LOAD {
   setat %sl_m st.sv.6 @@NICK@@, vilken lek är din favoritlek på scouterna?
   setat %sl_m st.sv.7 @@NICK@@, vad vill du jobba med när du blir stor?
   setat %sl_m st.sv.8 @@NICK@@, har du varit på scoutläger? Vad är det bästa med att vara på läger?
+  setat %sl_m st.sv.9 @@NICK@@, vilket är ditt favoritdjur?
+  setat %sl_m st.sv.10 @@NICK@@, vilken sång tycker du bäst om att sjunga vid lägerelden?
+  setat %sl_m st.sv.11 @@NICK@@, vad tycker du är roligast att göra vid lägerelden?
+  setat %sl_m st.sv.12 @@NICK@@, vilken knop är du bäst på?
+  setat %sl_m st.sv.13 @@NICK@@, vad heter din scoutkår, och var håller ni till?
+  setat %sl_m st.sv.14 @@NICK@@, vad gör du helst på fritiden?
+  setat %sl_m st.sv.15 @@NICK@@, vilken film har du sett på sistone som du kan rekommendera?
+  setat %sl_m st.sv.16 @@NICK@@, håller du på med någon sport vid sidan av scouterna?
+  setat %sl_m st.sv.17 @@NICK@@, vilket är det finaste stället du har varit på i naturen?
+  setat %sl_m st.sv.18 @@NICK@@, har du sovit i tält? Hur gick det? :)
   setat %sl_m end.rules.sv Läs reglerna på www.scoutlink.net/rules
   setat %sl_m end.ban.sv För mer information, se www.scoutlink.net/banned
   setat %sl_m st.en.1 @@NICK@@, what is your favourite Scouting activity?
@@ -141,6 +171,16 @@ on LOAD {
   setat %sl_m st.en.4 @@NICK@@, what is your favourite Scout badge?
   setat %sl_m st.en.5 @@NICK@@, what is your favourite game to play at Scouts?
   setat %sl_m st.en.6 @@NICK@@, what job do you want to do when you're older?
+  setat %sl_m st.en.7 @@NICK@@, what is your favourite animal?
+  setat %sl_m st.en.8 @@NICK@@, what is your favourite song to sing round the campfire?
+  setat %sl_m st.en.9 @@NICK@@, what do you like best to do at the campfire?
+  setat %sl_m st.en.10 @@NICK@@, which knot are you best at?
+  setat %sl_m st.en.11 @@NICK@@, what is your Scout group called, and where is it based?
+  setat %sl_m st.en.12 @@NICK@@, what do you like doing most in your free time?
+  setat %sl_m st.en.13 @@NICK@@, seen any good films lately that you can recommend?
+  setat %sl_m st.en.14 @@NICK@@, do you do any sport besides Scouting?
+  setat %sl_m st.en.15 @@NICK@@, what is the most beautiful place you have been in nature?
+  setat %sl_m st.en.16 @@NICK@@, have you slept in a tent? How did it go? :)
   setat %sl_m end.rules.en Read our rules at www.scoutlink.net/rules
   setat %sl_m end.ban.en For more information go to www.scoutlink.net/banned
   setat %sl_m ir.0 MODE @@CHAN@@ +a @@NICK@@
@@ -505,6 +545,16 @@ alias sl_draw_da {
         button "Spil" sl_start 6
         button "Job" sl_start 7
         button "Lejr" sl_start 8
+        button "Dyr" sl_start 9
+        button "Sang" sl_start 10
+        button "Bål" sl_start 11
+        button "Knob" sl_start 12
+        button "Gruppe" sl_start 13
+        button "Hobby" sl_start 14
+        button "Film" sl_start 15
+        button "Sport" sl_start 16
+        button "Natur" sl_start 17
+        button "Telt" sl_start 18
       }
       text "ChanServ" bold
       row gap 6 wrap {
@@ -567,6 +617,16 @@ alias sl_draw_no {
         button "Lek" sl_start 6
         button "Jobb" sl_start 7
         button "Leir" sl_start 8
+        button "Dyr" sl_start 9
+        button "Sang" sl_start 10
+        button "Bål" sl_start 11
+        button "Knute" sl_start 12
+        button "Gruppe" sl_start 13
+        button "Hobby" sl_start 14
+        button "Film" sl_start 15
+        button "Sport" sl_start 16
+        button "Natur" sl_start 17
+        button "Telt" sl_start 18
       }
       text "ChanServ" bold
       row gap 6 wrap {
@@ -629,6 +689,16 @@ alias sl_draw_sv {
         button "Spel" sl_start 6
         button "Jobb" sl_start 7
         button "Läger" sl_start 8
+        button "Djur" sl_start 9
+        button "Sång" sl_start 10
+        button "Eld" sl_start 11
+        button "Knop" sl_start 12
+        button "Kår" sl_start 13
+        button "Hobby" sl_start 14
+        button "Film" sl_start 15
+        button "Sport" sl_start 16
+        button "Natur" sl_start 17
+        button "Tält" sl_start 18
       }
       text "ChanServ" bold
       row gap 6 wrap {
@@ -689,6 +759,16 @@ alias sl_draw_en {
         button "Badge" sl_start 4
         button "Games" sl_start 5
         button "Job" sl_start 6
+        button "Animal" sl_start 7
+        button "Song" sl_start 8
+        button "Campfire" sl_start 9
+        button "Knots" sl_start 10
+        button "Group" sl_start 11
+        button "Hobby" sl_start 12
+        button "Film" sl_start 13
+        button "Sport" sl_start 14
+        button "Nature" sl_start 15
+        button "Tent" sl_start 16
       }
       text "ChanServ" bold
       row gap 6 wrap {
