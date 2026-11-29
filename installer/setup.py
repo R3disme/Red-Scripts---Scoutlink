@@ -773,6 +773,135 @@ def halloy_client_after_install(offer):
     return None
 
 
+# NO: Privat testversjon av Halloy (Linux). Først siste release via gh, ellers bygges den fra kildekoden.
+#     Selve konfigurasjonen skrives av den vanlige Halloy-koden over, pluss en [scoutlink]-seksjon.
+# EN: Private test build of Halloy (Linux). First the latest release via gh, otherwise it is built from source.
+#     The configuration is written by the regular Halloy code above, plus a [scoutlink] section.
+HAL_TEST_REPO = "R3disme/halloy-scoutlink"
+HAL_TEST_ASSET = "halloy-scoutlink-linux-x86_64*"
+HAL_TEST_DESKTOP = """[Desktop Entry]
+Type=Application
+Name=Halloy (ScoutLink)
+Exec={exe} %u
+Icon=org.squidowl.halloy
+Terminal=false
+Categories=Network;Chat;IRCClient;
+MimeType=x-scheme-handler/irc;x-scheme-handler/ircs;
+"""
+
+
+class HalloyTestError(Exception):
+    def __init__(self, key, **kw):
+        super().__init__(key)
+        self.key = key
+        self.kw = kw
+
+
+def halloy_test_available():
+    return sys.platform.startswith("linux")
+
+
+def halloy_add_scoutlink_section(config_text, lang):
+    import tomllib
+    parsed = tomllib.loads(config_text)
+    if "scoutlink" in parsed:
+        return config_text
+    text = config_text.rstrip("\n") + "\n\n[scoutlink]\nlanguage = {}\nservers = [\"scoutlink\"]\n".format(toml_str(lang))
+    tomllib.loads(text)
+    return text
+
+
+def halloy_test_run(cmd, timeout=None, **kw):
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, **kw)
+
+
+def halloy_test_has_access():
+    if not shutil.which("gh"):
+        return False
+    if halloy_test_run(["gh", "auth", "status"], 60).returncode:
+        return False
+    return halloy_test_run(["gh", "repo", "view", HAL_TEST_REPO], 60).returncode == 0
+
+
+def halloy_test_from_release(log):
+    import platform
+    import tempfile
+    import tarfile
+    if platform.machine().lower() not in ("x86_64", "amd64"):
+        return None
+    log("gh release download")
+    folder = Path(tempfile.mkdtemp(prefix="halloy-scoutlink-"))
+    r = halloy_test_run(["gh", "release", "download", "--repo", HAL_TEST_REPO, "--pattern", HAL_TEST_ASSET,
+                         "--dir", str(folder)], 600)
+    files = [f for f in folder.iterdir() if f.is_file()] if r.returncode == 0 else []
+    if not files:
+        return None
+    f = files[0]
+    if f.name.endswith((".tar.gz", ".tgz")):
+        with tarfile.open(f) as tar:
+            member = next((m for m in tar.getmembers() if m.isfile() and Path(m.name).name in ("halloy-scoutlink", "halloy")), None)
+            if member is None:
+                return None
+            src = folder / "halloy-scoutlink.bin"
+            src.write_bytes(tar.extractfile(member).read())
+        return src
+    return f
+
+
+def halloy_test_from_source(log):
+    if not shutil.which("cargo"):
+        raise HalloyTestError("halloy_test_nocargo")
+    src = Path.home() / ".local" / "src" / "halloy-scoutlink"
+    if (src / ".git").is_dir():
+        log("git pull")
+        halloy_test_run(["git", "-C", str(src), "pull", "--ff-only"], 600)
+    else:
+        src.parent.mkdir(parents=True, exist_ok=True)
+        log("gh repo clone")
+        r = halloy_test_run(["gh", "repo", "clone", HAL_TEST_REPO, str(src)], 1800)
+        if r.returncode:
+            raise HalloyTestError("halloy_test_failed", e=(r.stderr or r.stdout or "clone failed").strip().splitlines()[-1])
+    log("cargo build --release")
+    r = halloy_test_run(["nice", "-n", "15", "cargo", "build", "--release", "-j", "2"], 4 * 3600, cwd=str(src))
+    if r.returncode:
+        raise HalloyTestError("halloy_test_failed", e=(r.stderr or r.stdout or "cargo failed").strip().splitlines()[-1])
+    return src / "target" / "release" / "halloy"
+
+
+def halloy_test_write_launcher(binary, home=None):
+    home = Path(home) if home else Path.home()
+    exe = home / ".local" / "bin" / "halloy-scoutlink"
+    exe.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(binary, exe)
+    exe.chmod(0o755)
+    desktop = home / ".local" / "share" / "applications" / "halloy-scoutlink.desktop"
+    desktop.parent.mkdir(parents=True, exist_ok=True)
+    desktop.write_text(HAL_TEST_DESKTOP.format(exe=exe), encoding="utf-8")
+    return exe
+
+
+def halloy_test_write_config(files, settings, cfg_dir=None):
+    cfg_dir = Path(cfg_dir) if cfg_dir else Path.home() / ".config" / "halloy"
+    client = Client("halloy", "Halloy (ScoutLink)", cfg_dir, "halloy")
+    install(client, files, settings)
+    cfg = cfg_dir / "config.toml"
+    cfg.write_text(halloy_add_scoutlink_section(cfg.read_text(encoding="utf-8"), settings.get("lang") or "en"), encoding="utf-8")
+
+
+def install_halloy_test(files, settings, log):
+    if not halloy_test_available():
+        raise HalloyTestError("halloy_test_failed", e="Linux only")
+    if not halloy_test_has_access():
+        raise HalloyTestError("halloy_test_noaccess")
+    binary = halloy_test_from_release(log)
+    if binary is None:
+        binary = halloy_test_from_source(log)
+    if not Path(binary).is_file():
+        raise HalloyTestError("halloy_test_failed", e="binary not found")
+    halloy_test_write_launcher(binary)
+    halloy_test_write_config(files, settings)
+
+
 def fmt_menu(lang, key):
     return SCRIPTS["menu"][lang][key].replace("{minutes}", str(SCRIPTS["kickban"]["minutes"]))
 
@@ -909,6 +1038,10 @@ class Wizard(tk.Tk):
         self.install_halloy = False
         self.halloy_done = False
         self.halloy_outcome = None
+        self.install_test = False
+        self.test_log = []
+        self.test_outcome = None
+        self.test_failed = False
         self.latest = None
         self.notes = None
         self.images = []
@@ -1198,6 +1331,13 @@ class Wizard(tk.Tk):
                     self.label(card, self.t(fix), 10, color="muted", bg=p["surface"], wrap=640).grid(column=1, sticky="w")
         if self.action == "install" and not any(c.kind == "halloy" for c in self.clients) and not halloy_present():
             self.halloy_offer_card()
+        if self.action == "install" and halloy_test_available():
+            def toggle_test():
+                self.install_test = not self.install_test
+                test_card.paint()
+            test_card = Card(self.body, self, self.t("halloy_test"), self.t("halloy_test_desc"), lambda: self.install_test,
+                             toggle_test, mark="check")
+            test_card.pack(fill="x", pady=5)
         Btn(self.body, self, "+  " + self.t("add_folder"), self.add_folder, kind="secondary").pack(anchor="w", pady=14)
 
     def halloy_offer_card(self):
@@ -1314,7 +1454,7 @@ class Wizard(tk.Tk):
             self.ar_text.delete("1.0", "end")
             self.ar_text.insert("1.0", self.default_autoreply())
         Btn(self.body, self, self.t("reset"), reset, kind="link").pack(anchor="w", pady=6)
-        if self.install_halloy or any(c.kind == "halloy" for c in self.selected_clients()):
+        if self.install_halloy or self.install_test or any(c.kind == "halloy" for c in self.selected_clients()):
             self.label(self.body, self.t("halloy_nick"), 12, True).pack(anchor="w", pady=(14, 0))
             self.label(self.body, self.t("halloy_nick_desc"), 10, color="muted").pack(anchor="w", pady=(0, 4))
             self.nick_entry_var = tk.StringVar(value=self.settings.get("nick", ""))
@@ -1351,6 +1491,38 @@ class Wizard(tk.Tk):
     # NO: Installasjonen av Halloy kan ta lang tid, så den kjører i en egen tråd mens vinduet venter.
     # EN: Installing Halloy can take long, so it runs in its own thread while the window keeps responding.
     def run_tasks(self):
+        if self.install_test and self.action == "install" and self.test_outcome is None:
+            self.say("…  " + self.t("halloy_test_installing"))
+            self.test_log.clear()
+            settings = dict(self.settings)
+
+            def work():
+                try:
+                    install_halloy_test(self.files, settings, self.test_log.append)
+                    self.test_outcome = (True, "")
+                except HalloyTestError as e:
+                    self.test_outcome = (False, self.t(e.key, **e.kw), e.key)
+                except Exception as e:
+                    self.test_outcome = (False, self.t("halloy_test_failed", e=e), "halloy_test_failed")
+            threading.Thread(target=work, daemon=True).start()
+            self.after(500, self.poll_test)
+            return
+        self.run_halloy()
+
+    def poll_test(self):
+        while self.test_log:
+            self.say("   " + self.test_log.pop(0))
+        if self.test_outcome is None:
+            self.after(500, self.poll_test)
+            return
+        if self.test_outcome[0]:
+            self.say("✓  " + self.t("halloy_test_installed"))
+        else:
+            self.say("✕  " + self.test_outcome[1])
+            self.test_failed = self.test_outcome[2] != "halloy_test_noaccess"
+        self.run_halloy()
+
+    def run_halloy(self):
         if self.install_halloy and self.action == "install" and not self.halloy_done:
             self.say("…  " + self.t("halloy_installing"))
             self.halloy_outcome = None
@@ -1387,7 +1559,7 @@ class Wizard(tk.Tk):
     def run_clients(self):
         uninstalling = self.action == "uninstall"
         chosen = self.selected_clients()
-        self.run_ok = not getattr(self, "halloy_failed", False)
+        self.run_ok = not getattr(self, "halloy_failed", False) and not self.test_failed
         for i, c in enumerate(chosen, 1):
             skip = False
             while c.kind == "mirc" and mirc_running():

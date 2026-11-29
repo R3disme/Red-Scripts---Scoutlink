@@ -230,6 +230,11 @@ def test_installer():
     check("halloy server keeps own server", tomllib.loads(withsrv)["servers"]["a"], {"server": "x"})
     check("halloy server merge twice is stable", setup.halloy_merge(withsrv, alias_text, spec), withsrv)
     check("halloy server strip restores config", tomllib.loads("\n".join(setup.halloy_strip(withsrv.splitlines()))), tomllib.loads(old))
+    sec = tomllib.loads(setup.halloy_add_scoutlink_section(withsrv, "da"))["scoutlink"]
+    check("halloy test section", sec, {"language": "da", "servers": ["scoutlink"]})
+    own = withsrv + '\n[scoutlink]\nlanguage = "sv"\n'
+    check("halloy test section kept if present", setup.halloy_add_scoutlink_section(own, "da"), own)
+    check("halloy test option is linux only", setup.halloy_test_available(), sys.platform.startswith("linux"))
     renick = setup.halloy_server_spec({"lang": "no"}, withsrv)
     check("halloy update keeps chosen nick", renick["nickname"], "OlaNordmann")
     mine = old + '\n[servers.sl]\nnickname = "me"\nserver = "CHAT.scoutlink.net"\n'

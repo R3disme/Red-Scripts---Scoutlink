@@ -356,6 +356,26 @@ alias -l sl.cl {
   return Job
   :8.da
   return Lejr
+  :9.da
+  return Dyr
+  :10.da
+  return Sang
+  :11.da
+  return Bål
+  :12.da
+  return Knob
+  :13.da
+  return Gruppe
+  :14.da
+  return Hobby
+  :15.da
+  return Film
+  :16.da
+  return Sport
+  :17.da
+  return Natur
+  :18.da
+  return Telt
   :1.no
   return Aktivitet
   :2.no
@@ -372,6 +392,26 @@ alias -l sl.cl {
   return Jobb
   :8.no
   return Leir
+  :9.no
+  return Dyr
+  :10.no
+  return Sang
+  :11.no
+  return Bål
+  :12.no
+  return Knute
+  :13.no
+  return Gruppe
+  :14.no
+  return Hobby
+  :15.no
+  return Film
+  :16.no
+  return Sport
+  :17.no
+  return Natur
+  :18.no
+  return Telt
   :1.sv
   return Aktivitet
   :2.sv
@@ -388,6 +428,26 @@ alias -l sl.cl {
   return Jobb
   :8.sv
   return Läger
+  :9.sv
+  return Djur
+  :10.sv
+  return Sång
+  :11.sv
+  return Eld
+  :12.sv
+  return Knop
+  :13.sv
+  return Kår
+  :14.sv
+  return Hobby
+  :15.sv
+  return Film
+  :16.sv
+  return Sport
+  :17.sv
+  return Natur
+  :18.sv
+  return Tält
   :1.en
   return Activity
   :2.en
@@ -400,6 +460,26 @@ alias -l sl.cl {
   return Games
   :6.en
   return Job
+  :7.en
+  return Animal
+  :8.en
+  return Song
+  :9.en
+  return Campfire
+  :10.en
+  return Knots
+  :11.en
+  return Group
+  :12.en
+  return Hobby
+  :13.en
+  return Film
+  :14.en
+  return Sport
+  :15.en
+  return Nature
+  :16.en
+  return Tent
   :error
   reseterror
   return
@@ -490,6 +570,36 @@ alias -l sl.go {
   return
   :c.8.da
   say $3 $+ , har du været på spejderlejr? Hvad er det bedste ved at være på lejr?
+  return
+  :c.9.da
+  say $3 $+ , hvad er dit yndlingsdyr?
+  return
+  :c.10.da
+  say $3 $+ , hvad er din yndlingssang at synge ved bålet?
+  return
+  :c.11.da
+  say $3 $+ , hvad kan du bedst lide at lave ved bålet?
+  return
+  :c.12.da
+  say $3 $+ , hvilket knob er du bedst til?
+  return
+  :c.13.da
+  say $3 $+ , hvad hedder din spejdergruppe, og hvor ligger den?
+  return
+  :c.14.da
+  say $3 $+ , hvad kan du allerbedst lide at lave i din fritid?
+  return
+  :c.15.da
+  say $3 $+ , hvilken film har du set for nylig, som du kan anbefale?
+  return
+  :c.16.da
+  say $3 $+ , dyrker du nogen sport ved siden af spejder?
+  return
+  :c.17.da
+  say $3 $+ , hvad er det flotteste sted, du har været i naturen?
+  return
+  :c.18.da
+  say $3 $+ , har du sovet i telt? Hvordan gik det? :)
   return
   :ow.x.da
   wod $3 $4-
@@ -587,6 +697,36 @@ alias -l sl.go {
   :c.8.no
   say $3 $+ , har du vært på speiderleir? Hva er det beste med å være på leir?
   return
+  :c.9.no
+  say $3 $+ , hva er ditt favorittdyr?
+  return
+  :c.10.no
+  say $3 $+ , hvilken sang liker du best å synge rundt bålet?
+  return
+  :c.11.no
+  say $3 $+ , hva liker du best å gjøre ved bålet?
+  return
+  :c.12.no
+  say $3 $+ , hvilken knute er du best på?
+  return
+  :c.13.no
+  say $3 $+ , hva heter speidergruppa di, og hvor holder dere til?
+  return
+  :c.14.no
+  say $3 $+ , hva liker du aller best å gjøre på fritida?
+  return
+  :c.15.no
+  say $3 $+ , hvilken film har du sett i det siste som du kan anbefale?
+  return
+  :c.16.no
+  say $3 $+ , driver du med noe sport ved siden av speideren?
+  return
+  :c.17.no
+  say $3 $+ , hva er det fineste stedet du har vært i naturen?
+  return
+  :c.18.no
+  say $3 $+ , har du sovet i telt? Hvordan gikk det? :)
+  return
   :ow.x.no
   won $3 $4-
   return
@@ -683,6 +823,36 @@ alias -l sl.go {
   :c.8.sv
   say $3 $+ , har du varit på scoutläger? Vad är det bästa med att vara på läger?
   return
+  :c.9.sv
+  say $3 $+ , vilket är ditt favoritdjur?
+  return
+  :c.10.sv
+  say $3 $+ , vilken sång tycker du bäst om att sjunga vid lägerelden?
+  return
+  :c.11.sv
+  say $3 $+ , vad tycker du är roligast att göra vid lägerelden?
+  return
+  :c.12.sv
+  say $3 $+ , vilken knop är du bäst på?
+  return
+  :c.13.sv
+  say $3 $+ , vad heter din scoutkår, och var håller ni till?
+  return
+  :c.14.sv
+  say $3 $+ , vad gör du helst på fritiden?
+  return
+  :c.15.sv
+  say $3 $+ , vilken film har du sett på sistone som du kan rekommendera?
+  return
+  :c.16.sv
+  say $3 $+ , håller du på med någon sport vid sidan av scouterna?
+  return
+  :c.17.sv
+  say $3 $+ , vilket är det finaste stället du har varit på i naturen?
+  return
+  :c.18.sv
+  say $3 $+ , har du sovit i tält? Hur gick det? :)
+  return
   :ow.x.sv
   wos $3 $4-
   return
@@ -772,6 +942,36 @@ alias -l sl.go {
   return
   :c.6.en
   say $3 $+ , what job do you want to do when you're older?
+  return
+  :c.7.en
+  say $3 $+ , what is your favourite animal?
+  return
+  :c.8.en
+  say $3 $+ , what is your favourite song to sing round the campfire?
+  return
+  :c.9.en
+  say $3 $+ , what do you like best to do at the campfire?
+  return
+  :c.10.en
+  say $3 $+ , which knot are you best at?
+  return
+  :c.11.en
+  say $3 $+ , what is your Scout group called, and where is it based?
+  return
+  :c.12.en
+  say $3 $+ , what do you like doing most in your free time?
+  return
+  :c.13.en
+  say $3 $+ , seen any good films lately that you can recommend?
+  return
+  :c.14.en
+  say $3 $+ , do you do any sport besides Scouting?
+  return
+  :c.15.en
+  say $3 $+ , what is the most beautiful place you have been in nature?
+  return
+  :c.16.en
+  say $3 $+ , have you slept in a tent? How did it go? :)
   return
   :ow.x.en
   woe $3 $4-
@@ -984,6 +1184,16 @@ menu nicklist {
   ..$sl.cl(6):sl.go c 6 $1
   ..$sl.cl(7):sl.go c 7 $1
   ..$sl.cl(8):sl.go c 8 $1
+  ..$sl.cl(9):sl.go c 9 $1
+  ..$sl.cl(10):sl.go c 10 $1
+  ..$sl.cl(11):sl.go c 11 $1
+  ..$sl.cl(12):sl.go c 12 $1
+  ..$sl.cl(13):sl.go c 13 $1
+  ..$sl.cl(14):sl.go c 14 $1
+  ..$sl.cl(15):sl.go c 15 $1
+  ..$sl.cl(16):sl.go c 16 $1
+  ..$sl.cl(17):sl.go c 17 $1
+  ..$sl.cl(18):sl.go c 18 $1
   .-
   .ChanServ
   ..Op:msg ChanServ OP $chan $1
@@ -1089,6 +1299,16 @@ menu nicklist {
   ....Spil:say $1 $+ , hvilken leg er din yndlingsleg til spejder?
   ....Job:say $1 $+ , hvad vil du arbejde med, når du bliver stor?
   ....Lejr:say $1 $+ , har du været på spejderlejr? Hvad er det bedste ved at være på lejr?
+  ....Dyr:say $1 $+ , hvad er dit yndlingsdyr?
+  ....Sang:say $1 $+ , hvad er din yndlingssang at synge ved bålet?
+  ....Bål:say $1 $+ , hvad kan du bedst lide at lave ved bålet?
+  ....Knob:say $1 $+ , hvilket knob er du bedst til?
+  ....Gruppe:say $1 $+ , hvad hedder din spejdergruppe, og hvor ligger den?
+  ....Hobby:say $1 $+ , hvad kan du allerbedst lide at lave i din fritid?
+  ....Film:say $1 $+ , hvilken film har du set for nylig, som du kan anbefale?
+  ....Sport:say $1 $+ , dyrker du nogen sport ved siden af spejder?
+  ....Natur:say $1 $+ , hvad er det flotteste sted, du har været i naturen?
+  ....Telt:say $1 $+ , har du sovet i telt? Hvordan gik det? :)
   ..Norsk
   ...Advar
   ....Banning:wswearn $1
@@ -1123,6 +1343,16 @@ menu nicklist {
   ....Lek:say $1 $+ , hvilken lek er din favorittlek i speideren?
   ....Jobb:say $1 $+ , hva har du lyst til å jobbe med når du blir stor?
   ....Leir:say $1 $+ , har du vært på speiderleir? Hva er det beste med å være på leir?
+  ....Dyr:say $1 $+ , hva er ditt favorittdyr?
+  ....Sang:say $1 $+ , hvilken sang liker du best å synge rundt bålet?
+  ....Bål:say $1 $+ , hva liker du best å gjøre ved bålet?
+  ....Knute:say $1 $+ , hvilken knute er du best på?
+  ....Gruppe:say $1 $+ , hva heter speidergruppa di, og hvor holder dere til?
+  ....Hobby:say $1 $+ , hva liker du aller best å gjøre på fritida?
+  ....Film:say $1 $+ , hvilken film har du sett i det siste som du kan anbefale?
+  ....Sport:say $1 $+ , driver du med noe sport ved siden av speideren?
+  ....Natur:say $1 $+ , hva er det fineste stedet du har vært i naturen?
+  ....Telt:say $1 $+ , har du sovet i telt? Hvordan gikk det? :)
   ..Svenska
   ...Varna
   ....Svordomar:wswears $1
@@ -1157,6 +1387,16 @@ menu nicklist {
   ....Spel:say $1 $+ , vilken lek är din favoritlek på scouterna?
   ....Jobb:say $1 $+ , vad vill du jobba med när du blir stor?
   ....Läger:say $1 $+ , har du varit på scoutläger? Vad är det bästa med att vara på läger?
+  ....Djur:say $1 $+ , vilket är ditt favoritdjur?
+  ....Sång:say $1 $+ , vilken sång tycker du bäst om att sjunga vid lägerelden?
+  ....Eld:say $1 $+ , vad tycker du är roligast att göra vid lägerelden?
+  ....Knop:say $1 $+ , vilken knop är du bäst på?
+  ....Kår:say $1 $+ , vad heter din scoutkår, och var håller ni till?
+  ....Hobby:say $1 $+ , vad gör du helst på fritiden?
+  ....Film:say $1 $+ , vilken film har du sett på sistone som du kan rekommendera?
+  ....Sport:say $1 $+ , håller du på med någon sport vid sidan av scouterna?
+  ....Natur:say $1 $+ , vilket är det finaste stället du har varit på i naturen?
+  ....Tält:say $1 $+ , har du sovit i tält? Hur gick det? :)
   ..English
   ...Warn
   ....Swearing:wsweare $1
@@ -1189,6 +1429,16 @@ menu nicklist {
   ....Badge:say $1 $+ , what is your favourite Scout badge?
   ....Games:say $1 $+ , what is your favourite game to play at Scouts?
   ....Job:say $1 $+ , what job do you want to do when you're older?
+  ....Animal:say $1 $+ , what is your favourite animal?
+  ....Song:say $1 $+ , what is your favourite song to sing round the campfire?
+  ....Campfire:say $1 $+ , what do you like best to do at the campfire?
+  ....Knots:say $1 $+ , which knot are you best at?
+  ....Group:say $1 $+ , what is your Scout group called, and where is it based?
+  ....Hobby:say $1 $+ , what do you like doing most in your free time?
+  ....Film:say $1 $+ , seen any good films lately that you can recommend?
+  ....Sport:say $1 $+ , do you do any sport besides Scouting?
+  ....Nature:say $1 $+ , what is the most beautiful place you have been in nature?
+  ....Tent:say $1 $+ , have you slept in a tent? How did it go? :)
   .$sl.t(settings)
   ..$sl.t(language)
   ...$style($iif($sl.lang == da,1,0)) Dansk:sl.set lang da

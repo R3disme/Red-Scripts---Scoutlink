@@ -88,6 +88,13 @@
   halloy_install_failed: "Fikk ikke installert Halloy: {e}"
   halloy_server_added: "ScoutLink-serveren er lagt til i Halloy ({chans}, kallenavn {nick})"
   halloy_server_kept: Halloy har allerede en ScoutLink-server, den er ikke endret
+  halloy_test: "Halloy (ScoutLink) – testversjon"
+  halloy_test_desc: "Privat testversjon av Halloy med ScoutLink-funksjoner. Bare Linux, og du trenger tilgang."
+  halloy_test_installing: "Installerer Halloy (ScoutLink) ... dette kan ta lang tid hvis den må bygges"
+  halloy_test_installed: "Halloy (ScoutLink) er installert"
+  halloy_test_noaccess: "Dette er en privat testversjon av Halloy. Hvis du vil ha tilgang for å prøve den, send R3d en melding enten på IRC (ScoutLink, nick R3d) eller Discord (akai_shi.)."
+  halloy_test_nocargo: "Cargo mangler. Installer Rust fra https://rustup.rs og start installasjonsprogrammet på nytt."
+  halloy_test_failed: "Fikk ikke installert Halloy (ScoutLink): {e}"
   show_guide: Vis guiden
   guide_title: Slik bruker du ScoutLink
   guide_pick: Hva vil du gjøre?
@@ -195,6 +202,13 @@ da:
   halloy_install_failed: "Kunne ikke installere Halloy: {e}"
   halloy_server_added: "ScoutLink-serveren er tilføjet i Halloy ({chans}, kaldenavn {nick})"
   halloy_server_kept: Halloy har allerede en ScoutLink-server, den er ikke ændret
+  halloy_test: "Halloy (ScoutLink) – testversion"
+  halloy_test_desc: "Privat testversion af Halloy med ScoutLink-funktioner. Kun Linux, og du skal have adgang."
+  halloy_test_installing: "Installerer Halloy (ScoutLink) ... det kan tage lang tid, hvis den skal bygges"
+  halloy_test_installed: "Halloy (ScoutLink) er installeret"
+  halloy_test_noaccess: "Dette er en privat testversion af Halloy. Hvis du vil have adgang til at prøve den, så send R3d en besked enten på IRC (ScoutLink, nick R3d) eller Discord (akai_shi.)."
+  halloy_test_nocargo: "Cargo mangler. Installer Rust fra https://rustup.rs og start installationsprogrammet igen."
+  halloy_test_failed: "Kunne ikke installere Halloy (ScoutLink): {e}"
   show_guide: Vis guiden
   guide_title: Sådan bruger du ScoutLink
   guide_pick: Hvad vil du gøre?
@@ -302,6 +316,13 @@ sv:
   halloy_install_failed: "Det gick inte att installera Halloy: {e}"
   halloy_server_added: "ScoutLink-servern har lagts till i Halloy ({chans}, smeknamn {nick})"
   halloy_server_kept: Halloy har redan en ScoutLink-server, den är inte ändrad
+  halloy_test: "Halloy (ScoutLink) – testversion"
+  halloy_test_desc: "Privat testversion av Halloy med ScoutLink-funktioner. Bara Linux, och du behöver ha åtkomst."
+  halloy_test_installing: "Installerar Halloy (ScoutLink) ... det kan ta lång tid om den måste byggas"
+  halloy_test_installed: "Halloy (ScoutLink) är installerat"
+  halloy_test_noaccess: "Det här är en privat testversion av Halloy. Om du vill ha åtkomst för att prova den, skicka ett meddelande till R3d antingen på IRC (ScoutLink, nick R3d) eller Discord (akai_shi.)."
+  halloy_test_nocargo: "Cargo saknas. Installera Rust från https://rustup.rs och starta installationsprogrammet igen."
+  halloy_test_failed: "Det gick inte att installera Halloy (ScoutLink): {e}"
   show_guide: Visa guiden
   guide_title: Så använder du ScoutLink
   guide_pick: Vad vill du göra?
@@ -409,6 +430,13 @@ en:
   halloy_install_failed: "Could not install Halloy: {e}"
   halloy_server_added: "The ScoutLink server was added to Halloy ({chans}, nickname {nick})"
   halloy_server_kept: Halloy already has a ScoutLink server, it was not changed
+  halloy_test: "Halloy (ScoutLink) test version"
+  halloy_test_desc: "Private test build of Halloy with ScoutLink features. Linux only, and you need access."
+  halloy_test_installing: "Installing Halloy (ScoutLink) ... this can take a long time if it has to be built"
+  halloy_test_installed: "Halloy (ScoutLink) is installed"
+  halloy_test_noaccess: "This is a private test version of Halloy. If you want access to try it, send R3d a message on either IRC (ScoutLink, nick R3d) or Discord (akai_shi.)."
+  halloy_test_nocargo: "Cargo is missing. Install Rust from https://rustup.rs and start the installer again."
+  halloy_test_failed: "Could not install Halloy (ScoutLink): {e}"
   show_guide: Show the guide
   guide_title: How to use ScoutLink
   guide_pick: What do you want to do?
