@@ -18,6 +18,7 @@ release:
     - tools
     - installer
     - docs/guide/images
+    - extras
 
 updates:
   check_every_hours: 24
@@ -27,6 +28,220 @@ installer:
   title: ScoutLink Scripts
   publisher: ScoutLink Scandinavia
   exe_name: ScoutLink-Setup
+# NO: Støttenivå for hver klient og hurtigguiden for installasjon (docs/install). {base} = nedlastingslenken til siste release.
+# SV: Stödnivå för varje klient och snabbguiden för installation (docs/install). {base} = nedladdningslänken till senaste releasen.
+# DA: Supportniveau for hver klient og hurtigguiden til installation (docs/install). {base} = downloadlinket til seneste release.
+# EN: Support level for each client and the quick install guide (docs/install). {base} = the download link of the latest release.
+support:
+  title:
+    "no": Støttenivå
+    da: Supportniveau
+    sv: Stödnivå
+    en: Support level
+  install_title:
+    "no": Rask installasjon
+    da: Hurtig installation
+    sv: Snabb installation
+    en: Quick install
+  install_intro:
+    "no": Finn klienten din, følg stegene, og høyreklikk på et nick (eller skriv /sl) når du er inne i en kanal.
+    da: Find din klient, følg trinnene, og højreklik på et nick (eller skriv /sl), når du er inde i en kanal.
+    sv: Hitta din klient, följ stegen och högerklicka på ett nick (eller skriv /sl) när du är inne i en kanal.
+    en: Find your client, follow the steps, and right-click a nick (or type /sl) once you are in a channel.
+  client_word:
+    "no": Klient
+    da: Klient
+    sv: Klient
+    en: Client
+  level_word:
+    "no": Nivå
+    da: Niveau
+    sv: Nivå
+    en: Level
+  runs_on_word:
+    "no": Kjører på
+    da: Kører på
+    sv: Körs på
+    en: Runs on
+  levels:
+    gold:
+      icon: "🥇"
+      label: { "no": Gull, da: Guld, sv: Guld, en: Gold }
+      text:
+        "no": Høyreklikkmeny, alle kommandoer, ban før kick, autosvar, og scriptet oppdaterer seg selv.
+        da: Højreklikmenu, alle kommandoer, ban før kick, autosvar, og scriptet opdaterer sig selv.
+        sv: Högerklicksmeny, alla kommandon, ban före kick, autosvar, och skriptet uppdaterar sig självt.
+        en: Right-click menu, every command, ban before kick, auto reply, and the script updates itself.
+    silver:
+      icon: "🥈"
+      label: { "no": Sølv, da: Sølv, sv: Silver, en: Silver }
+      text:
+        "no": Alle kommandoer, ban før kick, autosvar og oppdateringer, men ingen høyreklikkmeny.
+        da: Alle kommandoer, ban før kick, autosvar og opdateringer, men ingen højreklikmenu.
+        sv: Alla kommandon, ban före kick, autosvar och uppdateringar, men ingen högerklicksmeny.
+        en: Every command, ban before kick, auto reply and updates, but no right-click menu.
+    bronze:
+      icon: "🥉"
+      label: { "no": Bronse, da: Bronze, sv: Brons, en: Bronze }
+      text:
+        "no": Advar, kick, feil kanal, Start en prat og ChanServ som korte kommandoer. Ingen ban og ingen autosvar, og du oppdaterer selv.
+        da: Advar, kick, forkert kanal, Start en snak og ChanServ som korte kommandoer. Ingen ban og intet autosvar, og du opdaterer selv.
+        sv: Varna, kick, fel kanal, Starta ett samtal och ChanServ som korta kommandon. Ingen ban och inget autosvar, och du uppdaterar själv.
+        en: Warn, kick, wrong channel, Start a chat and ChanServ as short commands. No ban and no auto reply, and you update it yourself.
+  clients:
+    - name: mIRC
+      level: gold
+      runs_on: Windows
+      image: docs/guide/images/10-mirc-line.png
+      steps:
+        "no":
+          - "Kopier linjen i [dist/mirc-install.txt](../../dist/mirc-install.txt) (den står også på nedlastingssiden)."
+          - "Lim den inn i mIRC og trykk Enter. Vent til det står **ScoutLink OK**."
+          - "Velg språk under ScoutLink, Innstillinger. Du trenger mIRC 7.56 eller nyere."
+        da:
+          - "Kopier linjen i [dist/mirc-install.txt](../../dist/mirc-install.txt) (den står også på downloadsiden)."
+          - "Indsæt den i mIRC og tryk Enter. Vent til der står **ScoutLink OK**."
+          - "Vælg sprog under ScoutLink, Indstillinger. Du skal bruge mIRC 7.56 eller nyere."
+        sv:
+          - "Kopiera raden i [dist/mirc-install.txt](../../dist/mirc-install.txt) (den finns också på nedladdningssidan)."
+          - "Klistra in den i mIRC och tryck Enter. Vänta tills det står **ScoutLink OK**."
+          - "Välj språk under ScoutLink, Inställningar. Du behöver mIRC 7.56 eller nyare."
+        en:
+          - "Copy the line in [dist/mirc-install.txt](../../dist/mirc-install.txt) (it is also on the download page)."
+          - "Paste it into mIRC and press Enter. Wait until it says **ScoutLink OK**."
+          - "Pick your language under ScoutLink, Settings. You need mIRC 7.56 or newer."
+    - name: ZoiteChat / HexChat
+      level: gold
+      runs_on: Windows, Linux
+      placeholder:
+        "no": "Skjermbilde fra ZoiteChat kommer."
+        da: "Skærmbillede fra ZoiteChat kommer."
+        sv: "Skärmbild från ZoiteChat kommer."
+        en: "ZoiteChat screenshot coming."
+      steps:
+        "no":
+          - "Last ned [ScoutLink-Setup-Windows.exe]({base}/ScoutLink-Setup-Windows.exe) eller [ScoutLink-Setup-Linux]({base}/ScoutLink-Setup-Linux) og kjør det."
+          - "Kryss av for klienten din og trykk Installer. Programmet sjekker at Python-tillegget er på plass."
+          - "Uten programmet: legg [scoutlink.py]({base}/scoutlink.py) i `addons`-mappen og start klienten på nytt."
+        da:
+          - "Hent [ScoutLink-Setup-Windows.exe]({base}/ScoutLink-Setup-Windows.exe) eller [ScoutLink-Setup-Linux]({base}/ScoutLink-Setup-Linux) og kør det."
+          - "Sæt kryds ved din klient og tryk Installer. Programmet tjekker at Python-tilføjelsen er på plads."
+          - "Uden programmet: læg [scoutlink.py]({base}/scoutlink.py) i mappen `addons` og genstart klienten."
+        sv:
+          - "Ladda ner [ScoutLink-Setup-Windows.exe]({base}/ScoutLink-Setup-Windows.exe) eller [ScoutLink-Setup-Linux]({base}/ScoutLink-Setup-Linux) och kör det."
+          - "Kryssa i din klient och tryck Installera. Programmet kontrollerar att Python-tillägget finns."
+          - "Utan programmet: lägg [scoutlink.py]({base}/scoutlink.py) i mappen `addons` och starta om klienten."
+        en:
+          - "Download [ScoutLink-Setup-Windows.exe]({base}/ScoutLink-Setup-Windows.exe) or [ScoutLink-Setup-Linux]({base}/ScoutLink-Setup-Linux) and run it."
+          - "Tick your client and press Install. The program checks that the Python plugin is there."
+          - "Without the program: put [scoutlink.py]({base}/scoutlink.py) in the `addons` folder and restart the client."
+    - name: HexDroid
+      level: silver
+      runs_on: Android
+      note:
+        "no": Knappepanel i stedet for høyreklikk. Gir beskjed når en ny versjon er ute.
+        da: Knappanel i stedet for højreklik. Siger til, når en ny version er ude.
+        sv: Knappanel i stället för högerklick. Säger till när en ny version finns.
+        en: Button panel instead of right-click. Tells you when a new version is out.
+      placeholder:
+        "no": "Skjermbilde fra HexDroid kommer."
+        da: "Skærmbillede fra HexDroid kommer."
+        sv: "Skärmbild från HexDroid kommer."
+        en: "HexDroid screenshot coming."
+      steps:
+        "no":
+          - "Last ned [scoutlink.hex]({base}/scoutlink.hex) på telefonen."
+          - "I HexDroid: menyen, **Scripts**, **Import file**, og velg scoutlink.hex."
+          - "Skriv `/sl nick` i en kanal for å åpne panelet med knapper."
+        da:
+          - "Hent [scoutlink.hex]({base}/scoutlink.hex) på telefonen."
+          - "I HexDroid: menuen, **Scripts**, **Import file**, og vælg scoutlink.hex."
+          - "Skriv `/sl nick` i en kanal for at åbne panelet med knapper."
+        sv:
+          - "Ladda ner [scoutlink.hex]({base}/scoutlink.hex) på telefonen."
+          - "I HexDroid: menyn, **Scripts**, **Import file**, och välj scoutlink.hex."
+          - "Skriv `/sl nick` i en kanal för att öppna panelen med knappar."
+        en:
+          - "Download [scoutlink.hex]({base}/scoutlink.hex) on your phone."
+          - "In HexDroid: the menu, **Scripts**, **Import file**, and choose scoutlink.hex."
+          - "Type `/sl nick` in a channel to open the panel with buttons."
+    - name: WeeChat
+      level: silver
+      runs_on: Linux, macOS
+      placeholder:
+        "no": "Skjermbilde fra WeeChat kommer."
+        da: "Skærmbillede fra WeeChat kommer."
+        sv: "Skärmbild från WeeChat kommer."
+        en: "WeeChat screenshot coming."
+      steps:
+        "no":
+          - "Kjør ScoutLink-Setup-Linux, eller last ned [scoutlink-weechat.py]({base}/scoutlink-weechat.py) og lagre den som `~/.local/share/weechat/python/scoutlink.py`."
+          - "Lag en lenke i `python/autoload`, så starter den av seg selv: `ln -s ../scoutlink.py ~/.local/share/weechat/python/autoload/`"
+          - "Skriv `/python load scoutlink.py`, og så `/sl lang no`."
+        da:
+          - "Kør ScoutLink-Setup-Linux, eller hent [scoutlink-weechat.py]({base}/scoutlink-weechat.py) og gem den som `~/.local/share/weechat/python/scoutlink.py`."
+          - "Lav et link i `python/autoload`, så starter den af sig selv: `ln -s ../scoutlink.py ~/.local/share/weechat/python/autoload/`"
+          - "Skriv `/python load scoutlink.py`, og så `/sl lang da`."
+        sv:
+          - "Kör ScoutLink-Setup-Linux, eller ladda ner [scoutlink-weechat.py]({base}/scoutlink-weechat.py) och spara den som `~/.local/share/weechat/python/scoutlink.py`."
+          - "Gör en länk i `python/autoload`, så startar den av sig själv: `ln -s ../scoutlink.py ~/.local/share/weechat/python/autoload/`"
+          - "Skriv `/python load scoutlink.py`, och sedan `/sl lang sv`."
+        en:
+          - "Run ScoutLink-Setup-Linux, or download [scoutlink-weechat.py]({base}/scoutlink-weechat.py) and save it as `~/.local/share/weechat/python/scoutlink.py`."
+          - "Make a link in `python/autoload` so it starts by itself: `ln -s ../scoutlink.py ~/.local/share/weechat/python/autoload/`"
+          - "Type `/python load scoutlink.py`, then `/sl lang en`."
+    - name: irssi
+      level: silver
+      runs_on: Linux, macOS
+      placeholder:
+        "no": "Skjermbilde fra irssi kommer."
+        da: "Skærmbillede fra irssi kommer."
+        sv: "Skärmbild från irssi kommer."
+        en: "irssi screenshot coming."
+      steps:
+        "no":
+          - "Kjør ScoutLink-Setup-Linux, eller last ned [scoutlink.pl]({base}/scoutlink.pl) til `~/.irssi/scripts/`."
+          - "Lag en lenke i `autorun`, så starter den av seg selv: `ln -s ../scoutlink.pl ~/.irssi/scripts/autorun/`"
+          - "Skriv `/script load scoutlink`, og så `/sl lang no`."
+        da:
+          - "Kør ScoutLink-Setup-Linux, eller hent [scoutlink.pl]({base}/scoutlink.pl) til `~/.irssi/scripts/`."
+          - "Lav et link i `autorun`, så starter den af sig selv: `ln -s ../scoutlink.pl ~/.irssi/scripts/autorun/`"
+          - "Skriv `/script load scoutlink`, og så `/sl lang da`."
+        sv:
+          - "Kör ScoutLink-Setup-Linux, eller ladda ner [scoutlink.pl]({base}/scoutlink.pl) till `~/.irssi/scripts/`."
+          - "Gör en länk i `autorun`, så startar den av sig själv: `ln -s ../scoutlink.pl ~/.irssi/scripts/autorun/`"
+          - "Skriv `/script load scoutlink`, och sedan `/sl lang sv`."
+        en:
+          - "Run ScoutLink-Setup-Linux, or download [scoutlink.pl]({base}/scoutlink.pl) to `~/.irssi/scripts/`."
+          - "Make a link in `autorun` so it starts by itself: `ln -s ../scoutlink.pl ~/.irssi/scripts/autorun/`"
+          - "Type `/script load scoutlink`, then `/sl lang en`."
+    - name: Halloy
+      level: bronze
+      runs_on: Windows, Linux, macOS
+      image: docs/guide/images/11-halloy.png
+      note:
+        "no": Kommer med ScoutLink-temaet (lyst og mørkt).
+        da: Kommer med ScoutLink-temaet (lyst og mørkt).
+        sv: Kommer med ScoutLink-temat (ljust och mörkt).
+        en: Comes with the ScoutLink theme (light and dark).
+      steps:
+        "no":
+          - "Kjør installasjonsprogrammet, eller lim innholdet i [scoutlink-halloy.toml]({base}/scoutlink-halloy.toml) inn i Halloys `config.toml`."
+          - "Vil du ha ScoutLink-fargene: legg [scoutlink-dark.toml]({base}/scoutlink-dark.toml) og [scoutlink-light.toml]({base}/scoutlink-light.toml) i `themes`, og skriv `theme = { light = \"scoutlink-light\", dark = \"scoutlink-dark\" }` øverst i `config.toml`."
+          - "Bruk de korte kommandoene, for eksempel `/wcapsn Ola` eller `/kspame Ola`. Ban gjør du i mIRC, ZoiteChat/HexChat, WeeChat eller irssi."
+        da:
+          - "Kør installationsprogrammet, eller indsæt indholdet af [scoutlink-halloy.toml]({base}/scoutlink-halloy.toml) i Halloys `config.toml`."
+          - "Vil du have ScoutLink-farverne: læg [scoutlink-dark.toml]({base}/scoutlink-dark.toml) og [scoutlink-light.toml]({base}/scoutlink-light.toml) i `themes`, og skriv `theme = { light = \"scoutlink-light\", dark = \"scoutlink-dark\" }` øverst i `config.toml`."
+          - "Brug de korte kommandoer, for eksempel `/wcapsd Ola` eller `/kspame Ola`. Ban laver du i mIRC, ZoiteChat/HexChat, WeeChat eller irssi."
+        sv:
+          - "Kör installationsprogrammet, eller klistra in innehållet i [scoutlink-halloy.toml]({base}/scoutlink-halloy.toml) i Halloys `config.toml`."
+          - "Vill du ha ScoutLink-färgerna: lägg [scoutlink-dark.toml]({base}/scoutlink-dark.toml) och [scoutlink-light.toml]({base}/scoutlink-light.toml) i `themes`, och skriv `theme = { light = \"scoutlink-light\", dark = \"scoutlink-dark\" }` överst i `config.toml`."
+          - "Använd de korta kommandona, till exempel `/wcapss Ola` eller `/kspame Ola`. Ban gör du i mIRC, ZoiteChat/HexChat, WeeChat eller irssi."
+        en:
+          - "Run the installer, or paste the contents of [scoutlink-halloy.toml]({base}/scoutlink-halloy.toml) into Halloy's `config.toml`."
+          - "For the ScoutLink colours: put [scoutlink-dark.toml]({base}/scoutlink-dark.toml) and [scoutlink-light.toml]({base}/scoutlink-light.toml) in `themes`, and add `theme = { light = \"scoutlink-light\", dark = \"scoutlink-dark\" }` at the top of `config.toml`."
+          - "Use the short commands, for example `/wcapse Ola` or `/kspame Ola`. Bans are done in mIRC, ZoiteChat/HexChat, WeeChat or irssi."
+
 
 # NO: Funksjonslisten øverst i guiden på hvert språk
 # SV: Funktionslistan överst i guiden på varje språk
@@ -242,7 +457,11 @@ guide:
         - "Action: w = warn, k = kick, kb = ban, kbh = ban whole address."
         - "Language: d = Danish, n = Norwegian, s = Swedish, e = English. Own reason: /koe Ola text."
   - id: settings
-    image: docs/guide/images/07-settings.png
+    image:
+      "no": docs/guide/images/07-settings-no.png
+      da: docs/guide/images/07-settings-da.png
+      sv: docs/guide/images/07-settings-sv.png
+      en: docs/guide/images/07-settings-en.png
     title:
       "no": Bytte språk, IRCop og autosvar
       da: Skifte sprog, IRCop og autosvar
@@ -290,7 +509,11 @@ guide:
         - "When a new version is out you are asked to update. Press Yes."
         - "Want to check right now? Type /sl update."
   - id: phone
-    image: docs/guide/images/09-phone.png
+    placeholder:
+      "no": "Skjermbilde fra HexDroid kommer."
+      da: "Skærmbillede fra HexDroid kommer."
+      sv: "Skärmbild från HexDroid kommer."
+      en: "HexDroid screenshot coming."
     title:
       "no": Bruke ScoutLink på mobilen
       da: Bruge ScoutLink på mobilen

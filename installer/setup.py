@@ -20,6 +20,13 @@ from tkinter import filedialog, messagebox
 
 MRC = "scoutlink.mrc"
 PY = "scoutlink.py"
+WEE = "scoutlink-weechat.py"
+PL = "scoutlink.pl"
+HAL = "scoutlink-halloy.toml"
+HAL_THEMES = ("scoutlink-dark.toml", "scoutlink-light.toml")
+HAL_BEGIN = "# >>> ScoutLink"
+HAL_END = "# <<< ScoutLink"
+NEW_FILES = (WEE, PL, HAL) + HAL_THEMES
 RFILE = "scripts\\scoutlink.mrc"
 MIN_MIRC = (7, 56)
 
@@ -33,7 +40,8 @@ def resource_dir():
 def resource(name):
     base = resource_dir()
     for c in (base / name, base / "installer" / "assets" / name, base / "dist" / name, base / "dist" / "mirc" / name, base / "dist" / "hexchat" / name,
-              base / "docs" / "guide" / "images" / name):
+              base / "dist" / "weechat" / name, base / "dist" / "irssi" / name, base / "dist" / "halloy" / name,
+              base / "dist" / "halloy" / "themes" / name, base / "docs" / "guide" / "images" / name):
         if c.exists():
             return c
     raise FileNotFoundError(name)
@@ -160,6 +168,12 @@ class Client:
     def script_file(self):
         if self.kind == "mirc":
             return self.path / "scripts" / MRC
+        if self.kind == "weechat":
+            return self.path / "python" / "scoutlink.py"
+        if self.kind == "irssi":
+            return self.path / "scripts" / PL
+        if self.kind == "halloy":
+            return self.path / "config.toml"
         return self.path / "addons" / PY
 
     def installed_version(self):
@@ -167,10 +181,16 @@ class Client:
         if not f.exists():
             return None
         text = f.read_text(encoding="utf-8", errors="replace")
-        m = re.search(r"alias -l sl\.ver return (\S+)", text) or re.search(r"__module_version__ = ['\"]([^'\"]+)", text)
+        if self.kind == "halloy":
+            m = re.search(r"^{} (\S+)".format(re.escape(HAL_BEGIN)), text, re.M)
+            return m.group(1) if m else None
+        m = (re.search(r"alias -l sl\.ver return (\S+)", text) or re.search(r"__module_version__ = ['\"]([^'\"]+)", text)
+             or re.search(r"^VERSION = ['\"]([^'\"]+)", text, re.M) or re.search(r"our \$VERSION = '([^']+)'", text))
         return m.group(1) if m else "?"
 
     def settings(self):
+        if self.kind in ("weechat", "irssi", "halloy"):
+            return {}
         if self.kind == "mirc":
             sections, _ = read_ini(self.path / "scripts" / "scoutlink.ini")
             s = sections.get("settings", {})
@@ -191,6 +211,7 @@ def candidate_dirs():
         out.append(("mirc", "mIRC", appdata / "mIRC", "mirc"))
         out.append(("hexchat", "ZoiteChat", appdata / "ZoiteChat", "zoitechat"))
         out.append(("hexchat", "HexChat", appdata / "HexChat", "hexchat"))
+        out.append(("halloy", "Halloy", appdata / "halloy", "halloy"))
     else:
         cfg = Path(os.environ.get("XDG_CONFIG_HOME", home / ".config"))
         out.append(("hexchat", "ZoiteChat", cfg / "zoitechat", "zoitechat"))
@@ -198,6 +219,13 @@ def candidate_dirs():
         out.append(("hexchat", "HexChat (Flatpak)", home / ".var" / "app" / "io.github.Hexchat" / "config" / "hexchat", "flatpak"))
         wine = Path(os.environ.get("WINEPREFIX", home / ".wine"))
         out.append(("mirc", "mIRC (Wine)", wine / "drive_c" / "users" / getpass.getuser() / "AppData" / "Roaming" / "mIRC", "wine"))
+        data = Path(os.environ.get("XDG_DATA_HOME", home / ".local" / "share"))
+        out.append(("weechat", "WeeChat", data / "weechat", "weechat"))
+        out.append(("weechat", "WeeChat (~/.weechat)", home / ".weechat", "weechat"))
+        out.append(("irssi", "irssi", home / ".irssi", "irssi"))
+        out.append(("halloy", "Halloy", cfg / "halloy", "halloy"))
+        out.append(("halloy", "Halloy (Flatpak)", home / ".var" / "app" / "org.squidowl.halloy" / "config" / "halloy", "flatpak"))
+        out.append(("halloy", "Halloy (macOS)", home / "Library" / "Application Support" / "halloy", "halloy"))
     return out
 
 
@@ -206,7 +234,7 @@ def detect_clients():
     for kind, label, path, flavor in candidate_dirs():
         if kind == "mirc" and (path / "mirc.ini").exists():
             found.append(Client(kind, label, path, flavor))
-        elif kind == "hexchat" and path.is_dir():
+        elif kind in ("hexchat", "weechat", "irssi", "halloy") and path.is_dir():
             found.append(Client(kind, label, path, flavor))
     return found
 
@@ -218,6 +246,12 @@ def client_from_folder(path):
     if any((path / n).exists() for n in ("hexchat.conf", "zoitechat.conf", "addons")):
         flavor = "zoitechat" if (path / "zoitechat.conf").exists() else "hexchat"
         return Client("hexchat", "{} ({})".format("ZoiteChat" if flavor == "zoitechat" else "HexChat", path.name), path, flavor)
+    if (path / "weechat.conf").exists() or (path / "python" / "autoload").is_dir():
+        return Client("weechat", "WeeChat ({})".format(path.name), path)
+    if (path / "config").exists() and "irssi" in path.name.lower():
+        return Client("irssi", "irssi ({})".format(path.name), path)
+    if (path / "config.toml").exists() or (path / "themes").is_dir():
+        return Client("halloy", "Halloy ({})".format(path.name), path)
     return None
 
 
@@ -322,6 +356,8 @@ def mirc_exe():
 
 def check_client(client):
     results = []
+    if client.kind in ("weechat", "irssi", "halloy"):
+        return results
     if client.kind == "mirc":
         entry = find_program("mIRC")
         ver = entry.get("DisplayVersion") if entry else None
@@ -383,6 +419,13 @@ def check_client(client):
 
 
 def start_command(client):
+    if client.kind == "halloy":
+        if client.flavor == "flatpak":
+            return ["flatpak", "run", "org.squidowl.halloy"] if shutil.which("flatpak") else None
+        exe = shutil.which("halloy")
+        return [exe] if exe else None
+    if client.kind in ("weechat", "irssi"):
+        return None
     if client.kind == "mirc":
         exe = mirc_exe()
         if not exe:
@@ -465,8 +508,89 @@ def unregister_rfile(ini):
     write_ini_lines(ini, lines, nl, bom)
 
 
+def link_or_copy(target, link):
+    link.parent.mkdir(parents=True, exist_ok=True)
+    if link.is_symlink() or link.exists():
+        link.unlink()
+    try:
+        link.symlink_to(os.path.relpath(target, link.parent))
+    except OSError:
+        shutil.copyfile(target, link)
+
+
+# NO: Halloy har ingen skript. Aliasene legges i config.toml mellom to merkelinjer, så de kan oppdateres og fjernes.
+#     Aliaser du allerede har med samme navn, beholdes.
+# EN: Halloy has no scripting. The aliases go into config.toml between two marker lines, so they can be updated
+#     and removed. Aliases you already have with the same name are kept.
+def halloy_strip(lines):
+    out, skip = [], False
+    for line in lines:
+        if line.strip().startswith(HAL_BEGIN):
+            skip = True
+            continue
+        if skip:
+            if line.strip() == HAL_END:
+                skip = False
+            continue
+        out.append(line)
+    return out
+
+
+def halloy_merge(config_text, alias_text):
+    import tomllib
+    lines = halloy_strip(config_text.splitlines())
+    try:
+        mine = tomllib.loads("\n".join(lines)).get("buffer", {}).get("commands", {}).get("aliases", {})
+    except tomllib.TOMLDecodeError as e:
+        raise ValueError("config.toml: {}".format(e))
+    block, inside = [], False
+    for line in alias_text.splitlines():
+        if line.startswith(HAL_BEGIN):
+            inside = True
+        if inside:
+            name = line.split("=", 1)[0].strip()
+            if "=" not in line or name not in mine:
+                block.append(line)
+        if line.strip() == HAL_END:
+            break
+    head = next((i for i, l in enumerate(lines) if l.strip() == "[buffer.commands.aliases]"), None)
+    if head is None:
+        while lines and not lines[-1].strip():
+            lines.pop()
+        lines += ["", "[buffer.commands.aliases]"]
+        head = len(lines) - 1
+    lines[head + 1:head + 1] = block
+    text = "\n".join(lines) + "\n"
+    tomllib.loads(text)
+    return text
+
+
 def install(client, files, settings):
     custom = settings.get("autoreply_lines") or []
+    if client.kind == "weechat":
+        target = client.path / "python" / "scoutlink.py"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(files[WEE])
+        link_or_copy(target, client.path / "python" / "autoload" / "scoutlink.py")
+        return
+    if client.kind == "irssi":
+        target = client.path / "scripts" / PL
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(files[PL])
+        link_or_copy(target, client.path / "scripts" / "autorun" / PL)
+        return
+    if client.kind == "halloy":
+        cfg = client.path / "config.toml"
+        old = cfg.read_text(encoding="utf-8") if cfg.exists() else ""
+        new = halloy_merge(old, files[HAL].decode("utf-8"))
+        if old and not (client.path / "config.toml.bak-scoutlink").exists():
+            (client.path / "config.toml.bak-scoutlink").write_text(old, encoding="utf-8")
+        client.path.mkdir(parents=True, exist_ok=True)
+        cfg.write_text(new, encoding="utf-8")
+        (client.path / "themes").mkdir(exist_ok=True)
+        for t in HAL_THEMES:
+            (client.path / "themes" / t).write_bytes(files[t])
+        return
     if client.kind == "mirc":
         scripts = client.path / "scripts"
         scripts.mkdir(parents=True, exist_ok=True)
@@ -505,6 +629,23 @@ def install(client, files, settings):
 
 
 def uninstall(client):
+    if client.kind in ("weechat", "irssi"):
+        sub = "python" if client.kind == "weechat" else "scripts"
+        auto = "autoload" if client.kind == "weechat" else "autorun"
+        name = "scoutlink.py" if client.kind == "weechat" else PL
+        for f in (client.path / sub / auto / name, client.path / sub / name):
+            if f.is_symlink() or f.exists():
+                f.unlink()
+        return
+    if client.kind == "halloy":
+        cfg = client.path / "config.toml"
+        if cfg.exists():
+            cfg.write_text("\n".join(halloy_strip(cfg.read_text(encoding="utf-8").splitlines())) + "\n", encoding="utf-8")
+        for t in HAL_THEMES:
+            f = client.path / "themes" / t
+            if f.exists():
+                f.unlink()
+        return
     if client.kind == "mirc":
         for f in (client.path / "scripts" / MRC, client.path / "scripts" / "scoutlink.ini"):
             if f.exists():
@@ -635,7 +776,7 @@ class Wizard(tk.Tk):
         self.title("{} {}".format(CONFIG["title"], CONFIG["version"]))
         self.geometry("1080x760")
         self.minsize(960, 660)
-        self.files = {MRC: resource(MRC).read_bytes(), PY: resource(PY).read_bytes()}
+        self.files = {n: resource(n).read_bytes() for n in (MRC, PY) + NEW_FILES}
         self.files_version = CONFIG["version"]
         self.clients = detect_clients()
         self.chosen = {str(c.path): True for c in self.clients}
@@ -866,7 +1007,15 @@ class Wizard(tk.Tk):
 
     def use_latest(self):
         try:
-            self.files = {MRC: fetch(CONFIG["base_url"] + "/" + MRC), PY: fetch(CONFIG["base_url"] + "/" + PY)}
+            files = {MRC: fetch(CONFIG["base_url"] + "/" + MRC), PY: fetch(CONFIG["base_url"] + "/" + PY)}
+            for n in NEW_FILES:
+                try:
+                    files[n] = fetch(CONFIG["base_url"] + "/" + n)
+                except Exception:
+                    # NO: Eldre releaser har ikke disse filene. Da brukes de som følger med installasjonsprogrammet.
+                    # EN: Older releases do not have these files. Then the ones bundled with the installer are used.
+                    files[n] = self.files[n]
+            self.files = files
             self.files_version = self.latest
             self.render()
         except Exception as e:
@@ -1153,7 +1302,19 @@ class Wizard(tk.Tk):
             steps.columnconfigure(i - 1, weight=1, uniform="s")
             tk.Label(box, text=str(i), font=self.font(12, True), bg=p["badge"], fg=p["badge_text"], width=2).pack(side="left", anchor="n")
             self.label(box, s, 10, wrap=int(760 / max(1, count)) - 90, bg=p["surface"]).pack(side="left", padx=8, anchor="n")
-        img = self.scaled_image(task["image"], 760)
+        img = task["image"]
+        if not img:
+            text = (task.get("placeholder") or {}).get(self.lang, "")
+            tk.Label(self.body, text=text, font=self.font(11), bg=p["surface"], fg=p["muted"], width=70, height=8,
+                     highlightthickness=1, highlightbackground=p["border"]).pack(anchor="w")
+            self.back_btn.set_enabled(True)
+            self.back_btn.command = lambda: self.open_task(None)
+            return
+        if isinstance(img, dict):
+            # NO: Bildet viser menyen på språket scriptet bruker, ellers språket i installasjonsprogrammet.
+            # EN: The picture shows the menu in the script's language, otherwise the installer's language.
+            img = img.get(self.settings["lang"]) or img.get(self.lang) or next(iter(img.values()))
+        img = self.scaled_image(img, 760)
         if img:
             tk.Label(self.body, image=img, bg=p["bg"]).pack(anchor="w")
         self.back_btn.set_enabled(True)

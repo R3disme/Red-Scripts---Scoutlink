@@ -12,7 +12,10 @@ def main():
     inst = yaml.safe_load((ROOT / "installer.yml").read_text(encoding="utf-8"))
     name = "{}-{}".format(inst["installer"]["exe_name"], "Windows" if os.name == "nt" else "Linux")
     subprocess.run([sys.executable, str(ROOT / "tools" / "build.py")], check=True)
-    data = [ROOT / "dist" / "installer-config.json", ROOT / "dist" / "mirc" / "scoutlink.mrc", ROOT / "dist" / "hexchat" / "scoutlink.py"]
+    data = [ROOT / "dist" / "installer-config.json", ROOT / "dist" / "mirc" / "scoutlink.mrc", ROOT / "dist" / "hexchat" / "scoutlink.py",
+            ROOT / "dist" / "weechat" / "scoutlink-weechat.py", ROOT / "dist" / "irssi" / "scoutlink.pl",
+            ROOT / "dist" / "halloy" / "scoutlink-halloy.toml"]
+    data += sorted((ROOT / "dist" / "halloy" / "themes").glob("*.toml"))
     data += sorted((ROOT / "docs" / "guide" / "images").glob("*.png"))
     data += sorted((ROOT / "installer" / "assets").glob("*.png"))
     args = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onefile", "--windowed", "--name", name,

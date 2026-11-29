@@ -104,6 +104,60 @@ menu:
     "on": "on"
     "off": "off"
 
+# NO: Beskjeder scriptet skriver til deg (ikke til kanalen). {new} = ny versjon, {old} = versjonen du har.
+# SV: Meddelanden som skriptet skriver till dig (inte till kanalen). {new} = ny version, {old} = versionen du har.
+# DA: Beskeder som scriptet skriver til dig (ikke til kanalen). {new} = ny version, {old} = den version du har.
+# EN: Messages the script prints for you (not to the channel). {new} = new version, {old} = the version you have.
+messages:
+  da:
+    loaded_cmd: "er klar - skriv /sl for hjælp"
+    loaded: "er klar - højreklik på et nick, eller skriv /sl"
+    help: "højreklik på et nick, eller skriv:"
+    reasons: "grunde"
+    langs: "sprog"
+    update_ready: "{new} er klar (du har {old}). Skriv /sl update for at opdatere."
+    updated: "opdateret til {new}, indlæser igen"
+    update_broken: "opdateringen mislykkedes"
+    ircop_off: "IRCop-menuen er slået fra (/sl ircop)"
+    retry: "prøv igen om et sekund"
+    old_mirc: "mIRC 7.56 eller nyere skal bruges til opdateringer"
+  "no":
+    loaded_cmd: "er klar - skriv /sl for hjelp"
+    loaded: "er klar - høyreklikk på et nick, eller skriv /sl"
+    help: "høyreklikk på et nick, eller skriv:"
+    reasons: "årsaker"
+    langs: "språk"
+    update_ready: "{new} er klar (du har {old}). Skriv /sl update for å oppdatere."
+    updated: "oppdatert til {new}, laster inn på nytt"
+    update_broken: "oppdateringen feilet"
+    ircop_off: "IRCop-menyen er av (/sl ircop)"
+    retry: "prøv igjen om et sekund"
+    old_mirc: "mIRC 7.56 eller nyere trengs for oppdateringer"
+  sv:
+    loaded_cmd: "är redo - skriv /sl för hjälp"
+    loaded: "är redo - högerklicka på ett nick, eller skriv /sl"
+    help: "högerklicka på ett nick, eller skriv:"
+    reasons: "anledningar"
+    langs: "språk"
+    update_ready: "{new} finns (du har {old}). Skriv /sl update för att uppdatera."
+    updated: "uppdaterad till {new}, laddar om"
+    update_broken: "uppdateringen misslyckades"
+    ircop_off: "IRCop-menyn är avstängd (/sl ircop)"
+    retry: "försök igen om en sekund"
+    old_mirc: "mIRC 7.56 eller nyare behövs för uppdateringar"
+  en:
+    loaded_cmd: "is ready - type /sl for help"
+    loaded: "is ready - right-click a nick, or type /sl"
+    help: "right-click a nick, or type:"
+    reasons: "reasons"
+    langs: "languages"
+    update_ready: "{new} is out (you have {old}). Type /sl update to update."
+    updated: "updated to {new}, reloading"
+    update_broken: "the update failed"
+    ircop_off: "the IRCop menu is off (/sl ircop)"
+    retry: "try again in a second"
+    old_mirc: "mIRC 7.56 or newer is needed for updates"
+
 endings:
   da: { rules: "Læs vores regler på www.scoutlink.net/rules", ban: "For mere information, se www.scoutlink.net/banned" }
   "no": { rules: "Les reglene våre på www.scoutlink.net/rules",  ban: "For mer informasjon, se www.scoutlink.net/banned" }

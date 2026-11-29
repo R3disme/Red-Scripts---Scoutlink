@@ -1,0 +1,238 @@
+# NO: Laster de ferdige scriptene i late-som-klienter og sjekker at hver kommando sender riktig linje.
+#     Kjør etter tools/build.py:  python tools/test_clients.py
+# SV: Laddar de färdiga skripten i låtsasklienter och kontrollerar att varje kommando skickar rätt rad.
+# DA: Indlæser de færdige scripts i lade-som-om-klienter og tjekker at hver kommando sender den rigtige linje.
+# EN: Loads the built scripts into fake clients and checks that each command sends the right line.
+#     Run after tools/build.py:  python tools/test_clients.py
+import importlib.util
+import os
+import re
+import sys
+import tempfile
+import tomllib
+import types
+
+sys.dont_write_bytecode = True
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import build  # noqa: E402
+
+DATA = build.load()
+CHAN = "#scandinavia"
+USERS = {"Ola": "ola@ti-0-12-34.bb.example.net", "Per": "per@scout.no"}
+failures = []
+checks = [0]
+
+
+def check(name, got, want):
+    checks[0] += 1
+    if got != want:
+        failures.append("{}:\n    got:  {!r}\n    want: {!r}".format(name, got, want))
+
+
+def expected(data):
+    """What every client must send, as (command, args, irc-ish line)."""
+    l, r = "no", next(x for x in data["reasons"] if x["id"] == "caps")
+    s = data["languages"][l]["short"]
+    rules = data["endings"][l]["rules"]
+    ban_end = data["endings"]["en"]["ban"]
+    spam = next(x for x in data["reasons"] if x["id"] == "spam")
+    eng = next(x for x in data["wrong_channel"] if x["id"] == "eng")
+    return [
+        ("wcaps" + s, "Ola", "msg {} Ola - {} ( {} )".format(CHAN, r["warn"][l], rules)),
+        ("kspame", "Ola", "msg ChanServ KICK {} Ola {} ( {} )".format(CHAN, spam["kick"]["en"], data["endings"]["en"]["rules"])),
+        ("wo" + s, "Per egen grunn | $me", "msg {} Per - egen grunn | $me ( {} )".format(CHAN, rules)),
+        ("wceng", "Per", "msg {} Per - {}".format(CHAN, eng["say"].replace("{chan}", CHAN))),
+        ("kbspame", "Ola", ["mode {} +b *!ola@ti-0-12-34.bb.example.net".format(CHAN),
+                            "msg ChanServ KICK {} Ola {} ( {} )".format(CHAN, spam["kick"]["en"], ban_end)]),
+        ("kbhspame", "Ola", ["mode {} +b *!*@ti-0-12-34.bb.example.net".format(CHAN),
+                             "msg ChanServ KICK {} Ola {} ( {} )".format(CHAN, spam["kick"]["en"], ban_end)]),
+    ]
+
+
+def norm(line):
+    line = line.lstrip("/")
+    head, _, rest = line.partition(" ")
+    return head.lower() + " " + rest
+
+
+def load_module(name, path, fake):
+    sys.modules[fake.__name__] = fake
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+# ---------------------------------------------------------------- HexChat / ZoiteChat
+def test_hexchat():
+    sent, hooks, servers = [], {}, {}
+    hc = types.ModuleType("hexchat")
+    hc.EAT_ALL, hc.EAT_NONE = 3, 0
+
+    class Ctx:
+        def command(self, c):
+            sent.append(c)
+
+        def set(self):
+            pass
+
+    class U:
+        def __init__(self, nick, host):
+            self.nick, self.host = nick, host
+
+    known = {"Ola": USERS["Ola"]}
+    hc.command = lambda c: sent.append(c)
+    hc.prnt = lambda *_: None
+    hc.get_info = lambda k: {"channel": CHAN, "nick": "Tester", "configdir": tempfile.gettempdir()}.get(k)
+    hc.get_list = lambda k: [U(n, h) for n, h in known.items()]
+    hc.nickcmp = lambda a, b: (a.lower() > b.lower()) - (a.lower() < b.lower())
+    hc.get_context = lambda: Ctx()
+    hc.hook_command = lambda name, cb, help=None: hooks.__setitem__(name.lower(), cb)
+    hc.hook_server = lambda name, cb: servers.__setitem__(name, cb)
+    hc.hook_print = hc.hook_unload = lambda *a, **k: None
+    hc.hook_timer = lambda *a: None
+    hc.unhook = lambda *a: None
+    load_module("sl_hexchat", ROOT / "dist" / "hexchat" / "scoutlink.py", hc)
+    for cmd, args, want in expected(DATA):
+        sent.clear()
+        words = [cmd] + args.split(" ")
+        hooks[cmd]([w for w in words], [" ".join(words[i:]) for i in range(len(words))], None)
+        got = [norm(c) for c in sent if not c.startswith("menu")]
+        check("hexchat /" + cmd, got, want if isinstance(want, list) else [want])
+    # NO: Ukjent adresse: USERHOST først, så ban og kick når svaret kommer
+    # EN: Unknown address: USERHOST first, then ban and kick when the reply arrives
+    sent.clear()
+    known.pop("Ola")
+    hooks["kbspame"](["kbspame", "Ola"], ["kbspame Ola", "Ola"], None)
+    check("hexchat userhost request", sent[:], ["quote USERHOST Ola"])
+    sent.clear()
+    reply = ":srv 302 Tester :Ola=+" + USERS["Ola"]
+    servers["302"](reply.split(" "), [reply.split(" ", i)[-1] for i in range(len(reply.split(" ")))], None)
+    check("hexchat userhost reply", [norm(c) for c in sent][:1], ["mode {} +b *!{}".format(CHAN, USERS["Ola"])])
+
+
+# ---------------------------------------------------------------- WeeChat
+def test_weechat():
+    sent, hooks, signals = [], {}, {}
+    wc = types.ModuleType("weechat")
+    wc.WEECHAT_RC_OK, wc.WEECHAT_HOOK_PROCESS_RUNNING = 0, -1
+    opts = {}
+    known = {"Ola": USERS["Ola"]}
+    il = {}
+    wc.register = lambda *a: True
+    wc.config_get_plugin = lambda k: opts.get(k, "")
+    wc.config_set_plugin = lambda k, v: opts.__setitem__(k, v)
+    wc.config_is_set_plugin = lambda k: k in opts
+    wc.prnt = lambda *a: None
+    wc.command = lambda buf, line: sent.append(line)
+    wc.buffer_get_string = lambda buf, k: {"localvar_server": "test", "localvar_channel": CHAN}.get(k, "")
+    wc.hook_command = lambda name, *a: hooks.__setitem__(name.split("|")[-1], (a[-2], a[-1]))
+    wc.hook_signal = lambda name, cb, data: signals.__setitem__(name, cb)
+    wc.hook_timer = wc.hook_process = wc.hook_process_hashtable = lambda *a: None
+    wc.current_buffer = lambda: "buf"
+    wc.info_get = lambda *a: "Tester"
+    wc.info_get_hashtable = lambda name, d: {"text": d["message"].split(" :", 1)[-1]}
+
+    def infolist_get(name, ptr, args):
+        nick = args.split(",")[2]
+        il["row"] = known.get(nick)
+        il["done"] = False
+        return "il"
+
+    def infolist_next(_):
+        ok = il["row"] is not None and not il["done"]
+        il["done"] = True
+        return ok
+
+    wc.infolist_get = infolist_get
+    wc.infolist_next = infolist_next
+    wc.infolist_string = lambda _, k: il["row"] or ""
+    wc.infolist_free = lambda _: None
+    mod = load_module("sl_weechat", ROOT / "dist" / "weechat" / "scoutlink-weechat.py", wc)
+    for cmd, args, want in expected(DATA):
+        sent.clear()
+        cb, data = hooks[cmd]
+        getattr(mod, cb)(data, "buf", args)
+        check("weechat /" + cmd, [norm(c) for c in sent], want if isinstance(want, list) else [want])
+    sent.clear()
+    known.pop("Ola")
+    cb, data = hooks["kbspame"]
+    getattr(mod, cb)(data, "buf", "Ola")
+    check("weechat userhost request", sent[:], ["/quote -server test USERHOST Ola"])
+    sent.clear()
+    getattr(mod, "_on_302")("", "test,irc_in2_302", ":srv 302 Tester :Ola=+" + USERS["Ola"])
+    check("weechat userhost reply", [norm(c) for c in sent][:1], ["mode {} +b *!{}".format(CHAN, USERS["Ola"])])
+    for sc in DATA["shortcuts"]:
+        if sc["name"] not in hooks:
+            failures.append("weechat: shortcut /{} missing".format(sc["name"]))
+
+
+# ---------------------------------------------------------------- irssi (no irssi in CI: check the embedded data)
+def test_irssi():
+    text = (ROOT / "dist" / "irssi" / "scoutlink.pl").read_text(encoding="utf-8")
+    m = re.search(r"<<'__JSON__'\);\n(.*?)\n__JSON__\n", text, re.S)
+    if not m:
+        failures.append("irssi: embedded JSON not found")
+        return
+    import json
+    data = json.loads(m.group(1))
+    check("irssi languages", sorted(data["languages"]), sorted(DATA["languages"]))
+    check("irssi starter order", data["starter_order"]["no"], list(DATA["starters"]["no"]))
+    for bad in (r"\bsub m\b", r"\bsub tell\b"):
+        if re.search(bad, text):
+            failures.append("irssi: {} clashes with a Perl built-in".format(bad))
+
+
+# ---------------------------------------------------------------- Halloy
+def test_halloy():
+    text = (ROOT / "dist" / "halloy" / "scoutlink-halloy.toml").read_text(encoding="utf-8")
+    aliases = tomllib.loads(text)["buffer"]["commands"]["aliases"]
+    for name, value in aliases.items():
+        if "\n" in value or not value.startswith("/"):
+            failures.append("halloy {}: one command per alias, starting with /".format(name))
+    want = expected(DATA)
+    check("halloy /wcapsn", aliases["wcapsn"].replace("$channel", CHAN).replace("$1", "Ola"), "/" + want[0][2])
+    check("halloy /kspame", aliases["kspame"], "/raw PRIVMSG ChanServ :KICK $channel $1 " + want[1][2].split(" Ola ", 1)[1])
+    for name in ("kbspame", "kbhspame"):
+        if name in aliases:
+            failures.append("halloy: /{} cannot work (one command per alias)".format(name))
+
+
+# ---------------------------------------------------------------- installer: Halloy merge, install and uninstall
+def test_installer():
+    sys.argv = ["setup.py"]
+    spec = importlib.util.spec_from_file_location("sl_setup", ROOT / "installer" / "setup.py")
+    setup = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(setup)
+    alias_text = (ROOT / "dist" / "halloy" / "scoutlink-halloy.toml").read_text(encoding="utf-8")
+    old = 'theme = "x"\n\n[buffer.commands.aliases]\nrules = "/msg $channel my own rules"\n\n[servers.a]\nserver = "x"\n'
+    new = setup.halloy_merge(old, alias_text)
+    cfg = tomllib.loads(new)
+    check("halloy merge keeps own alias", cfg["buffer"]["commands"]["aliases"]["rules"], "/msg $channel my own rules")
+    check("halloy merge adds aliases", "wcapsn" in cfg["buffer"]["commands"]["aliases"], True)
+    check("halloy merge twice is stable", setup.halloy_merge(new, alias_text), new)
+    check("halloy strip", tomllib.loads("\n".join(setup.halloy_strip(new.splitlines()))), tomllib.loads(old))
+    with tempfile.TemporaryDirectory() as home:
+        files = {n: setup.resource(n).read_bytes() for n in (setup.MRC, setup.PY) + setup.NEW_FILES}
+        for kind, sub in (("weechat", "weechat"), ("irssi", ".irssi"), ("halloy", "halloy")):
+            path = Path(home) / sub
+            path.mkdir()
+            c = setup.Client(kind, kind, path)
+            setup.install(c, files, {"ircop": False, "lang": "no", "autoreply": True})
+            check(kind + " installed version", c.installed_version(), DATA["version"])
+            setup.uninstall(c)
+            check(kind + " uninstalled", c.installed_version(), None)
+
+
+for t in (test_hexchat, test_weechat, test_irssi, test_halloy, test_installer):
+    try:
+        t()
+    except Exception as e:
+        failures.append("{}: {}: {}".format(t.__name__, type(e).__name__, e))
+if failures:
+    print("FAIL\n" + "\n".join(failures))
+    sys.exit(1)
+print("all client tests passed ({} checks)".format(checks[0]))
