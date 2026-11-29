@@ -47,8 +47,8 @@
    "client_text": "Kryss av for klientene du vil bruke. Vi har sjekket oppsettet for deg.",
    "none_found": "Fant ingen IRC-klient automatisk. Velg mappen manuelt.",
    "add_folder": "Velg mappe manuelt ...",
-   "add_folder_title": "Velg mappen til mIRC, HexChat eller ZoiteChat",
-   "not_a_client": "Fant verken mirc.ini eller HexChat/ZoiteChat-oppsett i den mappen.",
+   "add_folder_title": "Velg mappen til mIRC, HexChat, ZoiteChat, WeeChat, irssi eller Halloy",
+   "not_a_client": "Fant ikke oppsettet til mIRC, HexChat, ZoiteChat, WeeChat, irssi eller Halloy i den mappen.",
    "pick_one": "Velg minst én klient.",
    "has_version": "har {v}",
    "chk_mirc_ok": "mIRC {v} - klar",
@@ -142,8 +142,8 @@
    "client_text": "Sæt kryds ved de klienter du vil bruge. Vi har tjekket opsætningen for dig.",
    "none_found": "Fandt ingen IRC-klient automatisk. Vælg mappen manuelt.",
    "add_folder": "Vælg mappe manuelt ...",
-   "add_folder_title": "Vælg mappen til mIRC, HexChat eller ZoiteChat",
-   "not_a_client": "Fandt hverken mirc.ini eller HexChat/ZoiteChat-opsætning i den mappe.",
+   "add_folder_title": "Vælg mappen til mIRC, HexChat, ZoiteChat, WeeChat, irssi eller Halloy",
+   "not_a_client": "Fandt ikke opsætningen til mIRC, HexChat, ZoiteChat, WeeChat, irssi eller Halloy i den mappe.",
    "pick_one": "Vælg mindst én klient.",
    "has_version": "har {v}",
    "chk_mirc_ok": "mIRC {v} - klar",
@@ -237,8 +237,8 @@
    "client_text": "Kryssa i klienterna du vill använda. Vi har kollat inställningarna åt dig.",
    "none_found": "Hittade ingen IRC-klient automatiskt. Välj mappen manuellt.",
    "add_folder": "Välj mapp manuellt ...",
-   "add_folder_title": "Välj mappen för mIRC, HexChat eller ZoiteChat",
-   "not_a_client": "Hittade varken mirc.ini eller HexChat/ZoiteChat-inställningar i den mappen.",
+   "add_folder_title": "Välj mappen för mIRC, HexChat, ZoiteChat, WeeChat, irssi eller Halloy",
+   "not_a_client": "Hittade inga inställningar för mIRC, HexChat, ZoiteChat, WeeChat, irssi eller Halloy i den mappen.",
    "pick_one": "Välj minst en klient.",
    "has_version": "har {v}",
    "chk_mirc_ok": "mIRC {v} - klar",
@@ -332,8 +332,8 @@
    "client_text": "Tick the clients you want to use. We have checked the setup for you.",
    "none_found": "No IRC client was found automatically. Pick the folder yourself.",
    "add_folder": "Choose folder ...",
-   "add_folder_title": "Choose the mIRC, HexChat or ZoiteChat folder",
-   "not_a_client": "No mirc.ini or HexChat/ZoiteChat setup was found in that folder.",
+   "add_folder_title": "Choose the mIRC, HexChat, ZoiteChat, WeeChat, irssi or Halloy folder",
+   "not_a_client": "No mIRC, HexChat, ZoiteChat, WeeChat, irssi or Halloy setup was found in that folder.",
    "pick_one": "Choose at least one client.",
    "has_version": "has {v}",
    "chk_mirc_ok": "mIRC {v} - ready",
@@ -420,7 +420,13 @@
      "Pick the reason. The warning is sent in the channel with a link to the rules."
     ]
    },
-   "image": "01-warn.png"
+   "image": {
+    "no": "01-warn.png",
+    "da": "01-warn.png",
+    "sv": "01-warn.png",
+    "en": "01-warn.png"
+   },
+   "placeholder": null
   },
   {
    "id": "kick",
@@ -452,7 +458,13 @@
      "Reason not listed? Choose Own reason and type it."
     ]
    },
-   "image": "02-kick.png"
+   "image": {
+    "no": "02-kick.png",
+    "da": "02-kick.png",
+    "sv": "02-kick.png",
+    "en": "02-kick.png"
+   },
+   "placeholder": null
   },
   {
    "id": "ban",
@@ -484,7 +496,13 @@
      "The ban is removed by itself after 10 minutes. Back with a new name? Use Whole address."
     ]
    },
-   "image": "03-ban.png"
+   "image": {
+    "no": "03-ban.png",
+    "da": "03-ban.png",
+    "sv": "03-ban.png",
+    "en": "03-ban.png"
+   },
+   "placeholder": null
   },
   {
    "id": "wrong",
@@ -516,7 +534,13 @@
      "They get a message in their own language telling them where to go."
     ]
    },
-   "image": "04-wrong-channel.png"
+   "image": {
+    "no": "04-wrong-channel.png",
+    "da": "04-wrong-channel.png",
+    "sv": "04-wrong-channel.png",
+    "en": "04-wrong-channel.png"
+   },
+   "placeholder": null
   },
   {
    "id": "chat",
@@ -548,7 +572,13 @@
      "You ask them a friendly question in the channel."
     ]
    },
-   "image": "05-start-chat.png"
+   "image": {
+    "no": "05-start-chat.png",
+    "da": "05-start-chat.png",
+    "sv": "05-start-chat.png",
+    "en": "05-start-chat.png"
+   },
+   "placeholder": null
   },
   {
    "id": "commands",
@@ -580,7 +610,13 @@
      "Language: d = Danish, n = Norwegian, s = Swedish, e = English. Own reason: /koe Ola text."
     ]
    },
-   "image": "06-commands.png"
+   "image": {
+    "no": "06-commands.png",
+    "da": "06-commands.png",
+    "sv": "06-commands.png",
+    "en": "06-commands.png"
+   },
+   "placeholder": null
   },
   {
    "id": "settings",
@@ -612,7 +648,13 @@
      "Turn the IRCop menu and Auto reply on or off. Your choices are kept when updating."
     ]
    },
-   "image": "07-settings.png"
+   "image": {
+    "no": "07-settings-no.png",
+    "da": "07-settings-da.png",
+    "sv": "07-settings-sv.png",
+    "en": "07-settings-en.png"
+   },
+   "placeholder": null
   },
   {
    "id": "update",
@@ -644,7 +686,13 @@
      "Want to check right now? Type /sl update."
     ]
    },
-   "image": "08-update.png"
+   "image": {
+    "no": "08-update.png",
+    "da": "08-update.png",
+    "sv": "08-update.png",
+    "en": "08-update.png"
+   },
+   "placeholder": null
   },
   {
    "id": "phone",
@@ -676,7 +724,13 @@
      "Type /sl and the nick in a channel to open the panel with buttons."
     ]
    },
-   "image": "09-phone.png"
+   "image": null,
+   "placeholder": {
+    "no": "Skjermbilde fra HexDroid kommer.",
+    "da": "Skærmbillede fra HexDroid kommer.",
+    "sv": "Skärmbild från HexDroid kommer.",
+    "en": "HexDroid screenshot coming."
+   }
   },
   {
    "id": "mirc-line",
@@ -708,7 +762,13 @@
      "Wait until it says ScoutLink OK. Choose language and IRCop under ScoutLink, Settings."
     ]
    },
-   "image": "10-mirc-line.png"
+   "image": {
+    "no": "10-mirc-line.png",
+    "da": "10-mirc-line.png",
+    "sv": "10-mirc-line.png",
+    "en": "10-mirc-line.png"
+   },
+   "placeholder": null
   }
  ],
  "scripts": {

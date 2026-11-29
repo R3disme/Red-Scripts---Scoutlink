@@ -37,8 +37,8 @@
   client_text: Kryss av for klientene du vil bruke. Vi har sjekket oppsettet for deg.
   none_found: Fant ingen IRC-klient automatisk. Velg mappen manuelt.
   add_folder: Velg mappe manuelt ...
-  add_folder_title: Velg mappen til mIRC, HexChat eller ZoiteChat
-  not_a_client: Fant verken mirc.ini eller HexChat/ZoiteChat-oppsett i den mappen.
+  add_folder_title: Velg mappen til mIRC, HexChat, ZoiteChat, WeeChat, irssi eller Halloy
+  not_a_client: Fant ikke oppsettet til mIRC, HexChat, ZoiteChat, WeeChat, irssi eller Halloy i den mappen.
   pick_one: Velg minst én klient.
   has_version: har {v}
   chk_mirc_ok: mIRC {v} - klar
@@ -131,8 +131,8 @@ da:
   client_text: Sæt kryds ved de klienter du vil bruge. Vi har tjekket opsætningen for dig.
   none_found: Fandt ingen IRC-klient automatisk. Vælg mappen manuelt.
   add_folder: Vælg mappe manuelt ...
-  add_folder_title: Vælg mappen til mIRC, HexChat eller ZoiteChat
-  not_a_client: Fandt hverken mirc.ini eller HexChat/ZoiteChat-opsætning i den mappe.
+  add_folder_title: Vælg mappen til mIRC, HexChat, ZoiteChat, WeeChat, irssi eller Halloy
+  not_a_client: Fandt ikke opsætningen til mIRC, HexChat, ZoiteChat, WeeChat, irssi eller Halloy i den mappe.
   pick_one: Vælg mindst én klient.
   has_version: har {v}
   chk_mirc_ok: mIRC {v} - klar
@@ -225,8 +225,8 @@ sv:
   client_text: Kryssa i klienterna du vill använda. Vi har kollat inställningarna åt dig.
   none_found: Hittade ingen IRC-klient automatiskt. Välj mappen manuellt.
   add_folder: Välj mapp manuellt ...
-  add_folder_title: Välj mappen för mIRC, HexChat eller ZoiteChat
-  not_a_client: Hittade varken mirc.ini eller HexChat/ZoiteChat-inställningar i den mappen.
+  add_folder_title: Välj mappen för mIRC, HexChat, ZoiteChat, WeeChat, irssi eller Halloy
+  not_a_client: Hittade inga inställningar för mIRC, HexChat, ZoiteChat, WeeChat, irssi eller Halloy i den mappen.
   pick_one: Välj minst en klient.
   has_version: har {v}
   chk_mirc_ok: mIRC {v} - klar
@@ -319,8 +319,8 @@ en:
   client_text: Tick the clients you want to use. We have checked the setup for you.
   none_found: No IRC client was found automatically. Pick the folder yourself.
   add_folder: Choose folder ...
-  add_folder_title: Choose the mIRC, HexChat or ZoiteChat folder
-  not_a_client: No mirc.ini or HexChat/ZoiteChat setup was found in that folder.
+  add_folder_title: Choose the mIRC, HexChat, ZoiteChat, WeeChat, irssi or Halloy folder
+  not_a_client: No mIRC, HexChat, ZoiteChat, WeeChat, irssi or Halloy setup was found in that folder.
   pick_one: Choose at least one client.
   has_version: has {v}
   chk_mirc_ok: mIRC {v} - ready

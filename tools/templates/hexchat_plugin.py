@@ -196,14 +196,14 @@ def _warn(r, lang, nick, chan):
 
 def _usage():
     p = hexchat.prnt
-    p("ScoutLink {}: høyreklikk på et nick, eller:".format(__module_version__))
-    p("  /sl warn|kick|kb|kbh <årsak> <språk> <nick>")
-    p("  /sl warno|kicko|kbo|kbho <språk> <nick> <tekst>")
-    p("  /sl wc|kc <kanal-id> <nick>   /sl start <språk> <nr> <nick>")
+    p("ScoutLink {}: {}".format(__module_version__, _m("help")))
+    p("  /sl warn|kick|kb|kbh <reason> <lang> <nick>")
+    p("  /sl warno|kicko|kbo|kbho <lang> <nick> <text>")
+    p("  /sl wc|kc <channel-id> <nick>   /sl start <lang> <nr> <nick>")
     p("  /sl op|deop|voice|devoice <nick>")
     p("  /sl update   /sl ircop   /sl autoreply   /sl lang <{}>   /sl version".format("|".join(DATA["languages"])))
-    p("  årsaker: " + ", ".join(r["id"] for r in DATA["reasons"]))
-    p("  språk: " + ", ".join(DATA["languages"]))
+    p("  {}: {}".format(_m("reasons"), ", ".join(r["id"] for r in DATA["reasons"])))
+    p("  {}: {}".format(_m("langs"), ", ".join(DATA["languages"])))
 
 
 def _version_tuple(v):
@@ -251,12 +251,12 @@ def _install_update(version):
 
     def done(content, error):
         if error or not content or b"__module_name__" not in content:
-            hexchat.prnt("ScoutLink: oppdateringen feilet")
+            hexchat.prnt("ScoutLink: " + _m("update_broken"))
             return
         path = _plugin_path()
         with open(path, "wb") as f:
             f.write(content)
-        hexchat.prnt("ScoutLink: oppdatert til {}, laster inn på nytt".format(version))
+        hexchat.prnt("ScoutLink: " + _m("updated", new=version))
         hexchat.command("timer 1 py reload {}".format(os.path.basename(path)))
 
     _background(work, done)
@@ -275,7 +275,7 @@ def _check_update(manual=False):
             if manual or DATA["update_mode"] == "auto":
                 _install_update(latest)
             else:
-                hexchat.prnt("ScoutLink {} er klar (du har {}). Skriv /sl update for å oppdatere.".format(latest, __module_version__))
+                hexchat.prnt("ScoutLink " + _m("update_ready", new=latest, old=__module_version__))
         elif manual:
             hexchat.prnt("ScoutLink {}: {}".format(__module_version__, _t("up_to_date")))
 
@@ -363,7 +363,7 @@ def run(args):
             _say(chan, "{}, {}".format(nick, _fill(items[int(args[2]) - 1], nick, chan)))
         elif action == "raw":
             if not _ircop():
-                hexchat.prnt("ScoutLink: IRCop-menyen er av (/sl ircop)")
+                hexchat.prnt("ScoutLink: " + _m("ircop_off"))
                 return
             item = _flat[int(args[1])]
             nick = args[2]
@@ -448,6 +448,13 @@ def _t(key, lang=None):
     return DATA["menu"][lang][key].replace("{minutes}", str(DATA["kickban"]["minutes"]))
 
 
+def _m(key, **values):
+    text = DATA["messages"][_current_lang()][key]
+    for k, v in values.items():
+        text = text.replace("{" + k + "}", str(v))
+    return text
+
+
 def _reason_menu(base, act, other, lang, wrong=None):
     _menu(base)
     for r in DATA["reasons"]:
@@ -516,7 +523,7 @@ def _unload(_userdata):
 
 def _register():
     _flatten(DATA["ircop"])
-    hexchat.hook_command("SL", _cmd_sl, help="/SL uten argumenter viser hjelp")
+    hexchat.hook_command("SL", _cmd_sl, help="/SL update | ircop | autoreply | lang <{}> | version".format("|".join(DATA["languages"])))
     for lang, info in DATA["languages"].items():
         s = info["short"]
         for r in DATA["reasons"]:
@@ -541,7 +548,7 @@ def _register():
     hexchat.hook_timer(30 * 1000, _first)
     hexchat.hook_timer(DATA["update_hours"] * 3600 * 1000, _periodic)
     _build_menu()
-    hexchat.prnt("ScoutLink {} lastet - høyreklikk på et nick, eller skriv /sl".format(__module_version__))
+    hexchat.prnt("ScoutLink {} {}".format(__module_version__, _m("loaded")))
 
 
 _register()

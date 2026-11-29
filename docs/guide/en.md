@@ -20,6 +20,23 @@ This installer is version 0.0.2 · [Open the download page](https://github.com/R
 - **Works in mIRC, ZoiteChat/HexChat and HexDroid**, with an installer for Windows and Linux, or one line you paste into mIRC.
 - **Practise without sending**: the installer shows what would happen in the channel without sending anything.
 
+<a id="support"></a>
+
+## Support level
+
+| Client | Level | Runs on |
+|---|---|---|
+| [mIRC](../install/en.md#mirc) | 🥇 Gold | Windows |
+| [ZoiteChat / HexChat](../install/en.md#zoitechat-hexchat) | 🥇 Gold | Windows, Linux |
+| [HexDroid](../install/en.md#hexdroid) | 🥈 Silver | Android |
+| [WeeChat](../install/en.md#weechat) | 🥈 Silver | Linux, macOS |
+| [irssi](../install/en.md#irssi) | 🥈 Silver | Linux, macOS |
+| [Halloy](../install/en.md#halloy) | 🥉 Bronze | Windows, Linux, macOS |
+
+- 🥇 **Gold**: Right-click menu, every command, ban before kick, auto reply, and the script updates itself.
+- 🥈 **Silver**: Every command, ban before kick, auto reply and updates, but no right-click menu.
+- 🥉 **Bronze**: Warn, kick, wrong channel, Start a chat and ChanServ as short commands. No ban and no auto reply, and you update it yourself.
+
 ## What do you want to do?
 
 - [Warn someone](#warn)
@@ -101,7 +118,7 @@ This installer is version 0.0.2 · [Open the download page](https://github.com/R
 2. Choose Language to change the language of the menu and messages.
 3. Turn the IRCop menu and Auto reply on or off. Your choices are kept when updating.
 
-![Change language, IRCop and auto reply](images/07-settings.png)
+![Change language, IRCop and auto reply](images/07-settings-en.png)
 
 <a id="update"></a>
 
@@ -121,7 +138,7 @@ This installer is version 0.0.2 · [Open the download page](https://github.com/R
 2. In HexDroid: tap the menu, Scripts and Import file, and choose scoutlink.hex.
 3. Type /sl and the nick in a channel to open the panel with buttons.
 
-![Use ScoutLink on your phone](images/09-phone.png)
+> 📷 *HexDroid screenshot coming.*
 
 <a id="mirc-line"></a>
 

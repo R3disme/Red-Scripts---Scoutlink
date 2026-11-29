@@ -20,6 +20,23 @@ Denne installasjonen er versjon 0.0.2 · [Åpne nedlastingssiden](https://github
 - **Fungerer i mIRC, ZoiteChat/HexChat og HexDroid**, med installasjonsprogram for Windows og Linux, eller én linje du limer inn i mIRC.
 - **Øv uten å sende**: installasjonsprogrammet viser hva som ville skjedd i kanalen, uten å sende noe.
 
+<a id="support"></a>
+
+## Støttenivå
+
+| Klient | Nivå | Kjører på |
+|---|---|---|
+| [mIRC](../install/no.md#mirc) | 🥇 Gull | Windows |
+| [ZoiteChat / HexChat](../install/no.md#zoitechat-hexchat) | 🥇 Gull | Windows, Linux |
+| [HexDroid](../install/no.md#hexdroid) | 🥈 Sølv | Android |
+| [WeeChat](../install/no.md#weechat) | 🥈 Sølv | Linux, macOS |
+| [irssi](../install/no.md#irssi) | 🥈 Sølv | Linux, macOS |
+| [Halloy](../install/no.md#halloy) | 🥉 Bronse | Windows, Linux, macOS |
+
+- 🥇 **Gull**: Høyreklikkmeny, alle kommandoer, ban før kick, autosvar, og scriptet oppdaterer seg selv.
+- 🥈 **Sølv**: Alle kommandoer, ban før kick, autosvar og oppdateringer, men ingen høyreklikkmeny.
+- 🥉 **Bronse**: Advar, kick, feil kanal, Start en prat og ChanServ som korte kommandoer. Ingen ban og ingen autosvar, og du oppdaterer selv.
+
 ## Hva vil du gjøre?
 
 - [Advare noen](#warn)
@@ -101,7 +118,7 @@ Denne installasjonen er versjon 0.0.2 · [Åpne nedlastingssiden](https://github
 2. Velg Språk for å bytte språk på menyen og meldingene.
 3. Slå IRCop-meny og Autosvar av eller på. Det du velger, beholdes ved oppdateringer.
 
-![Bytte språk, IRCop og autosvar](images/07-settings.png)
+![Bytte språk, IRCop og autosvar](images/07-settings-no.png)
 
 <a id="update"></a>
 
@@ -121,7 +138,7 @@ Denne installasjonen er versjon 0.0.2 · [Åpne nedlastingssiden](https://github
 2. I HexDroid: trykk menyen, Scripts og Import file, og velg scoutlink.hex.
 3. Skriv /sl og nicket i en kanal for å åpne panelet med knapper.
 
-![Bruke ScoutLink på mobilen](images/09-phone.png)
+> 📷 *Skjermbilde fra HexDroid kommer.*
 
 <a id="mirc-line"></a>
 

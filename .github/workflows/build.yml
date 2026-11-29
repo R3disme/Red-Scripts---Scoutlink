@@ -40,6 +40,16 @@ jobs:
           if [ "$code" = "1" ]; then exit 1; fi
           if [ "$code" = "3" ]; then echo "stale=true" >> "$GITHUB_OUTPUT"; else echo "stale=false" >> "$GITHUB_OUTPUT"; fi
 
+      # NO: Laster scriptene i late-som-klienter og sjekker at kommandoene sender riktige linjer
+      # SV: Laddar skripten i låtsasklienter och kontrollerar att kommandona skickar rätt rader
+      # DA: Indlæser scripts i lade-som-om-klienter og tjekker at kommandoerne sender de rigtige linjer
+      # EN: Loads the scripts into fake clients and checks that the commands send the right lines
+      - name: Client tests
+        run: |
+          python tools/build.py
+          python tools/test_clients.py
+          git checkout -- dist docs
+
       - name: Note on pull requests
         if: github.event_name == 'pull_request' && steps.check.outputs.stale == 'true'
         run: echo "::notice::Generated files are out of date. Run python tools/build.py, or they are rebuilt automatically after merge."
@@ -149,5 +159,10 @@ jobs:
             dist/mirc/scoutlink.mrc \
             dist/hexchat/scoutlink.py \
             dist/hexdroid/scoutlink.hex \
+            dist/weechat/scoutlink-weechat.py \
+            dist/irssi/scoutlink.pl \
+            dist/halloy/scoutlink-halloy.toml \
+            dist/halloy/themes/scoutlink-dark.toml \
+            dist/halloy/themes/scoutlink-light.toml \
             dist/version.txt \
             artifacts/*

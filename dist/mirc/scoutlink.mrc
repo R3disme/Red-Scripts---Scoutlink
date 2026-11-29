@@ -196,6 +196,101 @@ alias -l sl.t {
   return $1
 }
 
+alias -l sl.m {
+  goto $1 $+ . $+ $sl.lang
+  :loaded_cmd.da
+  return er klar - skriv /sl for hjælp
+  :loaded.da
+  return er klar - højreklik på et nick, eller skriv /sl
+  :help.da
+  return højreklik på et nick, eller skriv:
+  :reasons.da
+  return grunde
+  :langs.da
+  return sprog
+  :update_ready.da
+  return @NEW@ er klar (du har @OLD@). Skriv /sl update for at opdatere.
+  :updated.da
+  return opdateret til @NEW@, indlæser igen
+  :update_broken.da
+  return opdateringen mislykkedes
+  :ircop_off.da
+  return IRCop-menuen er slået fra (/sl ircop)
+  :retry.da
+  return prøv igen om et sekund
+  :old_mirc.da
+  return mIRC 7.56 eller nyere skal bruges til opdateringer
+  :loaded_cmd.no
+  return er klar - skriv /sl for hjelp
+  :loaded.no
+  return er klar - høyreklikk på et nick, eller skriv /sl
+  :help.no
+  return høyreklikk på et nick, eller skriv:
+  :reasons.no
+  return årsaker
+  :langs.no
+  return språk
+  :update_ready.no
+  return @NEW@ er klar (du har @OLD@). Skriv /sl update for å oppdatere.
+  :updated.no
+  return oppdatert til @NEW@, laster inn på nytt
+  :update_broken.no
+  return oppdateringen feilet
+  :ircop_off.no
+  return IRCop-menyen er av (/sl ircop)
+  :retry.no
+  return prøv igjen om et sekund
+  :old_mirc.no
+  return mIRC 7.56 eller nyere trengs for oppdateringer
+  :loaded_cmd.sv
+  return är redo - skriv /sl för hjälp
+  :loaded.sv
+  return är redo - högerklicka på ett nick, eller skriv /sl
+  :help.sv
+  return högerklicka på ett nick, eller skriv:
+  :reasons.sv
+  return anledningar
+  :langs.sv
+  return språk
+  :update_ready.sv
+  return @NEW@ finns (du har @OLD@). Skriv /sl update för att uppdatera.
+  :updated.sv
+  return uppdaterad till @NEW@, laddar om
+  :update_broken.sv
+  return uppdateringen misslyckades
+  :ircop_off.sv
+  return IRCop-menyn är avstängd (/sl ircop)
+  :retry.sv
+  return försök igen om en sekund
+  :old_mirc.sv
+  return mIRC 7.56 eller nyare behövs för uppdateringar
+  :loaded_cmd.en
+  return is ready - type /sl for help
+  :loaded.en
+  return is ready - right-click a nick, or type /sl
+  :help.en
+  return right-click a nick, or type:
+  :reasons.en
+  return reasons
+  :langs.en
+  return languages
+  :update_ready.en
+  return @NEW@ is out (you have @OLD@). Type /sl update to update.
+  :updated.en
+  return updated to @NEW@, reloading
+  :update_broken.en
+  return the update failed
+  :ircop_off.en
+  return the IRCop menu is off (/sl ircop)
+  :retry.en
+  return try again in a second
+  :old_mirc.en
+  return mIRC 7.56 or newer is needed for updates
+  :error
+  reseterror
+  return $1
+}
+
 alias -l sl.rl {
   goto $1 $+ . $+ $sl.lang
   :swear.da
@@ -701,15 +796,39 @@ alias -l sl.other {
 }
 
 alias -l sl.kb {
-  ban -u600 $2 $3 $1
-  msg ChanServ KICK $2 $3 $4-
+  if ($address($3,5)) {
+    ban -u600 $2 $3 $1
+    msg ChanServ KICK $2 $3 $4-
+    return
+  }
+  set -u30 %sl.kb. $+ $3 $1 $2
+  set -u30 %sl.kbr. $+ $3 $4-
+  .userhost $3
+}
+
+raw 302:*:{
+  var %i = 2, %hit = 0
+  while ($gettok($1-,%i,32)) {
+    var %e = $v1, %n = $remove($gettok(%e,1,61),*)
+    if (%sl.kb. [ $+ [ %n ] ]) {
+      var %job = $v1
+      var %r = %sl.kbr. [ $+ [ %n ] ]
+      unset %sl.kb. $+ %n %sl.kbr. $+ %n
+      var %addr = %n $+ ! $+ $mid($gettok(%e,2,61),2)
+      ban -u600 $gettok(%job,2,32) $mask(%addr,$gettok(%job,1,32))
+      msg ChanServ KICK $gettok(%job,2,32) %n %r
+      inc %hit
+    }
+    inc %i
+  }
+  if (%hit) haltdef
 }
 
 alias -l sl.rawmask {
   var %m = $address($2,$iif($istok(mi ui,$1,32),0,2))
   if (!%m) {
     .userhost $2
-    echo -a ScoutLink: $2 - prøv igjen om et sekund / try again in a second
+    echo -a ScoutLink: $2 - $sl.m(retry)
     return
   }
   if ($istok(ui uh,$1,32)) var %m = $gettok(%m,2,33)
@@ -734,7 +853,7 @@ alias sl.set {
 
 alias sl.upd.check {
   if ($version < 7.56) {
-    if ($1 == manual) echo -a ScoutLink: mIRC 7.56+ trengs for oppdateringer / mIRC 7.56+ is needed for updates
+    if ($1 == manual) echo -a ScoutLink: $sl.m(old_mirc)
     return
   }
   set %sl.upd.manual $iif($1 == manual,1,0)
@@ -769,19 +888,20 @@ alias sl.upd.get {
 alias sl.upd.done {
   var %f = $scriptdir $+ scoutlink.mrc.tmp
   if ($urlget($1).state != ok || !$read(%f,nw,alias -l sl.ver *)) {
-    echo -a ScoutLink: oppdatering feilet / update failed
+    echo -a ScoutLink: $sl.m(update_broken)
     .remove $qt(%f)
     return
   }
+  var %nv = $gettok($read(%f,nw,alias -l sl.ver *),4,32)
   .copy -o $qt(%f) $qt($script)
   .remove $qt(%f)
-  echo -a ScoutLink: OK
+  echo -a ScoutLink: $replace($sl.m(updated),@NEW@,%nv)
   .timersl.reload 1 1 .reload -rs $qt($script)
 }
 
 on *:CONNECT:{
   if ($timer(sl.upd)) return
-  if ($version < 7.56) echo -a ScoutLink: mIRC 7.56+ trengs for automatiske oppdateringer / is needed for automatic updates
+  if ($version < 7.56) echo -a ScoutLink: $sl.m(old_mirc)
   .timersl.upd 0 86400 sl.upd.check
   .timersl.first 1 30 sl.upd.check
 }

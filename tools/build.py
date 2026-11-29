@@ -54,6 +54,28 @@ def check_label(label, where):
         raise BuildError(f"{where}: labels cannot contain / : or \"")
 
 
+# NO: Et steg har enten et ekte skjermbilde (image) eller en plassholder (placeholder). Aldri tegninger.
+# SV: Ett steg har antingen en riktig skärmbild (image) eller en platshållare (placeholder). Aldrig teckningar.
+# DA: Et trin har enten et rigtigt skærmbillede (image) eller en pladsholder (placeholder). Aldrig tegninger.
+# EN: A step has either a real screenshot (image) or a placeholder. Never drawings.
+def check_picture(item, where, langs):
+    if item.get("image"):
+        imgs = item["image"] if isinstance(item["image"], dict) else {l: item["image"] for l in langs}
+        for l in langs:
+            img = need(imgs, l, f"{where}.image")
+            if not (ROOT / img).exists():
+                raise BuildError(f"{where}: image {img} not found")
+    elif item.get("placeholder"):
+        for l in langs:
+            need(item["placeholder"], l, f"{where}.placeholder")
+    elif "steps" in item and "level" not in item:
+        raise BuildError(f"{where}: needs an image or a placeholder")
+
+
+def placeholder_md(text):
+    return f"> 📷 *{text}*"
+
+
 def need(d, key, where):
     if not isinstance(d, dict) or key not in d:
         raise BuildError(f"{where}.{key} is missing")
@@ -95,15 +117,34 @@ def load():
             raise BuildError(f"installer/texts.yml: {l} is missing or has extra keys: {', '.join(sorted(keys ^ set(texts[l])))}")
     for i, task in enumerate(inst.get("guide", [])):
         where = f"installer.yml guide[{i}]"
-        for k in ("id", "title", "steps", "image"):
+        for k in ("id", "title", "steps"):
             need(task, k, where)
-        if not (ROOT / task["image"]).exists():
-            raise BuildError(f"{where}: image {task['image']} not found")
+        check_picture(task, where, ui_langs)
+        task["images"] = {l: Path(task["image"][l] if isinstance(task["image"], dict) else task["image"]).name
+                          for l in ui_langs} if task.get("image") else None
         for l in ui_langs:
             need(task["title"], l, f"{where}.title")
             steps = need(task["steps"], l, f"{where}.steps")
             if not isinstance(steps, list) or not steps:
                 raise BuildError(f"{where}.steps.{l} must be a list of steps")
+    support = need(inst, "support", "installer.yml")
+    for key in ("title", "install_title", "install_intro", "client_word", "level_word", "runs_on_word"):
+        for l in ui_langs:
+            need(need(support, key, "installer.yml support"), l, f"installer.yml support.{key}")
+    for lv in ("gold", "silver", "bronze"):
+        level = need(need(support, "levels", "installer.yml support"), lv, "installer.yml support.levels")
+        for l in ui_langs:
+            need(level["label"], l, f"support.levels.{lv}.label")
+            need(level["text"], l, f"support.levels.{lv}.text")
+    for i, c in enumerate(need(support, "clients", "installer.yml support")):
+        where = f"installer.yml support.clients[{i}]"
+        for k in ("name", "level", "runs_on", "steps"):
+            need(c, k, where)
+        if c["level"] not in support["levels"]:
+            raise BuildError(f"{where}: level must be gold, silver or bronze")
+        for l in ui_langs:
+            need(c["steps"], l, f"{where}.steps")
+        check_picture(c, where, ui_langs)
     data["ui_texts"] = texts
     data["ui_langs"] = ui_langs
 
@@ -148,6 +189,15 @@ def load():
             check_label(str(v).replace("{minutes}", "10"), f"menu.{l}.{k}")
             if not re.fullmatch(r"[a-z_]+", k):
                 raise BuildError(f"menu.{l}: key '{k}' must be lowercase letters or _")
+    msg_keys = None
+    for l in langs:
+        m = need(data.get("messages", {}), l, "messages")
+        if msg_keys is None:
+            msg_keys = set(m)
+        elif set(m) != msg_keys:
+            raise BuildError(f"messages.{l} must have the same keys as messages.{langs[0]}: {', '.join(sorted(msg_keys ^ set(m)))}")
+        for k, v in m.items():
+            check_text(v, f"messages.{l}.{k}", allowed=("{new}", "{old}"))
     for l in langs:
         check_label(data["languages"][l]["label"], f"languages.{l}.label")
         for kind in ("rules", "ban"):
@@ -372,6 +422,17 @@ def build_mirc(data):
     A("  return $1")
     A("}")
     A("")
+    A("alias -l sl.m {")
+    A("  goto $1 $+ . $+ $sl.lang")
+    for l in langs:
+        for key, text in data["messages"][l].items():
+            A(f"  :{key}.{l}")
+            A(f"  return {text.replace('{new}', '@NEW@').replace('{old}', '@OLD@')}")
+    A("  :error")
+    A("  reseterror")
+    A("  return $1")
+    A("}")
+    A("")
     A("alias -l sl.rl {")
     A("  goto $1 $+ . $+ $sl.lang")
     for l in langs:
@@ -422,16 +483,42 @@ def build_mirc(data):
     A("  sl.go o $+ $1 x $2 %r")
     A("}")
     A("")
+    # NO: Kjenner ikke mIRC adressen ennå, spør vi serveren (USERHOST) og kicker først når banet er satt.
+    # EN: If mIRC does not know the address yet, ask the server (USERHOST) and kick only once the ban is set.
     A("alias -l sl.kb {")
-    A(f"  ban -u{mins * 60} $2 $3 $1")
-    A("  msg ChanServ KICK $2 $3 $4-")
+    A("  if ($address($3,5)) {")
+    A(f"    ban -u{mins * 60} $2 $3 $1")
+    A("    msg ChanServ KICK $2 $3 $4-")
+    A("    return")
+    A("  }")
+    A("  set -u30 %sl.kb. $+ $3 $1 $2")
+    A("  set -u30 %sl.kbr. $+ $3 $4-")
+    A("  .userhost $3")
+    A("}")
+    A("")
+    A("raw 302:*:{")
+    A("  var %i = 2, %hit = 0")
+    A("  while ($gettok($1-,%i,32)) {")
+    A("    var %e = $v1, %n = $remove($gettok(%e,1,61),*)")
+    A("    if (%sl.kb. [ $+ [ %n ] ]) {")
+    A("      var %job = $v1")
+    A("      var %r = %sl.kbr. [ $+ [ %n ] ]")
+    A("      unset %sl.kb. $+ %n %sl.kbr. $+ %n")
+    A("      var %addr = %n $+ ! $+ $mid($gettok(%e,2,61),2)")
+    A(f"      ban -u{mins * 60} $gettok(%job,2,32) $mask(%addr,$gettok(%job,1,32))")
+    A("      msg ChanServ KICK $gettok(%job,2,32) %n %r")
+    A("      inc %hit")
+    A("    }")
+    A("    inc %i")
+    A("  }")
+    A("  if (%hit) haltdef")
     A("}")
     A("")
     A("alias -l sl.rawmask {")
     A("  var %m = $address($2,$iif($istok(mi ui,$1,32),0,2))")
     A("  if (!%m) {")
     A("    .userhost $2")
-    A("    echo -a ScoutLink: $2 - prøv igjen om et sekund / try again in a second")
+    A("    echo -a ScoutLink: $2 - $sl.m(retry)")
     A("    return")
     A("  }")
     A("  if ($istok(ui uh,$1,32)) var %m = $gettok(%m,2,33)")
@@ -456,7 +543,7 @@ def build_mirc(data):
     A("")
     A("alias sl.upd.check {")
     A("  if ($version < 7.56) {")
-    A("    if ($1 == manual) echo -a ScoutLink: mIRC 7.56+ trengs for oppdateringer / mIRC 7.56+ is needed for updates")
+    A("    if ($1 == manual) echo -a ScoutLink: $sl.m(old_mirc)")
     A("    return")
     A("  }")
     A("  set %sl.upd.manual $iif($1 == manual,1,0)")
@@ -494,13 +581,14 @@ def build_mirc(data):
     A("alias sl.upd.done {")
     A("  var %f = $scriptdir $+ scoutlink.mrc.tmp")
     A("  if ($urlget($1).state != ok || !$read(%f,nw,alias -l sl.ver *)) {")
-    A("    echo -a ScoutLink: oppdatering feilet / update failed")
+    A("    echo -a ScoutLink: $sl.m(update_broken)")
     A("    .remove $qt(%f)")
     A("    return")
     A("  }")
+    A("  var %nv = $gettok($read(%f,nw,alias -l sl.ver *),4,32)")
     A("  .copy -o $qt(%f) $qt($script)")
     A("  .remove $qt(%f)")
-    A("  echo -a ScoutLink: OK")
+    A("  echo -a ScoutLink: $replace($sl.m(updated),@NEW@,%nv)")
     A("  .timersl.reload 1 1 .reload -rs $qt($script)")
     A("}")
     A("")
@@ -508,7 +596,7 @@ def build_mirc(data):
     # EN: CONNECT instead of START, so mIRC does not ask about "initialization commands" when the script loads.
     A("on *:CONNECT:{")
     A("  if ($timer(sl.upd)) return")
-    A("  if ($version < 7.56) echo -a ScoutLink: mIRC 7.56+ trengs for automatiske oppdateringer / is needed for automatic updates")
+    A("  if ($version < 7.56) echo -a ScoutLink: $sl.m(old_mirc)")
     A(f"  .timersl.upd 0 {data['update_hours'] * 3600} sl.upd.check")
     A("  .timersl.first 1 30 sl.upd.check")
     A("}")
@@ -636,16 +724,38 @@ def build_mirc(data):
     return "\n".join(L) + "\n"
 
 
-def build_hexchat(data):
-    template = (ROOT / "tools" / "templates" / "hexchat_plugin.py").read_text(encoding="utf-8")
-    payload = {k: data[k] for k in ("default_language", "languages", "menu", "endings", "kickban", "reasons", "wrong_channel", "starters", "shortcuts", "autoreply")}
+def client_payload(data):
+    payload = {k: data[k] for k in ("default_language", "languages", "menu", "messages", "endings", "kickban", "reasons", "wrong_channel", "starters", "shortcuts", "autoreply")}
     payload["ircop"] = data["ircop_tree"]["tree"]
     payload["base_url"] = base_url(data)
     payload["update_mode"] = data["update_mode"]
     payload["update_hours"] = data["update_hours"]
+    return payload
+
+
+def build_hexchat(data):
+    template = (ROOT / "tools" / "templates" / "hexchat_plugin.py").read_text(encoding="utf-8")
     text = template.replace("__VERSION__", repr(data["version"]))
-    text = text.replace("__DATA__", pprint.pformat(payload, width=110, sort_dicts=False))
-    return text
+    return text.replace("__DATA__", pprint.pformat(client_payload(data), width=110, sort_dicts=False))
+
+
+def build_weechat(data):
+    template = (ROOT / "tools" / "templates" / "weechat_script.py").read_text(encoding="utf-8")
+    payload = client_payload(data)
+    del payload["ircop"]
+    text = template.replace("__VERSION__", repr(data["version"]))
+    return text.replace("__DATA__", pprint.pformat(payload, width=110, sort_dicts=False))
+
+
+def build_irssi(data):
+    template = (ROOT / "tools" / "templates" / "irssi_script.pl").read_text(encoding="utf-8")
+    payload = client_payload(data)
+    del payload["ircop"]
+    # NO: Perl husker ikke rekkefølgen i en hash, så rekkefølgen på «Start en prat» sendes med.
+    # EN: Perl hashes do not keep order, so the order of the chat starters is sent along.
+    payload["starter_order"] = {l: list(v) for l, v in data["starters"].items()}
+    text = template.replace("__VERSION__", data["version"])
+    return text.replace("__DATA__", json.dumps(payload, ensure_ascii=False, indent=1))
 
 
 def hex_sub(text):
@@ -653,6 +763,56 @@ def hex_sub(text):
     for p, code in MASK_PH.items():
         out = out.replace(p, f"@@{code.upper()}@@")
     return out
+
+
+HALLOY_BEGIN = "# >>> ScoutLink"
+HALLOY_END = "# <<< ScoutLink"
+
+
+# NO: Halloy har ingen skript, bare aliaser. Ett alias kan sende én kommando, så ban (ban + kick) er ikke med.
+# SV: Halloy har inga skript, bara alias. Ett alias kan skicka ett kommando, så ban (ban + kick) finns inte med.
+# DA: Halloy har ingen scripts, kun aliaser. Et alias kan sende én kommando, så ban (ban + kick) er ikke med.
+# EN: Halloy has no scripting, only aliases. An alias sends one command, so ban (ban + kick) is left out.
+def build_halloy(data):
+    def h(text):
+        return text.replace("{nick}", "$1").replace("{chan}", "$channel")
+
+    def kick(text):
+        return f"/raw PRIVMSG ChanServ :KICK $channel $1 {h(text)}"
+
+    aliases = []
+    for l, info in data["languages"].items():
+        s = info["short"]
+        for r in data["reasons"]:
+            rid = r["id"]
+            if r["warn_pm"]:
+                aliases.append((f"w{rid}{s}", f"/msg $1 {h(warn_text(data, r, l))}"))
+            else:
+                aliases.append((f"w{rid}{s}", f"/msg $channel {h(warn_text(data, r, l))}"))
+            aliases.append((f"k{rid}{s}", kick(kick_text(data, r, l))))
+        rules = data["endings"][l]["rules"]
+        aliases.append((f"wo{s}", f"/msg $channel $1 - $2- ( {rules} )"))
+        aliases.append((f"ko{s}", f"/raw PRIVMSG ChanServ :KICK $channel $1 $2- ( {rules} )"))
+        for i, text in enumerate(data["starters"][l].values(), 1):
+            aliases.append((f"chat{s}{i}", f"/msg $channel {h(starter_text(text))}"))
+    for w in data["wrong_channel"]:
+        aliases.append((f"wc{w['id']}", f"/msg $channel {h(wc_say(w))}"))
+        aliases.append((f"kc{w['id']}", kick(w["kick"])))
+    for cmd in ("op", "deop", "voice", "devoice"):
+        aliases.append((f"cs{cmd}", f"/raw PRIVMSG ChanServ :{cmd.upper()} $channel $1"))
+    for sc in data["shortcuts"]:
+        aliases.append((sc["name"], f"/me {h(sc['text'])}" if sc["action"] == "me" else f"/msg $channel {h(sc['text'])}"))
+    L = [
+        "# NO: ScoutLink for Halloy. Lim inn i config.toml. Har du allerede [buffer.commands.aliases], kopier bare linjene mellom >>> og <<<.",
+        "# SV: ScoutLink för Halloy. Klistra in i config.toml. Har du redan [buffer.commands.aliases], kopiera bara raderna mellan >>> och <<<.",
+        "# DA: ScoutLink til Halloy. Indsæt i config.toml. Har du allerede [buffer.commands.aliases], så kopier kun linjerne mellem >>> og <<<.",
+        "# EN: ScoutLink for Halloy. Paste into config.toml. If you already have [buffer.commands.aliases], copy only the lines between >>> and <<<.",
+        "[buffer.commands.aliases]",
+        f"{HALLOY_BEGIN} {data['version']}",
+    ]
+    L += [f"{name} = {json.dumps(value, ensure_ascii=False)}" for name, value in aliases]
+    L.append(HALLOY_END)
+    return "\n".join(L) + "\n"
 
 
 def build_hexdroid(data):
@@ -971,6 +1131,7 @@ def build_guide(data, lang):
         L.append("")
         L.extend(f"- {item}" for item in items)
         L.append("")
+    L += support_table(data, lang, "../install/{}.md".format(lang))
     L.append(f"## {tx['guide_pick']}")
     L.append("")
     for task in inst.get("guide", []):
@@ -984,7 +1145,51 @@ def build_guide(data, lang):
         for i, s in enumerate(task["steps"][lang], 1):
             L.append(f"{i}. {s}")
         L.append("")
-        L.append(f"![{task['title'][lang]}](images/{Path(task['image']).name})")
+        if task["images"]:
+            L.append(f"![{task['title'][lang]}](images/{task['images'][lang]})")
+        else:
+            L.append(placeholder_md(task["placeholder"][lang]))
+        L.append("")
+    return "\n".join(L)
+
+
+def support_table(data, lang, install_link):
+    sup = data["installer"]["support"]
+    L = ['<a id="support"></a>', "", f"## {sup['title'][lang]}", ""]
+    L.append(f"| {sup['client_word'][lang]} | {sup['level_word'][lang]} | {sup['runs_on_word'][lang]} |")
+    L.append("|---|---|---|")
+    for c in sup["clients"]:
+        lv = sup["levels"][c["level"]]
+        anchor = re.sub(r"[^a-z0-9]+", "-", c["name"].lower()).strip("-")
+        L.append(f"| [{c['name']}]({install_link}#{anchor}) | {lv['icon']} {lv['label'][lang]} | {c['runs_on']} |")
+    L.append("")
+    for key in ("gold", "silver", "bronze"):
+        lv = sup["levels"][key]
+        L.append(f"- {lv['icon']} **{lv['label'][lang]}**: {lv['text'][lang]}")
+    L.append("")
+    return L
+
+
+def build_install(data, lang):
+    sup = data["installer"]["support"]
+    base = base_url(data)
+    others = " · ".join(f"[{data['ui_texts'][l]['lang_name']}]({l}.md)" for l in data["ui_langs"] if l != lang)
+    L = [f"# {data['installer']['installer']['title']} - {sup['install_title'][lang]}", "",
+         f"{sup['install_intro'][lang]}", "",
+         f"[{data['ui_texts'][lang]['guide_title']}](../guide/{lang}.md) · {others}", ""]
+    L += support_table(data, lang, "")
+    for c in sup["clients"]:
+        lv = sup["levels"][c["level"]]
+        anchor = re.sub(r"[^a-z0-9]+", "-", c["name"].lower()).strip("-")
+        L += [f'<a id="{anchor}"></a>', "", f"## {c['name']}", "",
+              f"{lv['icon']} {lv['label'][lang]} · {c['runs_on']}" + (f" · {c['note'][lang]}" if c.get("note") else ""), ""]
+        for i, s in enumerate(c["steps"][lang], 1):
+            L.append(f"{i}. {s.replace('{base}', base)}")
+        L.append("")
+        if c.get("image"):
+            L.append(f"![{c['name']}](../guide/images/{Path(c['image']).name})")
+        else:
+            L.append(placeholder_md(c["placeholder"][lang]))
         L.append("")
     return "\n".join(L)
 
@@ -993,7 +1198,8 @@ def build_guide_index(data):
     L = [f"# {data['installer']['installer']['title']}", ""]
     for l in data["ui_langs"]:
         tx = data["ui_texts"][l]
-        L.append(f"- [{tx['lang_name']} - {tx['guide_title']}](guide/{l}.md)")
+        sup = data["installer"]["support"]
+        L.append(f"- {tx['lang_name']}: [{sup['install_title'][l]}](install/{l}.md) · [{tx['guide_title']}](guide/{l}.md)")
     L.append("")
     return "\n".join(L)
 
@@ -1010,7 +1216,7 @@ def build_installer_config(data):
         "title": inst["installer"]["title"],
         "publisher": inst["installer"]["publisher"],
         "texts": data["ui_texts"],
-        "guide": [{"id": g["id"], "title": g["title"], "steps": g["steps"], "image": Path(g["image"]).name} for g in inst.get("guide", [])],
+        "guide": [{"id": g["id"], "title": g["title"], "steps": g["steps"], "image": g["images"], "placeholder": g.get("placeholder")} for g in inst.get("guide", [])],
         "scripts": {
             "default_language": data["default_language"],
             "languages": data["languages"],
@@ -1037,9 +1243,15 @@ def build_mirc_oneliner(data):
         "var %d = $mircdir $+ scripts",
         "var %f = %d $+ \\scoutlink.mrc",
         "if (!$isdir(%d)) mkdir $qt(%d)",
+        "var %b = %d $+ \\slboot.mrc",
         "write -c $qt(%f)",
-        f"noop $urlget({url},gf,%f,noop)",
-        ".timer 1 8 load -rs $qt(%f) $chr(124) echo -a ScoutLink OK - høyreklikk på et nick / right-click a nick",
+        # NO: Et lite hjelpescript lastes ned først. Det laster scoutlink.mrc når nedlastingen er ferdig, uansett hvor treg nettet er.
+        # EN: A tiny helper script loads scoutlink.mrc when the download has finished, however slow the network is.
+        "write -c $qt(%b) alias sl.boot $chr(123) if ( $chr(36) $+ urlget( $+ $chr(36) $+ 1).state == ok) .load -rs $qt(%f)"
+        " $chr(124) echo -a ScoutLink $chr(36) $+ iif( $+ $chr(36) $+ isalias(sl),OK - høyreklikk på et nick / right-click a nick,: nedlasting feilet / download failed)"
+        " $chr(124) .timer 1 1 .unload -rs $qt(%b) $chr(125)",
+        ".load -rs $qt(%b)",
+        f"noop $urlget({url},gf,%f,sl.boot)",
         f".timersl.upd 0 {data['update_hours'] * 3600} sl.upd.check",
         "echo -a ScoutLink: laster ned / downloading ...",
     ]
@@ -1054,6 +1266,9 @@ def outputs(data):
         "dist/mirc/scoutlink.mrc": build_mirc(data),
         "dist/hexchat/scoutlink.py": build_hexchat(data),
         "dist/hexdroid/scoutlink.hex": build_hexdroid(data),
+        "dist/weechat/scoutlink-weechat.py": build_weechat(data),
+        "dist/irssi/scoutlink.pl": build_irssi(data),
+        "dist/halloy/scoutlink-halloy.toml": build_halloy(data),
         "dist/version.txt": data["version"] + "\n",
         "dist/mirc-install.txt": build_mirc_oneliner(data),
         "dist/installer-config.json": build_installer_config(data),
@@ -1061,6 +1276,7 @@ def outputs(data):
     }
     for l in data["ui_langs"]:
         files[f"docs/guide/{l}.md"] = build_guide(data, l)
+        files[f"docs/install/{l}.md"] = build_install(data, l)
     if EXTRAS.exists():
         for p in sorted(EXTRAS.rglob("*")):
             if p.is_file():

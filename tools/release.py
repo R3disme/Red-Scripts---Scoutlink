@@ -78,7 +78,10 @@ def notes(tag):
             f"- Windows: [{inst['installer']['exe_name']}-Windows.exe]({base}/{inst['installer']['exe_name']}-Windows.exe)",
             f"- Linux: [{inst['installer']['exe_name']}-Linux]({base}/{inst['installer']['exe_name']}-Linux)",
             f"- Mobil (HexDroid): [scoutlink.hex]({base}/scoutlink.hex)",
-            "", f"[Guide](https://github.com/{repo}/blob/main/docs/GUIDE.md)", ""]
+            f"- WeeChat: [scoutlink-weechat.py]({base}/scoutlink-weechat.py) · irssi: [scoutlink.pl]({base}/scoutlink.pl)"
+            f" · Halloy: [scoutlink-halloy.toml]({base}/scoutlink-halloy.toml)",
+            "", f"[Rask installasjon / Quick install](https://github.com/{repo}/blob/main/docs/install/no.md)"
+            f" · [Guide](https://github.com/{repo}/blob/main/docs/GUIDE.md)", ""]
     print("\n".join(out))
 
 

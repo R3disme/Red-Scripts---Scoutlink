@@ -2,28 +2,35 @@
 
 ## Testet
 
-Testet med `tools/testircd.py`, mIRC 7.86 og HexChat 2.16 (samme Python-tillegg som ZoiteChat).
+Testet mot `tools/testircd.py` i ekte klienter: mIRC 7.86, HexChat 2.16 (samme Python-tillegg som ZoiteChat), WeeChat 4.10, irssi 1.4.5 og Halloy 2026.10.
 
-| Hva | mIRC | HexChat |
-|---|---|---|
-| Installasjonslinjen fra README (laster ned fra siste release og laster scriptet) | OK | - |
-| Høyreklikkmenyen: Advar, Kick, Ban 10 min, Feil kanal, Start en prat, Innstillinger | OK | menyen finnes |
-| Korte kommandoer (`/kspame`, `/kbswears`, `/kbhdated`, `/won`) | OK | OK |
-| `/wcapsn` (advarsel) | OK fra menyen | OK |
-| Ban 10 min setter `*!ident@host`, Hele adressen setter `*!*@host` | OK | OK |
-| `/sl update` | OK | OK |
+| Hva | mIRC | HexChat | WeeChat | irssi | Halloy |
+|---|---|---|---|---|---|
+| Installasjon (linjen fra README, installasjonsprogram eller manuelt) | OK | OK | OK | OK | OK |
+| Advar, kick, egen grunn, feil kanal, Start en prat | OK | OK | OK | OK | OK |
+| Ban, ban hele adressen, ban før kick | OK | OK | OK | OK | finnes ikke |
+| Ban når adressen er ukjent (USERHOST først) | OK | OK | OK | OK | - |
+| ChanServ op/voice, `/rules`, `/regler` | OK | OK | OK | OK | OK |
+| Autosvar på privatmelding | OK | OK | OK | OK | finnes ikke |
+| `/sl update` mot ekte release | OK | OK | OK | OK | - |
 
-Funnet og rettet:
+`tools/test_clients.py` sjekker det samme automatisk ved hver push (30 sjekker).
 
-- mIRC spurte «Run initialization commands?» når scriptet ble lastet, med **Nei** som standardknapp. Oppdateringssjekken starter nå når du kobler til en server, så spørsmålet kommer ikke lenger.
-- `/sl update` i mIRC skrev bare «0.0.1: OK». Nå står det «du har nyeste versjon» (eller feilmeldingen) på språket du har valgt, i både mIRC og ZoiteChat/HexChat.
-- Guiden brukte tegnede illustrasjoner. Nå er det ekte skjermbilder fra mIRC, ett for hvert tema.
+## Gjort i denne runden
+
+- **Installasjonslinjen i mIRC** venter ikke lenger fast 8 sekunder. Den laster scriptet når nedlastingen er ferdig, uansett hvor tregt nettet er.
+- **Ban før kick i mIRC**: kjenner ikke mIRC adressen, spør scriptet serveren først og kicker når banet er satt. Egen grunn lagres i en variabel, så `|` og `$` aldri kjøres.
+- **Beskjeder på alle språk** i ZoiteChat/HexChat og mIRC (ny `messages:` i `scripts.yaml`).
+- **Innstillingsbildet** finnes på alle fire språk, og installasjonsprogrammet viser det som passer.
+- **Nye klienter**: WeeChat og irssi (sølv), Halloy (bronse) med ScoutLink-tema. Installasjonsprogrammet finner og installerer dem.
+- **Støttenivå** (gull, sølv, bronse) og **rask installasjon** på alle fire språk. README er bare lenker.
+- **Plassholdere** i stedet for tegninger der det ikke finnes ekte skjermbilder ennå.
+- **Automatisk test** i workeren.
 
 ## Neste steg
 
-1. **Installasjonslinjen venter fast 8 sekunder** før den laster scriptet. På treg nett (leir, skole) kan filen være tom når den lastes. Bedre: sjekk hvert halve sekund i opptil 30 sekunder om `$urlget(id).state` er `ok`, og last først da. Linjen må holde seg under 900 tegn.
-2. **Kick kan komme før ban** når mIRC ikke kjenner adressen til nicket ennå (`/ban` venter på svar fra serveren, kicket sendes med en gang). Bedre: hvis `$address(nick,0)` er tom, send kicket når banet er satt. Lagre grunnen i en variabel i stedet for å sende den gjennom en timer, så egen grunn med `|` eller `$` ikke kan kjøres som kommando.
-3. **Mobilbildet i guiden** er fortsatt en illustrasjon. Ta et ekte skjermbilde fra HexDroid.
-4. **Innstillinger i installasjonsprogrammet**: vis et ekte bilde av menyen for språket som er valgt, ikke bare det norske.
-5. **Automatisk test i CI**: start `tools/testircd.py`, last `dist/hexchat/scoutlink.py` i en enkel Python-klient som later som den er HexChat, og sjekk at hver kommando sender riktig linje. Da oppdages feil før release.
-6. **Flere språk i meldingene i ZoiteChat/HexChat**: noen meldinger (for eksempel «oppdatert til ..., laster inn på nytt») er bare på norsk.
+1. **Ekte skjermbilder** for HexDroid, ZoiteChat, WeeChat og irssi (plassholderne i guiden og hurtigguiden).
+2. **Ban i Halloy**: Halloy kan bare sende én kommando per alias. Hvis ScoutLink bruker Anope, kan `ChanServ BAN #kanal +10m nick grunn` gjøre ban og kick i én kommando. Sjekk med `/msg ChanServ HELP BAN` på ScoutLink først.
+3. **AdiIRC** bruker mIRC-script og kan trolig bruke `scoutlink.mrc` som det er. Ikke testet.
+4. **Språk i WeeChat og irssi fra installasjonsprogrammet**: i dag velger du språk med `/sl lang`.
+5. **Oppdatering i WeeChat og irssi** er testet til «du har nyeste versjon». Selve nedlastingen kan først testes når en release har `scoutlink-weechat.py` og `scoutlink.pl`.
