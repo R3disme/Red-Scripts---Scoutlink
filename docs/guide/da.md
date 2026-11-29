@@ -1,6 +1,6 @@
 # ScoutLink Scripts - Sådan bruger du ScoutLink
 
-Denne installation er version 0.0.3 · [Åbn downloadsiden](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest) · [Norsk](no.md) · [Svenska](sv.md) · [English](en.md)
+Denne installation er version 0.0.4 · [Åbn downloadsiden](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest) · [Norsk](no.md) · [Svenska](sv.md) · [English](en.md)
 
 <a id="features"></a>
 
@@ -32,12 +32,10 @@ Denne installation er version 0.0.3 · [Åbn downloadsiden](https://github.com/R
 | [WeeChat](../install/da.md#weechat) | 🥈 Sølv | Linux, macOS |
 | [irssi](../install/da.md#irssi) | 🥈 Sølv | Linux, macOS |
 | [Halloy](../install/da.md#halloy) | 🥉 Bronze | Windows, Linux, macOS |
-| [halloy-scoutlink](../../README.md#halloy-scoutlink) | 🧪 Test | Linux |
 
 - 🥇 **Guld**: Højreklikmenu, alle kommandoer, ban før kick, autosvar, og scriptet opdaterer sig selv.
 - 🥈 **Sølv**: Alle kommandoer, ban før kick, autosvar og opdateringer, men ingen højreklikmenu.
 - 🥉 **Bronze**: Advar, kick, forkert kanal, Start en snak og ChanServ som korte kommandoer. Ingen ban og intet autosvar, og du opdaterer selv.
-- 🧪 **Test**: Egen Halloy-version med ScoutLink-panel ved højreklik, ban før kick, autosvar, indstillinger bag tandhjulet og egne grupper for IRCop og op. Privat testversion som opdateres med nye versioner, se [README](../../README.md#halloy-scoutlink).
 
 ## Hvad vil du gøre?
 
