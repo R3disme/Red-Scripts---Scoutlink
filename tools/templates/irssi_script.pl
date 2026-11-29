@@ -76,27 +76,29 @@ sub kick {
 }
 
 sub ban_now {
-    my ($server, $chan, $nick, $kind, $text, $userhost) = @_;
+    my ($server, $chan, $nick, $kind, $text, $minutes, $userhost) = @_;
     my ($user, $host) = split /\@/, $userhost, 2;
     my $mask = $kind eq 'ident' ? "*!$user\@$host" : "*!*\@$host";
     send_cmd($server, "MODE $chan +b $mask");
     kick($server, $chan, $nick, $text);
+    return unless $minutes > 0;
     my $tag = $server->{tag};
-    Irssi::timeout_add_once($DATA->{kickban}{minutes} * 60 * 1000, sub {
+    Irssi::timeout_add_once($minutes * 60 * 1000, sub {
         my $s = Irssi::server_find_tag($tag);
         $s->command("MODE $chan -b $mask") if $s;
     }, undef);
 }
 
 sub kickban {
-    my ($server, $chan, $nick, $kind, $text) = @_;
+    my ($server, $chan, $nick, $kind, $text, $minutes) = @_;
+    $minutes = $DATA->{kickban}{minutes} unless defined $minutes;
     my $c = $server->channel_find($chan);
     my $n = $c ? $c->nick_find($nick) : undef;
     if ($n && $n->{host} && $n->{host} =~ /\@/) {
-        ban_now($server, $chan, $nick, $kind, $text, $n->{host});
+        ban_now($server, $chan, $nick, $kind, $text, $minutes, $n->{host});
         return;
     }
-    $pending{ $server->{tag} . "\t" . lc $nick } = [$chan, $nick, $kind, $text];
+    $pending{ $server->{tag} . "\t" . lc $nick } = [$chan, $nick, $kind, $text, $minutes];
     $server->send_raw("USERHOST $nick");
 }
 
@@ -117,6 +119,41 @@ sub on_302 {
     Irssi::signal_stop() if $hit;
 }
 
+sub parse_minutes {
+    my ($w) = @_;
+    return 0 if $w =~ /^(perm|permanent|0)$/i;
+    return $w + 0 if $w =~ /^\d+$/ && $w > 0;
+    return undef;
+}
+
+sub timed_ban {
+    my ($server, $chan, $nick, $word, $rid) = @_;
+    my $minutes = parse_minutes($word);
+    return usage() unless defined $minutes;
+    my $lang = lang_now();
+    my $end = $DATA->{endings}{$lang}{ban};
+    my $text = $end;
+    if (length $rid) {
+        my $r = find_by($DATA->{reasons}, $rid) or return usage();
+        $text = fill($r->{kick}{$lang}, $nick, $chan) . " ( $end )";
+    }
+    if ($minutes == 0) {
+        my $c = $server->channel_find($chan);
+        return say_me(msg_t('ban_perm_ops')) unless $c && $c->{chanop};
+    }
+    return kickban($server, $chan, $nick, 'ident', $text, $minutes);
+}
+
+sub quick_list {
+    my $lang = lang_now();
+    my $ci = 0;
+    for my $cat (@{ $DATA->{quickchat}{$lang} }) {
+        $ci++;
+        my $ii = 0;
+        Irssi::print("  $ci $cat->{category}: " . join(', ', map { ++$ii . "=$_->{label}" } @{ $cat->{items} }));
+    }
+}
+
 sub warn_user {
     my ($server, $r, $lang, $nick, $chan) = @_;
     my $body = fill($r->{warn}{$lang}, $nick, $chan);
@@ -133,6 +170,7 @@ sub usage {
     Irssi::print("  /w<reason><lang> <nick>   /k<reason><lang> <nick>   /kb<reason><lang> <nick>   /kbh<reason><lang> <nick>");
     Irssi::print("  /wo<lang> /ko<lang> /kbo<lang> /kbho<lang> <nick> <text>");
     Irssi::print("  /wc<id> /kc<id> <nick>   /sl start <lang> <nr> <nick>   /sl op|deop|voice|devoice <nick>");
+    Irssi::print("  /slban <nick> <minutes|perm> [reason-id]   /sl quick [<lang>] <category> <nr>");
     Irssi::print("  /sl update   /sl autoreply   /sl lang <" . join('|', sort keys %{ $DATA->{languages} }) . ">   /sl version");
     Irssi::print("  " . msg_t('reasons') . ": " . join(', ', map { $_->{id} } @{ $DATA->{reasons} }));
     Irssi::print("  " . msg_t('langs') . ": " . join(', ', map { "$_ ($DATA->{languages}{$_}{short})" } sort keys %{ $DATA->{languages} }));
@@ -181,6 +219,18 @@ sub run {
         return usage() unless $w;
         return send_cmd($server, "MSG $chan $nick - " . fill($w->{say}, $nick, $chan)) if $act eq 'wc';
         return kick($server, $chan, $nick, fill($w->{kick}, $nick, $chan));
+    }
+    if ($act eq 'ban' && @a >= 2) {
+        return timed_ban($server, $chan, $a[0], $a[1], $a[2] // '');
+    }
+    if ($act eq 'quick') {
+        return quick_list() if @a < 2;
+        my $lang = @a > 2 ? (code($a[0]) or return usage()) : lang_now();
+        my ($ci, $ii) = @a > 2 ? @a[1, 2] : @a[0, 1];
+        my $cat = $DATA->{quickchat}{$lang}[$ci - 1] or return usage();
+        my $item = $cat->{items}[$ii - 1] or return usage();
+        (my $out = $item->{text}) =~ s/\{chan\}/$chan/g;
+        return send_cmd($server, "MSG $chan $out");
     }
     if ($act eq 'start' && @a >= 3) {
         my $lang = code($a[0]) or return usage();
@@ -331,6 +381,7 @@ for my $lang (keys %{ $DATA->{languages} }) {
     alias("kbo$s", ['kbo', $lang], 1);
     alias("kbho$s", ['kbho', $lang], 1);
 }
+alias('slban', ['ban'], 1);
 for my $w (@{ $DATA->{wrong_channel} }) {
     alias("wc$w->{id}", ['wc', $w->{id}]);
     alias("kc$w->{id}", ['kc', $w->{id}]);

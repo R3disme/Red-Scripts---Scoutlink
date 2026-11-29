@@ -16,6 +16,8 @@ on LOAD {
   set %sl_pk $map()
   set %sl_pc $map()
   set %sl_pt $map()
+  set %sl_pd $map()
+  set %sl_dur 600000
   set %sl_seen $map()
   set %sl_ex $map()
   set %sl_mode w
@@ -123,6 +125,35 @@ on LOAD {
   setat %sl_m st.da.16 @@NICK@@, dyrker du nogen sport ved siden af spejder?
   setat %sl_m st.da.17 @@NICK@@, hvad er det flotteste sted, du har været i naturen?
   setat %sl_m st.da.18 @@NICK@@, har du sovet i telt? Hvordan gik det? :)
+  setat %sl_m qc.da.1.1 Velkommen til @@CHAN@@! Det er hyggeligt, at du er her :)
+  setat %sl_m qc.da.1.2 Hej og goddag! Dejligt at se dig her i @@CHAN@@
+  setat %sl_m qc.da.1.3 Er du ny her? Spørg endelig om hvad som helst, vi hjælper dig :)
+  setat %sl_m qc.da.1.4 God dag, spejdervenner! Hvordan går det med jer i dag?
+  setat %sl_m qc.da.1.5 Hvor er det hyggeligt, at du kiggede forbi @@CHAN@@ i dag!
+  setat %sl_m qc.da.1.6 Velkommen tilbage! Dejligt at se dig igen :)
+  setat %sl_m qc.da.2.1 Husk at læse vores regler på https://www.scoutlink.net/rules
+  setat %sl_m qc.da.2.2 Læs sikkerhedsinformationen på https://www.scoutlink.net/safety/ før du chatter
+  setat %sl_m qc.da.2.3 Del aldrig telefonnummer, adresse eller adgangskode i chatten, hverken her eller privat
+  setat %sl_m qc.da.2.4 Husk at være sød og høflig over for alle i @@CHAN@@
+  setat %sl_m qc.da.2.5 Grimt sprog hører ikke til her, tak fordi du holder tonen god
+  setat %sl_m qc.da.2.6 Mød aldrig nogen, du har truffet på nettet, uden at en voksen ved det
+  setat %sl_m qc.da.3.1 Har du brug for hjælp? Skriv i kanalen #help, så kommer en voksen og hjælper dig
+  setat %sl_m qc.da.3.2 Du kan komme ind i en kanal ved at skrive /join og navnet, for eksempel /join #scandinavia
+  setat %sl_m qc.da.3.3 Vil du have et eget kaldenavn? Skriv /nick og det navn, du vil have, for eksempel /nick Ole
+  setat %sl_m qc.da.3.4 Du kan registrere dit kaldenavn med /msg NickServ REGISTER adgangskode e-mail, men spørg en voksen først
+  setat %sl_m qc.da.3.5 Vil du tale et andet sprog? Skriv /list for at se alle kanalerne
+  setat %sl_m qc.da.3.6 Har du et spørgsmål om ScoutLink? Se https://www.scoutlink.net eller spørg her i kanalen
+  setat %sl_m qc.da.4.1 Fortæl endelig lidt om din spejdergruppe, det vil vi gerne høre!
+  setat %sl_m qc.da.4.2 Hvor flot! Fortæl mere :)
+  setat %sl_m qc.da.4.3 Hvad synes I andre? Alle er velkomne til at være med i snakken!
+  setat %sl_m qc.da.4.4 Det blev lidt stille her, hvad har I lavet i spejder på det seneste?
+  setat %sl_m qc.da.4.5 Godt klaret, alle sammen, I er seje!
+  setat %sl_m qc.da.4.6 Tak fordi du er så rar at snakke med :)
+  setat %sl_m qc.da.5.1 Farvel og tak for snakken, kom endelig snart igen :)
+  setat %sl_m qc.da.5.2 Godnat og sov godt!
+  setat %sl_m qc.da.5.3 Jeg må desværre gå nu, god fornøjelse videre, alle sammen!
+  setat %sl_m qc.da.5.4 Vi ses snart! Hav en dejlig dag :)
+  setat %sl_m qc.da.5.5 God tur videre, og vær beredt!
   setat %sl_m end.rules.da Læs vores regler på www.scoutlink.net/rules
   setat %sl_m end.ban.da For mere information, se www.scoutlink.net/banned
   setat %sl_m st.no.1 @@NICK@@, hva synes du er den aller artigste speideraktiviteten?
@@ -143,6 +174,35 @@ on LOAD {
   setat %sl_m st.no.16 @@NICK@@, driver du med noe sport ved siden av speideren?
   setat %sl_m st.no.17 @@NICK@@, hva er det fineste stedet du har vært i naturen?
   setat %sl_m st.no.18 @@NICK@@, har du sovet i telt? Hvordan gikk det? :)
+  setat %sl_m qc.no.1.1 Velkommen til @@CHAN@@! Hyggelig at du er her :)
+  setat %sl_m qc.no.1.2 Hei og hallo! Fint å se deg her i @@CHAN@@
+  setat %sl_m qc.no.1.3 Er du ny her? Spør gjerne om hva som helst, vi hjelper deg :)
+  setat %sl_m qc.no.1.4 God dag, speidervenner! Hvordan går det med dere i dag?
+  setat %sl_m qc.no.1.5 Så hyggelig at du kom innom @@CHAN@@ i dag!
+  setat %sl_m qc.no.1.6 Velkommen tilbake! Så fint å se deg igjen :)
+  setat %sl_m qc.no.2.1 Husk å lese reglene våre på https://www.scoutlink.net/rules
+  setat %sl_m qc.no.2.2 Les sikkerhetsinformasjonen på https://www.scoutlink.net/safety/ før du chatter
+  setat %sl_m qc.no.2.3 Ikke del telefonnummer, adresse eller passord i chatten, hverken her eller privat
+  setat %sl_m qc.no.2.4 Husk å være snill og høflig mot alle i @@CHAN@@
+  setat %sl_m qc.no.2.5 Stygt språk hører ikke hjemme her, takk for at du holder tonen god
+  setat %sl_m qc.no.2.6 Møt aldri noen du har truffet på nettet uten at en voksen vet om det
+  setat %sl_m qc.no.3.1 Trenger du hjelp? Skriv i kanalen #help, så kommer en voksen og hjelper deg
+  setat %sl_m qc.no.3.2 Du kan bli med i en kanal ved å skrive /join og navnet, for eksempel /join #scandinavia
+  setat %sl_m qc.no.3.3 Vil du ha et eget kallenavn? Skriv /nick og navnet du vil ha, for eksempel /nick Ola
+  setat %sl_m qc.no.3.4 Du kan registrere kallenavnet ditt med /msg NickServ REGISTER passord e-post, men spør en voksen først
+  setat %sl_m qc.no.3.5 Vil du snakke et annet språk? Skriv /list for å se alle kanalene
+  setat %sl_m qc.no.3.6 Har du et spørsmål om ScoutLink? Se https://www.scoutlink.net eller spør her i kanalen
+  setat %sl_m qc.no.4.1 Fortell gjerne litt om speidergruppa di, det vil vi gjerne høre!
+  setat %sl_m qc.no.4.2 Så flott! Fortell mer :)
+  setat %sl_m qc.no.4.3 Hva synes dere andre? Alle er velkomne til å bli med i praten!
+  setat %sl_m qc.no.4.4 Det ble litt stille her, hva har dere gjort på speideren i det siste?
+  setat %sl_m qc.no.4.5 Bra jobbet, alle sammen, dere er flotte!
+  setat %sl_m qc.no.4.6 Takk for at du er så hyggelig å prate med :)
+  setat %sl_m qc.no.5.1 Hadet bra! Takk for praten, kom gjerne tilbake snart :)
+  setat %sl_m qc.no.5.2 God natt og sov godt!
+  setat %sl_m qc.no.5.3 Jeg må dessverre gå nå, ha det gøy videre, alle sammen!
+  setat %sl_m qc.no.5.4 Snakkes snart! Ha en fin dag :)
+  setat %sl_m qc.no.5.5 Ha en fin tur videre, og vær beredt!
   setat %sl_m end.rules.no Les reglene våre på www.scoutlink.net/rules
   setat %sl_m end.ban.no For mer informasjon, se www.scoutlink.net/banned
   setat %sl_m st.sv.1 @@NICK@@, vad tycker du är den roligaste scoutaktiviteten?
@@ -163,6 +223,35 @@ on LOAD {
   setat %sl_m st.sv.16 @@NICK@@, håller du på med någon sport vid sidan av scouterna?
   setat %sl_m st.sv.17 @@NICK@@, vilket är det finaste stället du har varit på i naturen?
   setat %sl_m st.sv.18 @@NICK@@, har du sovit i tält? Hur gick det? :)
+  setat %sl_m qc.sv.1.1 Välkommen till @@CHAN@@! Vad kul att du är här :)
+  setat %sl_m qc.sv.1.2 Hej och hallå! Roligt att se dig här i @@CHAN@@
+  setat %sl_m qc.sv.1.3 Är du ny här? Fråga gärna vad som helst, vi hjälper dig :)
+  setat %sl_m qc.sv.1.4 God dag, scoutkompisar! Hur mår ni idag?
+  setat %sl_m qc.sv.1.5 Vad kul att du tittade in i @@CHAN@@ idag!
+  setat %sl_m qc.sv.1.6 Välkommen tillbaka! Kul att se dig igen :)
+  setat %sl_m qc.sv.2.1 Kom ihåg att läsa våra regler på https://www.scoutlink.net/rules
+  setat %sl_m qc.sv.2.2 Läs säkerhetsinformationen på https://www.scoutlink.net/safety/ innan du chattar
+  setat %sl_m qc.sv.2.3 Dela aldrig telefonnummer, adress eller lösenord i chatten, varken här eller privat
+  setat %sl_m qc.sv.2.4 Kom ihåg att vara snäll och artig mot alla i @@CHAN@@
+  setat %sl_m qc.sv.2.5 Fult språk hör inte hemma här, tack för att du håller en bra ton
+  setat %sl_m qc.sv.2.6 Träffa aldrig någon du bara känner från nätet utan att en vuxen vet om det
+  setat %sl_m qc.sv.3.1 Behöver du hjälp? Skriv i kanalen #help, så kommer en vuxen och hjälper dig
+  setat %sl_m qc.sv.3.2 Du går med i en kanal genom att skriva /join och namnet, till exempel /join #scandinavia
+  setat %sl_m qc.sv.3.3 Vill du ha ett eget smeknamn? Skriv /nick och namnet du vill ha, till exempel /nick Olle
+  setat %sl_m qc.sv.3.4 Du kan registrera ditt smeknamn med /msg NickServ REGISTER lösenord e-post, men fråga en vuxen först
+  setat %sl_m qc.sv.3.5 Vill du prata ett annat språk? Skriv /list för att se alla kanaler
+  setat %sl_m qc.sv.3.6 Har du en fråga om ScoutLink? Titta på https://www.scoutlink.net eller fråga här i kanalen
+  setat %sl_m qc.sv.4.1 Berätta gärna lite om din scoutkår, det vill vi gärna höra!
+  setat %sl_m qc.sv.4.2 Vad bra! Berätta mer :)
+  setat %sl_m qc.sv.4.3 Vad tycker ni andra? Alla får vara med i snacket!
+  setat %sl_m qc.sv.4.4 Det blev lite tyst här, vad har ni gjort på scouterna på sistone?
+  setat %sl_m qc.sv.4.5 Bra jobbat allihop, ni är fantastiska!
+  setat %sl_m qc.sv.4.6 Tack för att du är så trevlig att prata med :)
+  setat %sl_m qc.sv.5.1 Hej då och tack för snacket, kom gärna tillbaka snart :)
+  setat %sl_m qc.sv.5.2 Godnatt och sov gott!
+  setat %sl_m qc.sv.5.3 Jag måste tyvärr gå nu, ha det kul allihop!
+  setat %sl_m qc.sv.5.4 Vi ses snart! Ha en fin dag :)
+  setat %sl_m qc.sv.5.5 Ha en fin tur vidare, och var redo!
   setat %sl_m end.rules.sv Läs reglerna på www.scoutlink.net/rules
   setat %sl_m end.ban.sv För mer information, se www.scoutlink.net/banned
   setat %sl_m st.en.1 @@NICK@@, what is your favourite Scouting activity?
@@ -181,6 +270,35 @@ on LOAD {
   setat %sl_m st.en.14 @@NICK@@, do you do any sport besides Scouting?
   setat %sl_m st.en.15 @@NICK@@, what is the most beautiful place you have been in nature?
   setat %sl_m st.en.16 @@NICK@@, have you slept in a tent? How did it go? :)
+  setat %sl_m qc.en.1.1 Welcome to @@CHAN@@! Great to have you here :)
+  setat %sl_m qc.en.1.2 Hello and hi! Nice to see you in @@CHAN@@
+  setat %sl_m qc.en.1.3 Are you new here? Ask us anything, we are happy to help :)
+  setat %sl_m qc.en.1.4 Good day, fellow Scouts! How is everyone doing today?
+  setat %sl_m qc.en.1.5 So glad you popped into @@CHAN@@ today!
+  setat %sl_m qc.en.1.6 Welcome back! Lovely to see you again :)
+  setat %sl_m qc.en.2.1 Please remember to read our rules at https://www.scoutlink.net/rules
+  setat %sl_m qc.en.2.2 Read the safety info at https://www.scoutlink.net/safety/ before you chat
+  setat %sl_m qc.en.2.3 Never share your phone number, address or passwords in the chat, here or in private
+  setat %sl_m qc.en.2.4 Please be kind and polite to everyone in @@CHAN@@
+  setat %sl_m qc.en.2.5 Bad language does not belong here, thanks for keeping the chat friendly
+  setat %sl_m qc.en.2.6 Never meet anyone you only know from the internet without a grown-up knowing
+  setat %sl_m qc.en.3.1 Need help? Write in the channel #help and a grown-up will come and help you
+  setat %sl_m qc.en.3.2 You can join a channel by typing /join and its name, for example /join #english
+  setat %sl_m qc.en.3.3 Want a nickname of your own? Type /nick and the name you want, for example /nick Sam
+  setat %sl_m qc.en.3.4 You can register your nickname with /msg NickServ REGISTER password email, but ask a grown-up first
+  setat %sl_m qc.en.3.5 Want to chat in another language? Type /list to see all the channels
+  setat %sl_m qc.en.3.6 Got a question about ScoutLink? Have a look at https://www.scoutlink.net or ask here in the channel
+  setat %sl_m qc.en.4.1 Tell us a bit about your Scout group, we would love to hear it!
+  setat %sl_m qc.en.4.2 That sounds great! Tell us more :)
+  setat %sl_m qc.en.4.3 What do the rest of you think? Everyone is welcome to join in!
+  setat %sl_m qc.en.4.4 It got a bit quiet in here, what have you been up to at Scouts lately?
+  setat %sl_m qc.en.4.5 Well done, everyone, you are awesome!
+  setat %sl_m qc.en.4.6 Thank you for being so nice to talk to :)
+  setat %sl_m qc.en.5.1 Goodbye and thanks for the chat, come back soon :)
+  setat %sl_m qc.en.5.2 Good night and sleep well!
+  setat %sl_m qc.en.5.3 I am afraid I have to go now, have fun, everyone!
+  setat %sl_m qc.en.5.4 See you soon! Have a lovely day :)
+  setat %sl_m qc.en.5.5 Have a great trip, and be prepared!
   setat %sl_m end.rules.en Read our rules at www.scoutlink.net/rules
   setat %sl_m end.ban.en For more information go to www.scoutlink.net/banned
   setat %sl_m ir.0 MODE @@CHAN@@ +a @@NICK@@
@@ -267,6 +385,7 @@ alias sl_act {
     setat %sl_pk %lk %k
     setat %sl_pc %lk %c
     setat %sl_pt %lk %sl_t
+    setat %sl_pd %lk %sl_dur
     raw USERHOST %n
   }
 }
@@ -282,12 +401,13 @@ on NUMERIC {
   set -l %h $re_group($text, "([^\s:=*]+)\*?=[+-]([^\s@]+)@(\S+)", 3)
   set -l %c $get(%sl_pc, %lk)
   set -l %t $get(%sl_pt, %lk)
+  set -l %d $get(%sl_pd, %lk)
   setat %sl_pk %lk 0
   if (%pk == kbi || %pk == kbh) {
     if (%pk == kbi) { set -l %mask *!%u@%h } else { set -l %mask *!*@%h }
     raw MODE %c +b %mask
     raw PRIVMSG ChanServ :KICK %c %nk %t
-    timer 600000 sl_unban %c %mask
+    if (%d != 0) { timer %d sl_unban %c %mask }
   }
   else {
     set -l %t $replace(%t, @@MI@@, *!%u@%h)
@@ -481,6 +601,23 @@ alias sl_wc {
   toast Sendt
 }
 
+alias sl_quick { sl_act say qc.%sl_lang.$1.$2 %sl_nick %sl_chan | toast Sendt }
+alias sl_setdur { set %sl_dur $1 | toast OK }
+
+alias slban {
+  if (!$1 || !$2) { toast Bruk: /slban nick 5, 30, 60, 1440 eller perm | return }
+  set -l %prev %sl_dur
+  if ($2 == perm) { set %sl_dur 0 }
+  elseif ($2 == 5) { set %sl_dur 300000 }
+  elseif ($2 == 10) { set %sl_dur 600000 }
+  elseif ($2 == 30) { set %sl_dur 1800000 }
+  elseif ($2 == 60) { set %sl_dur 3600000 }
+  elseif ($2 == 1440) { set %sl_dur 86400000 }
+  else { toast Bruk: /slban nick 5, 30, 60, 1440 eller perm | return }
+  if ($3) { sl_act kbi b.$3.%sl_lang $1 $chan } else { sl_act kbi - $1 $chan ( $get(%sl_m, end.ban.%sl_lang) ) }
+  set %sl_dur %prev
+}
+
 alias sl_start { sl_act say st.%sl_lang.$1 %sl_nick %sl_chan | toast Sendt }
 alias sl_cs { sl_act cs $1 %sl_nick %sl_chan | toast Sendt }
 
@@ -535,6 +672,15 @@ alias sl_draw_da {
         button "#dutch" sl_wc dut
         button "#international" sl_wc int
       }
+      text "Ban (vælg tid)" bold
+      row gap 6 wrap {
+        button "Ban 10 min" sl_setdur 600000
+        button "5 minutter" sl_setdur 300000
+        button "30 minutter" sl_setdur 1800000
+        button "1 time" sl_setdur 3600000
+        button "24 timer" sl_setdur 86400000
+        button "Permanent (kun for ops)" sl_setdur 0
+      }
       text "Start en snak" bold
       row gap 6 wrap {
         button "Aktivitet" sl_start 1
@@ -555,6 +701,51 @@ alias sl_draw_da {
         button "Sport" sl_start 16
         button "Natur" sl_start 17
         button "Telt" sl_start 18
+      }
+      text "Hurtigchat" bold
+      text "Hilsen"
+      row gap 6 wrap {
+        button "Velkommen" sl_quick 1 1
+        button "Hej" sl_quick 1 2
+        button "Ny her" sl_quick 1 3
+        button "God dag" sl_quick 1 4
+        button "Hyggeligt" sl_quick 1 5
+        button "Tilbage" sl_quick 1 6
+      }
+      text "Regler"
+      row gap 6 wrap {
+        button "Reglerne" sl_quick 2 1
+        button "Sikkerhed" sl_quick 2 2
+        button "Personlig info" sl_quick 2 3
+        button "Vær sød" sl_quick 2 4
+        button "Grimt sprog" sl_quick 2 5
+        button "Fremmede" sl_quick 2 6
+      }
+      text "Hjælp"
+      row gap 6 wrap {
+        button "Brug for hjælp" sl_quick 3 1
+        button "Kom med" sl_quick 3 2
+        button "Kaldenavn" sl_quick 3 3
+        button "Registrere" sl_quick 3 4
+        button "Andet sprog" sl_quick 3 5
+        button "Spørgsmål" sl_quick 3 6
+      }
+      text "Hold snakken i gang"
+      row gap 6 wrap {
+        button "Fortæl" sl_quick 4 1
+        button "Hvor flot" sl_quick 4 2
+        button "Hvad synes I" sl_quick 4 3
+        button "Stille" sl_quick 4 4
+        button "Godt klaret" sl_quick 4 5
+        button "Tak" sl_quick 4 6
+      }
+      text "Farvel"
+      row gap 6 wrap {
+        button "Farvel" sl_quick 5 1
+        button "Godnat" sl_quick 5 2
+        button "Må gå" sl_quick 5 3
+        button "Vi ses" sl_quick 5 4
+        button "Vær beredt" sl_quick 5 5
       }
       text "ChanServ" bold
       row gap 6 wrap {
@@ -607,6 +798,15 @@ alias sl_draw_no {
         button "#dutch" sl_wc dut
         button "#international" sl_wc int
       }
+      text "Ban (velg tid)" bold
+      row gap 6 wrap {
+        button "Ban 10 min" sl_setdur 600000
+        button "5 minutter" sl_setdur 300000
+        button "30 minutter" sl_setdur 1800000
+        button "1 time" sl_setdur 3600000
+        button "24 timer" sl_setdur 86400000
+        button "Permanent (bare for ops)" sl_setdur 0
+      }
       text "Start en prat" bold
       row gap 6 wrap {
         button "Aktivitet" sl_start 1
@@ -627,6 +827,51 @@ alias sl_draw_no {
         button "Sport" sl_start 16
         button "Natur" sl_start 17
         button "Telt" sl_start 18
+      }
+      text "Hurtigchat" bold
+      text "Hilsen"
+      row gap 6 wrap {
+        button "Velkommen" sl_quick 1 1
+        button "Hei" sl_quick 1 2
+        button "Ny her" sl_quick 1 3
+        button "God dag" sl_quick 1 4
+        button "Hyggelig" sl_quick 1 5
+        button "Tilbake" sl_quick 1 6
+      }
+      text "Regler"
+      row gap 6 wrap {
+        button "Reglene" sl_quick 2 1
+        button "Sikkerhet" sl_quick 2 2
+        button "Personlig info" sl_quick 2 3
+        button "Vær snill" sl_quick 2 4
+        button "Stygt språk" sl_quick 2 5
+        button "Fremmede" sl_quick 2 6
+      }
+      text "Hjelp"
+      row gap 6 wrap {
+        button "Trenger hjelp" sl_quick 3 1
+        button "Bli med" sl_quick 3 2
+        button "Kallenavn" sl_quick 3 3
+        button "Registrere" sl_quick 3 4
+        button "Annet språk" sl_quick 3 5
+        button "Spørsmål" sl_quick 3 6
+      }
+      text "Hold praten i gang"
+      row gap 6 wrap {
+        button "Fortell" sl_quick 4 1
+        button "Så flott" sl_quick 4 2
+        button "Hva synes dere" sl_quick 4 3
+        button "Stille" sl_quick 4 4
+        button "Bra jobbet" sl_quick 4 5
+        button "Takk" sl_quick 4 6
+      }
+      text "Farvel"
+      row gap 6 wrap {
+        button "Hadet" sl_quick 5 1
+        button "God natt" sl_quick 5 2
+        button "Må gå" sl_quick 5 3
+        button "Snakkes" sl_quick 5 4
+        button "Vær beredt" sl_quick 5 5
       }
       text "ChanServ" bold
       row gap 6 wrap {
@@ -679,6 +924,15 @@ alias sl_draw_sv {
         button "#dutch" sl_wc dut
         button "#international" sl_wc int
       }
+      text "Ban (välj tid)" bold
+      row gap 6 wrap {
+        button "Banna 10 min" sl_setdur 600000
+        button "5 minuter" sl_setdur 300000
+        button "30 minuter" sl_setdur 1800000
+        button "1 timme" sl_setdur 3600000
+        button "24 timmar" sl_setdur 86400000
+        button "Permanent (bara för ops)" sl_setdur 0
+      }
       text "Starta ett samtal" bold
       row gap 6 wrap {
         button "Aktivitet" sl_start 1
@@ -699,6 +953,51 @@ alias sl_draw_sv {
         button "Sport" sl_start 16
         button "Natur" sl_start 17
         button "Tält" sl_start 18
+      }
+      text "Snabbchatt" bold
+      text "Hälsningar"
+      row gap 6 wrap {
+        button "Välkommen" sl_quick 1 1
+        button "Hej" sl_quick 1 2
+        button "Ny här" sl_quick 1 3
+        button "God dag" sl_quick 1 4
+        button "Vad kul" sl_quick 1 5
+        button "Tillbaka" sl_quick 1 6
+      }
+      text "Regler"
+      row gap 6 wrap {
+        button "Reglerna" sl_quick 2 1
+        button "Säkerhet" sl_quick 2 2
+        button "Personlig info" sl_quick 2 3
+        button "Var snäll" sl_quick 2 4
+        button "Fult språk" sl_quick 2 5
+        button "Främlingar" sl_quick 2 6
+      }
+      text "Hjälp"
+      row gap 6 wrap {
+        button "Behöver hjälp" sl_quick 3 1
+        button "Gå med" sl_quick 3 2
+        button "Smeknamn" sl_quick 3 3
+        button "Registrera" sl_quick 3 4
+        button "Annat språk" sl_quick 3 5
+        button "Fråga" sl_quick 3 6
+      }
+      text "Håll samtalet igång"
+      row gap 6 wrap {
+        button "Berätta" sl_quick 4 1
+        button "Vad bra" sl_quick 4 2
+        button "Vad tycker ni" sl_quick 4 3
+        button "Tyst" sl_quick 4 4
+        button "Bra jobbat" sl_quick 4 5
+        button "Tack" sl_quick 4 6
+      }
+      text "Hej då"
+      row gap 6 wrap {
+        button "Hej då" sl_quick 5 1
+        button "Godnatt" sl_quick 5 2
+        button "Måste gå" sl_quick 5 3
+        button "Vi ses" sl_quick 5 4
+        button "Var redo" sl_quick 5 5
       }
       text "ChanServ" bold
       row gap 6 wrap {
@@ -751,6 +1050,15 @@ alias sl_draw_en {
         button "#dutch" sl_wc dut
         button "#international" sl_wc int
       }
+      text "Ban (pick a time)" bold
+      row gap 6 wrap {
+        button "Ban 10 min" sl_setdur 600000
+        button "5 minutes" sl_setdur 300000
+        button "30 minutes" sl_setdur 1800000
+        button "1 hour" sl_setdur 3600000
+        button "24 hours" sl_setdur 86400000
+        button "Permanent (ops only)" sl_setdur 0
+      }
       text "Start a chat" bold
       row gap 6 wrap {
         button "Activity" sl_start 1
@@ -769,6 +1077,51 @@ alias sl_draw_en {
         button "Sport" sl_start 14
         button "Nature" sl_start 15
         button "Tent" sl_start 16
+      }
+      text "Quick chat" bold
+      text "Greetings"
+      row gap 6 wrap {
+        button "Welcome" sl_quick 1 1
+        button "Hello" sl_quick 1 2
+        button "New here" sl_quick 1 3
+        button "Good day" sl_quick 1 4
+        button "Glad you came" sl_quick 1 5
+        button "Welcome back" sl_quick 1 6
+      }
+      text "Rules"
+      row gap 6 wrap {
+        button "The rules" sl_quick 2 1
+        button "Safety" sl_quick 2 2
+        button "Personal info" sl_quick 2 3
+        button "Be kind" sl_quick 2 4
+        button "Bad language" sl_quick 2 5
+        button "Strangers" sl_quick 2 6
+      }
+      text "Help"
+      row gap 6 wrap {
+        button "Need help" sl_quick 3 1
+        button "Join a channel" sl_quick 3 2
+        button "Nickname" sl_quick 3 3
+        button "Register" sl_quick 3 4
+        button "Other language" sl_quick 3 5
+        button "Question" sl_quick 3 6
+      }
+      text "Keep chatting"
+      row gap 6 wrap {
+        button "Tell us" sl_quick 4 1
+        button "Sounds great" sl_quick 4 2
+        button "What do you think" sl_quick 4 3
+        button "Quiet" sl_quick 4 4
+        button "Well done" sl_quick 4 5
+        button "Thanks" sl_quick 4 6
+      }
+      text "Goodbye"
+      row gap 6 wrap {
+        button "Bye" sl_quick 5 1
+        button "Good night" sl_quick 5 2
+        button "Have to go" sl_quick 5 3
+        button "See you" sl_quick 5 4
+        button "Be prepared" sl_quick 5 5
       }
       text "ChanServ" bold
       row gap 6 wrap {

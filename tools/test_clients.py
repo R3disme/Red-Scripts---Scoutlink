@@ -68,7 +68,7 @@ def load_module(name, path, fake):
 
 # ---------------------------------------------------------------- HexChat / ZoiteChat
 def test_hexchat():
-    sent, hooks, servers = [], {}, {}
+    sent, hooks, servers, timers = [], {}, {}, []
     hc = types.ModuleType("hexchat")
     hc.EAT_ALL, hc.EAT_NONE = 3, 0
 
@@ -81,7 +81,7 @@ def test_hexchat():
 
     class U:
         def __init__(self, nick, host):
-            self.nick, self.host = nick, host
+            self.nick, self.host, self.prefix = nick, host, ""
 
     known = {"Ola": USERS["Ola"]}
     hc.command = lambda c: sent.append(c)
@@ -93,7 +93,7 @@ def test_hexchat():
     hc.hook_command = lambda name, cb, help=None: hooks.__setitem__(name.lower(), cb)
     hc.hook_server = lambda name, cb: servers.__setitem__(name, cb)
     hc.hook_print = hc.hook_unload = lambda *a, **k: None
-    hc.hook_timer = lambda *a: None
+    hc.hook_timer = lambda ms, cb: timers.append(ms)
     hc.unhook = lambda *a: None
     load_module("sl_hexchat", ROOT / "dist" / "hexchat" / "scoutlink.py", hc)
     for cmd, args, want in expected(DATA):
@@ -102,6 +102,22 @@ def test_hexchat():
         hooks[cmd]([w for w in words], [" ".join(words[i:]) for i in range(len(words))], None)
         got = [norm(c) for c in sent if not c.startswith("menu")]
         check("hexchat /" + cmd, got, want if isinstance(want, list) else [want])
+    # NO: Ban med valgt varighet, permanent bare for ops, og hurtigchat
+    # EN: Ban with a chosen duration, permanent for ops only, and quick chat
+    sent.clear()
+    timers.clear()
+    hooks["slban"](["slban", "Ola", "30", "spam"], ["slban Ola 30 spam", "Ola 30 spam", "30 spam", "spam"], None)
+    check("hexchat slban 30", [norm(c) for c in sent],
+          ["mode {} +b *!{}".format(CHAN, USERS["Ola"]),
+           "msg ChanServ KICK {} Ola {} ( {} )".format(CHAN, next(x for x in DATA["reasons"] if x["id"] == "spam")["kick"]["no"],
+                                                       DATA["endings"]["no"]["ban"])])
+    check("hexchat slban 30 unban timer", timers, [30 * 60 * 1000])
+    sent.clear()
+    hooks["slban"](["slban", "Ola", "perm"], ["slban Ola perm", "Ola perm", "perm"], None)
+    check("hexchat slban perm needs op", sent, [])
+    sent.clear()
+    hooks["sl"](["sl", "quick", "no", "1", "1"], ["sl quick no 1 1"] * 5, None)
+    check("hexchat quick chat", sent, ["msg {} {}".format(CHAN, DATA["quickchat"]["no"][0]["items"][0]["text"].replace("{chan}", CHAN))])
     # NO: Ukjent adresse: USERHOST først, så ban og kick når svaret kommer
     # EN: Unknown address: USERHOST first, then ban and kick when the reply arrives
     sent.clear()
@@ -131,7 +147,9 @@ def test_weechat():
     wc.buffer_get_string = lambda buf, k: {"localvar_server": "test", "localvar_channel": CHAN}.get(k, "")
     wc.hook_command = lambda name, *a: hooks.__setitem__(name.split("|")[-1], (a[-2], a[-1]))
     wc.hook_signal = lambda name, cb, data: signals.__setitem__(name, cb)
-    wc.hook_timer = wc.hook_process = wc.hook_process_hashtable = lambda *a: None
+    timers = []
+    wc.hook_timer = lambda ms, *a: timers.append(ms)
+    wc.hook_process = wc.hook_process_hashtable = lambda *a: None
     wc.current_buffer = lambda: "buf"
     wc.info_get = lambda *a: "Tester"
     wc.info_get_hashtable = lambda name, d: {"text": d["message"].split(" :", 1)[-1]}
@@ -158,6 +176,17 @@ def test_weechat():
         getattr(mod, cb)(data, "buf", args)
         check("weechat /" + cmd, [norm(c) for c in sent], want if isinstance(want, list) else [want])
     sent.clear()
+    timers.clear()
+    cb, data = hooks["slban"]
+    getattr(mod, cb)(data, "buf", "Ola 60 spam")
+    check("weechat slban 60", [norm(c) for c in sent][:1], ["mode {} +b *!{}".format(CHAN, USERS["Ola"])])
+    check("weechat slban 60 unban timer", timers, [60 * 60 * 1000])
+    sent.clear()
+    getattr(mod, cb)(data, "buf", "Ola perm")
+    check("weechat slban perm needs op", sent, [])
+    getattr(mod, "_cmd_sl")("", "buf", "quick no 1 1")
+    check("weechat quick chat", sent, ["/msg {} {}".format(CHAN, DATA["quickchat"]["no"][0]["items"][0]["text"].replace("{chan}", CHAN))])
+    sent.clear()
     known.pop("Ola")
     cb, data = hooks["kbspame"]
     getattr(mod, cb)(data, "buf", "Ola")
@@ -181,12 +210,26 @@ def test_irssi():
     data = json.loads(m.group(1))
     check("irssi languages", sorted(data["languages"]), sorted(DATA["languages"]))
     check("irssi starter order", data["starter_order"]["no"], list(DATA["starters"]["no"]))
+    check("irssi quick chat", data["quickchat"], DATA["quickchat"])
+    check("irssi slban command", "alias('slban'" in text and "sub timed_ban" in text, True)
     for bad in (r"\bsub m\b", r"\bsub tell\b"):
         if re.search(bad, text):
             failures.append("irssi: {} clashes with a Perl built-in".format(bad))
 
 
 # ---------------------------------------------------------------- Halloy
+def test_quickchat_data():
+    langs = list(DATA["languages"])
+    check("quickchat languages", sorted(DATA["quickchat"]), sorted(langs))
+    check("quickchat same categories", len({len(DATA["quickchat"][l]) for l in langs}), 1)
+    mirc = (ROOT / "dist" / "mirc" / "scoutlink.mrc").read_text(encoding="utf-8")
+    hal = (ROOT / "dist" / "halloy" / "scoutlink-halloy.toml").read_text(encoding="utf-8")
+    check("mirc quick chat menu", "$sl.ql(1.1):sl.go q 1.1 $1" in mirc and ":q.1.1.no" in mirc, True)
+    check("mirc slban alias", "alias slban {" in mirc, True)
+    check("mirc 10 minute ban kept", "alias kbspamn sl.kb 0 600 $chan $$1" in mirc, True)
+    check("halloy quick chat alias", "qn1_1 = " in hal, True)
+
+
 def test_halloy():
     text = (ROOT / "dist" / "halloy" / "scoutlink-halloy.toml").read_text(encoding="utf-8")
     aliases = tomllib.loads(text)["buffer"]["commands"]["aliases"]
@@ -234,7 +277,14 @@ def test_installer():
     check("halloy test section", sec, {"language": "da", "servers": ["scoutlink"]})
     own = withsrv + '\n[scoutlink]\nlanguage = "sv"\n'
     check("halloy test section kept if present", setup.halloy_add_scoutlink_section(own, "da"), own)
-    check("halloy test option is linux only", setup.halloy_test_available(), sys.platform.startswith("linux"))
+    check("halloy test option platforms", setup.halloy_test_available(), sys.platform.startswith("linux") or os.name == "nt")
+    check("halloy test windows asset", setup.HAL_TEST_ASSET_WINDOWS, "halloy-scoutlink-windows-x86_64.zip")
+    check("halloy test linux members", setup.halloy_test_members(["x/halloy-scoutlink", "halloy-scoutlink.png"], "linux"),
+          ("x/halloy-scoutlink", "halloy-scoutlink.png"))
+    check("halloy test windows members", setup.halloy_test_members(["halloy-scoutlink.exe", "halloy-scoutlink.ico"], "windows"),
+          ("halloy-scoutlink.exe", "halloy-scoutlink.ico"))
+    check("halloy test desktop icon", "Icon=halloy-scoutlink\n" in setup.HAL_TEST_DESKTOP, True)
+    check("halloy test linux asset", setup.HAL_TEST_ASSET_LINUX, "halloy-scoutlink-linux-x86_64*")
     renick = setup.halloy_server_spec({"lang": "no"}, withsrv)
     check("halloy update keeps chosen nick", renick["nickname"], "OlaNordmann")
     mine = old + '\n[servers.sl]\nnickname = "me"\nserver = "CHAT.scoutlink.net"\n'
@@ -278,7 +328,7 @@ def test_installer():
             check(kind + " uninstalled", c.installed_version(), None)
 
 
-for t in (test_hexchat, test_weechat, test_irssi, test_halloy, test_installer):
+for t in (test_hexchat, test_weechat, test_irssi, test_quickchat_data, test_halloy, test_installer):
     try:
         t()
     except Exception as e:

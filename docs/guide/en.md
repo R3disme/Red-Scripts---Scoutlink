@@ -6,6 +6,8 @@ This installer is version 0.0.5 · [Open the download page](https://github.com/R
 
 ## Features
 
+- **Ban for a chosen time**: 5 minutes, 30 minutes, 1 hour, 24 hours, a custom time or permanent (ops only).
+- **Quick chat**: ready-made greetings, rules, help, encouragement and goodbyes, said in the channel with one click.
 - **Right-click menu on every nick**: warn, kick and ban for 10 minutes, always with a link to the rules.
 - **Four languages**: Danish, Norwegian, Swedish and English. Under *Other language* you send the message in the language the person writes in.
 - **Wrong channel**: send someone to the right language channel (#english, #deutsch, #scandinavia (no) and more) with a message in their own language.
@@ -42,6 +44,8 @@ This installer is version 0.0.5 · [Open the download page](https://github.com/R
 - [Warn someone](#warn)
 - [Kick someone](#kick)
 - [Keep someone out for 10 minutes](#ban)
+- [Ban for a chosen time](#bantime)
+- [Quick chat](#quickchat)
 - [Send someone to the right channel](#wrong)
 - [Get the channel talking](#chat)
 - [Go faster with commands](#commands)
@@ -79,6 +83,26 @@ This installer is version 0.0.5 · [Open the download page](https://github.com/R
 3. The ban is removed by itself after 10 minutes. Back with a new name? Use Whole address.
 
 ![Keep someone out for 10 minutes](images/03-ban.png)
+
+<a id="bantime"></a>
+
+## Ban for a chosen time
+
+1. Right-click, choose ScoutLink and Ban (pick a time). Choose 5 minutes, 30 minutes, 1 hour or 24 hours, then the reason.
+2. Custom time lets you type the number of minutes. Permanent only shows if you are an op in the channel.
+3. Prefer commands? Type `/slban Ola 30 spam` (nick, minutes or `perm`, and optionally a reason). HexDroid has 5, 10, 30, 60, 1440 and perm. Halloy has no ban, use another client for that.
+
+> 📷 *Screenshot of the Ban (pick a time) menu coming.*
+
+<a id="quickchat"></a>
+
+## Quick chat
+
+1. Right-click, choose ScoutLink and Quick chat.
+2. Pick a category (Greetings, Rules, Help, Keep chatting or Goodbye) and then the message. It is said in the channel you are in.
+3. Without a menu: `/sl quick` shows the list, and `/sl quick 1 2` says message 2 in category 1. In Halloy they are named like `/qe1_1`.
+
+> 📷 *Screenshot of the Quick chat menu coming.*
 
 <a id="wrong"></a>
 

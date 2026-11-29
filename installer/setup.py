@@ -773,17 +773,29 @@ def halloy_client_after_install(offer):
     return None
 
 
-# NO: Privat testversjon av Halloy (Linux). Først siste release via gh, ellers bygges den fra kildekoden.
+# NO: Privat testversjon av Halloy (Linux og Windows). Først siste release via gh. Linux bygger fra kildekoden hvis
+#     det ikke finnes en release; Windows har ingen kildebygging.
 #     Selve konfigurasjonen skrives av den vanlige Halloy-koden over, pluss en [scoutlink]-seksjon.
-# EN: Private test build of Halloy (Linux). First the latest release via gh, otherwise it is built from source.
+# EN: Private test build of Halloy (Linux and Windows). First the latest release via gh. Linux builds from source
+#     when there is no release; Windows has no source build.
 #     The configuration is written by the regular Halloy code above, plus a [scoutlink] section.
 HAL_TEST_REPO = "R3disme/halloy-scoutlink"
-HAL_TEST_ASSET = "halloy-scoutlink-linux-x86_64*"
+HAL_TEST_ASSET_LINUX = "halloy-scoutlink-linux-x86_64*"
+HAL_TEST_ASSET_WINDOWS = "halloy-scoutlink-windows-x86_64.zip"
+HAL_SHORTCUT_PS = (
+    "param($Target, $Link, $Icon)\n"
+    "$s = (New-Object -ComObject WScript.Shell).CreateShortcut($Link)\n"
+    "$s.TargetPath = $Target\n"
+    "$s.WorkingDirectory = Split-Path -Parent $Target\n"
+    "if ($Icon) { $s.IconLocation = $Icon }\n"
+    "$s.Save()\n")
+HAL_TEST_MEMBERS = {"linux": ("halloy-scoutlink", "halloy-scoutlink.png"), "windows": ("halloy-scoutlink.exe", "halloy-scoutlink.ico")}
+HAL_TEST_SOURCE_ICON = "assets/linux/icons/hicolor/256x256/apps/org.squidowl.halloy.png"
 HAL_TEST_DESKTOP = """[Desktop Entry]
 Type=Application
 Name=Halloy (ScoutLink)
 Exec={exe} %u
-Icon=org.squidowl.halloy
+Icon=halloy-scoutlink
 Terminal=false
 Categories=Network;Chat;IRCClient;
 MimeType=x-scheme-handler/irc;x-scheme-handler/ircs;
@@ -798,7 +810,11 @@ class HalloyTestError(Exception):
 
 
 def halloy_test_available():
-    return sys.platform.startswith("linux")
+    return sys.platform.startswith("linux") or os.name == "nt"
+
+
+def halloy_test_asset():
+    return HAL_TEST_ASSET_WINDOWS if os.name == "nt" else HAL_TEST_ASSET_LINUX
 
 
 def halloy_add_scoutlink_section(config_text, lang):
@@ -823,6 +839,13 @@ def halloy_test_has_access():
     return halloy_test_run(["gh", "repo", "view", HAL_TEST_REPO], 60).returncode == 0
 
 
+def halloy_test_members(names, kind):
+    """Picks the program and the icon out of the archive member names."""
+    prog, icon = HAL_TEST_MEMBERS[kind]
+    low = {n: Path(n).name.lower() for n in names}
+    return (next((n for n, b in low.items() if b == prog), None), next((n for n, b in low.items() if b == icon), None))
+
+
 def halloy_test_from_release(log):
     import platform
     import tempfile
@@ -831,24 +854,44 @@ def halloy_test_from_release(log):
         return None
     log("gh release download")
     folder = Path(tempfile.mkdtemp(prefix="halloy-scoutlink-"))
-    r = halloy_test_run(["gh", "release", "download", "--repo", HAL_TEST_REPO, "--pattern", HAL_TEST_ASSET,
+    r = halloy_test_run(["gh", "release", "download", "--repo", HAL_TEST_REPO, "--pattern", halloy_test_asset(),
                          "--dir", str(folder)], 600)
     files = [f for f in folder.iterdir() if f.is_file()] if r.returncode == 0 else []
     if not files:
         return None
     f = files[0]
+    if f.name.endswith(".zip"):
+        import zipfile
+        with zipfile.ZipFile(f) as z:
+            prog, icon = halloy_test_members(z.namelist(), "windows")
+            if prog is None:
+                return None
+            src = folder / "halloy-scoutlink.exe"
+            src.write_bytes(z.read(prog))
+            ico = None
+            if icon:
+                ico = folder / "halloy-scoutlink.ico"
+                ico.write_bytes(z.read(icon))
+        return src, ico
     if f.name.endswith((".tar.gz", ".tgz")):
         with tarfile.open(f) as tar:
-            member = next((m for m in tar.getmembers() if m.isfile() and Path(m.name).name in ("halloy-scoutlink", "halloy")), None)
-            if member is None:
+            files_in = [m for m in tar.getmembers() if m.isfile()]
+            prog, icon = halloy_test_members([m.name for m in files_in], "linux")
+            if prog is None:
                 return None
             src = folder / "halloy-scoutlink.bin"
-            src.write_bytes(tar.extractfile(member).read())
-        return src
-    return f
+            src.write_bytes(tar.extractfile(prog).read())
+            png = None
+            if icon:
+                png = folder / "halloy-scoutlink.png"
+                png.write_bytes(tar.extractfile(icon).read())
+        return src, png
+    return f, None
 
 
 def halloy_test_from_source(log):
+    if os.name == "nt":
+        raise HalloyTestError("halloy_test_norelease_win")
     if not shutil.which("cargo"):
         raise HalloyTestError("halloy_test_nocargo")
     src = Path.home() / ".local" / "src" / "halloy-scoutlink"
@@ -865,15 +908,45 @@ def halloy_test_from_source(log):
     r = halloy_test_run(["nice", "-n", "15", "cargo", "build", "--release", "-j", "2"], 4 * 3600, cwd=str(src))
     if r.returncode:
         raise HalloyTestError("halloy_test_failed", e=(r.stderr or r.stdout or "cargo failed").strip().splitlines()[-1])
-    return src / "target" / "release" / "halloy"
+    icon = src / HAL_TEST_SOURCE_ICON
+    return src / "target" / "release" / "halloy", icon if icon.is_file() else None
 
 
-def halloy_test_write_launcher(binary, home=None):
+def halloy_test_write_launcher_windows(binary, icon=None, local=None, appdata=None):
+    import tempfile
+    local = Path(local or os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local")
+    appdata = Path(appdata or os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming")
+    exe = local / "Programs" / "halloy-scoutlink" / "halloy-scoutlink.exe"
+    exe.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(binary, exe)
+    ico = ""
+    if icon and Path(icon).is_file():
+        ico = str(exe.with_suffix(".ico"))
+        shutil.copyfile(icon, ico)
+    link = appdata / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "Halloy (ScoutLink).lnk"
+    link.parent.mkdir(parents=True, exist_ok=True)
+    folder = Path(tempfile.mkdtemp(prefix="halloy-scoutlink-ps-"))
+    script = folder / "shortcut.ps1"
+    script.write_text(HAL_SHORTCUT_PS, encoding="utf-8")
+    r = halloy_test_run(["powershell", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(script),
+                         str(exe), str(link), ico], 120)
+    if r.returncode:
+        raise HalloyTestError("halloy_test_failed", e=(r.stderr or r.stdout or "shortcut failed").strip().splitlines()[-1])
+    return exe
+
+
+def halloy_test_write_launcher(binary, icon=None, home=None):
+    if os.name == "nt" and home is None:
+        return halloy_test_write_launcher_windows(binary, icon)
     home = Path(home) if home else Path.home()
     exe = home / ".local" / "bin" / "halloy-scoutlink"
     exe.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(binary, exe)
     exe.chmod(0o755)
+    if icon and Path(icon).is_file():
+        png = home / ".local" / "share" / "icons" / "hicolor" / "256x256" / "apps" / "halloy-scoutlink.png"
+        png.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(icon, png)
     desktop = home / ".local" / "share" / "applications" / "halloy-scoutlink.desktop"
     desktop.parent.mkdir(parents=True, exist_ok=True)
     desktop.write_text(HAL_TEST_DESKTOP.format(exe=exe), encoding="utf-8")
@@ -881,7 +954,12 @@ def halloy_test_write_launcher(binary, home=None):
 
 
 def halloy_test_write_config(files, settings, cfg_dir=None):
-    cfg_dir = Path(cfg_dir) if cfg_dir else Path.home() / ".config" / "halloy"
+    if not cfg_dir:
+        if os.name == "nt":
+            cfg_dir = Path(os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming") / "halloy"
+        else:
+            cfg_dir = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "halloy"
+    cfg_dir = Path(cfg_dir)
     client = Client("halloy", "Halloy (ScoutLink)", cfg_dir, "halloy")
     install(client, files, settings)
     cfg = cfg_dir / "config.toml"
@@ -890,15 +968,18 @@ def halloy_test_write_config(files, settings, cfg_dir=None):
 
 def install_halloy_test(files, settings, log):
     if not halloy_test_available():
-        raise HalloyTestError("halloy_test_failed", e="Linux only")
+        raise HalloyTestError("halloy_test_failed", e="Linux and Windows only")
+    if not shutil.which("gh"):
+        raise HalloyTestError("halloy_test_nogh_win" if os.name == "nt" else "halloy_test_noaccess")
     if not halloy_test_has_access():
         raise HalloyTestError("halloy_test_noaccess")
-    binary = halloy_test_from_release(log)
-    if binary is None:
-        binary = halloy_test_from_source(log)
+    got = halloy_test_from_release(log)
+    if got is None:
+        got = halloy_test_from_source(log)
+    binary, icon = got
     if not Path(binary).is_file():
         raise HalloyTestError("halloy_test_failed", e="binary not found")
-    halloy_test_write_launcher(binary)
+    halloy_test_write_launcher(binary, icon)
     halloy_test_write_config(files, settings)
 
 
@@ -1519,7 +1600,7 @@ class Wizard(tk.Tk):
             self.say("✓  " + self.t("halloy_test_installed"))
         else:
             self.say("✕  " + self.test_outcome[1])
-            self.test_failed = self.test_outcome[2] != "halloy_test_noaccess"
+            self.test_failed = self.test_outcome[2] not in ("halloy_test_noaccess", "halloy_test_nogh_win")
         self.run_halloy()
 
     def run_halloy(self):
