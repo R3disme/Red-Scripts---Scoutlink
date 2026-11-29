@@ -92,4 +92,6 @@ Find din klient, følg trinnene, og højreklik på et nick (eller skriv /sl), n�
 3. Brug de korte kommandoer, for eksempel `/wcapsd Ola` eller `/kspame Ola`. Ban laver du i mIRC, ZoiteChat/HexChat, WeeChat eller irssi.
 4. Installationsprogrammet tilføjer også serveren `chat.scoutlink.net` (port 6697, TLS) med #scandinavia og #help, uden adgangskode, og kan installere Halloy for dig, hvis du ikke har det.
 
+**Testversion (Linux og Windows):** installationsprogrammet kan også installere `Halloy (ScoutLink)`, en privat testversion af Halloy. Den kræver GitHub CLI (`gh`) med adgang til det private arkiv. Uden adgang får du besked om, hvordan du beder om det. Programmet lægges i `~/.local/bin/halloy-scoutlink`, der oprettes et menupunkt, og samme server og kanaler sættes op i `~/.config/halloy/config.toml` med en `[scoutlink]`-sektion til dit sprog. Findes der ingen færdig release, bygges den med `cargo` (installer Rust fra https://rustup.rs), og det kan tage et stykke tid. På Windows henter installationsprogrammet kun den færdige release (`halloy-scoutlink-windows-x86_64.zip`) til `%LOCALAPPDATA%\Programs\halloy-scoutlink`, opretter en genvej i Start-menuen og bruger `%APPDATA%\halloy\config.toml`. Installer GitHub CLI fra https://cli.github.com og kør `gh auth login` først.
+
 ![Halloy](../guide/images/11-halloy.png)

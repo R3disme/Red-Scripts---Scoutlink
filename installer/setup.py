@@ -773,12 +773,21 @@ def halloy_client_after_install(offer):
     return None
 
 
-# NO: Privat testversjon av Halloy (Linux). Først siste release via gh, ellers bygges den fra kildekoden.
+# NO: Privat testversjon av Halloy (Linux og Windows). Først siste release via gh. Linux bygger fra kildekoden hvis
+#     det ikke finnes en release; Windows har ingen kildebygging.
 #     Selve konfigurasjonen skrives av den vanlige Halloy-koden over, pluss en [scoutlink]-seksjon.
-# EN: Private test build of Halloy (Linux). First the latest release via gh, otherwise it is built from source.
+# EN: Private test build of Halloy (Linux and Windows). First the latest release via gh. Linux builds from source
+#     when there is no release; Windows has no source build.
 #     The configuration is written by the regular Halloy code above, plus a [scoutlink] section.
 HAL_TEST_REPO = "R3disme/halloy-scoutlink"
-HAL_TEST_ASSET = "halloy-scoutlink-linux-x86_64*"
+HAL_TEST_ASSET_LINUX = "halloy-scoutlink-linux-x86_64*"
+HAL_TEST_ASSET_WINDOWS = "halloy-scoutlink-windows-x86_64.zip"
+HAL_SHORTCUT_PS = (
+    "param($Target, $Link)\n"
+    "$s = (New-Object -ComObject WScript.Shell).CreateShortcut($Link)\n"
+    "$s.TargetPath = $Target\n"
+    "$s.WorkingDirectory = Split-Path -Parent $Target\n"
+    "$s.Save()\n")
 HAL_TEST_DESKTOP = """[Desktop Entry]
 Type=Application
 Name=Halloy (ScoutLink)
@@ -798,7 +807,11 @@ class HalloyTestError(Exception):
 
 
 def halloy_test_available():
-    return sys.platform.startswith("linux")
+    return sys.platform.startswith("linux") or os.name == "nt"
+
+
+def halloy_test_asset():
+    return HAL_TEST_ASSET_WINDOWS if os.name == "nt" else HAL_TEST_ASSET_LINUX
 
 
 def halloy_add_scoutlink_section(config_text, lang):
@@ -831,12 +844,21 @@ def halloy_test_from_release(log):
         return None
     log("gh release download")
     folder = Path(tempfile.mkdtemp(prefix="halloy-scoutlink-"))
-    r = halloy_test_run(["gh", "release", "download", "--repo", HAL_TEST_REPO, "--pattern", HAL_TEST_ASSET,
+    r = halloy_test_run(["gh", "release", "download", "--repo", HAL_TEST_REPO, "--pattern", halloy_test_asset(),
                          "--dir", str(folder)], 600)
     files = [f for f in folder.iterdir() if f.is_file()] if r.returncode == 0 else []
     if not files:
         return None
     f = files[0]
+    if f.name.endswith(".zip"):
+        import zipfile
+        with zipfile.ZipFile(f) as z:
+            member = next((n for n in z.namelist() if Path(n).name.lower() == "halloy-scoutlink.exe"), None)
+            if member is None:
+                return None
+            src = folder / "halloy-scoutlink.exe"
+            src.write_bytes(z.read(member))
+        return src
     if f.name.endswith((".tar.gz", ".tgz")):
         with tarfile.open(f) as tar:
             member = next((m for m in tar.getmembers() if m.isfile() and Path(m.name).name in ("halloy-scoutlink", "halloy")), None)
@@ -849,6 +871,8 @@ def halloy_test_from_release(log):
 
 
 def halloy_test_from_source(log):
+    if os.name == "nt":
+        raise HalloyTestError("halloy_test_norelease_win")
     if not shutil.which("cargo"):
         raise HalloyTestError("halloy_test_nocargo")
     src = Path.home() / ".local" / "src" / "halloy-scoutlink"
@@ -868,7 +892,28 @@ def halloy_test_from_source(log):
     return src / "target" / "release" / "halloy"
 
 
+def halloy_test_write_launcher_windows(binary, local=None, appdata=None):
+    import tempfile
+    local = Path(local or os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local")
+    appdata = Path(appdata or os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming")
+    exe = local / "Programs" / "halloy-scoutlink" / "halloy-scoutlink.exe"
+    exe.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(binary, exe)
+    link = appdata / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "Halloy (ScoutLink).lnk"
+    link.parent.mkdir(parents=True, exist_ok=True)
+    folder = Path(tempfile.mkdtemp(prefix="halloy-scoutlink-ps-"))
+    script = folder / "shortcut.ps1"
+    script.write_text(HAL_SHORTCUT_PS, encoding="utf-8")
+    r = halloy_test_run(["powershell", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(script),
+                         str(exe), str(link)], 120)
+    if r.returncode:
+        raise HalloyTestError("halloy_test_failed", e=(r.stderr or r.stdout or "shortcut failed").strip().splitlines()[-1])
+    return exe
+
+
 def halloy_test_write_launcher(binary, home=None):
+    if os.name == "nt" and home is None:
+        return halloy_test_write_launcher_windows(binary)
     home = Path(home) if home else Path.home()
     exe = home / ".local" / "bin" / "halloy-scoutlink"
     exe.parent.mkdir(parents=True, exist_ok=True)
@@ -881,7 +926,12 @@ def halloy_test_write_launcher(binary, home=None):
 
 
 def halloy_test_write_config(files, settings, cfg_dir=None):
-    cfg_dir = Path(cfg_dir) if cfg_dir else Path.home() / ".config" / "halloy"
+    if not cfg_dir:
+        if os.name == "nt":
+            cfg_dir = Path(os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming") / "halloy"
+        else:
+            cfg_dir = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "halloy"
+    cfg_dir = Path(cfg_dir)
     client = Client("halloy", "Halloy (ScoutLink)", cfg_dir, "halloy")
     install(client, files, settings)
     cfg = cfg_dir / "config.toml"
@@ -890,7 +940,9 @@ def halloy_test_write_config(files, settings, cfg_dir=None):
 
 def install_halloy_test(files, settings, log):
     if not halloy_test_available():
-        raise HalloyTestError("halloy_test_failed", e="Linux only")
+        raise HalloyTestError("halloy_test_failed", e="Linux and Windows only")
+    if not shutil.which("gh"):
+        raise HalloyTestError("halloy_test_nogh_win" if os.name == "nt" else "halloy_test_noaccess")
     if not halloy_test_has_access():
         raise HalloyTestError("halloy_test_noaccess")
     binary = halloy_test_from_release(log)
@@ -1519,7 +1571,7 @@ class Wizard(tk.Tk):
             self.say("✓  " + self.t("halloy_test_installed"))
         else:
             self.say("✕  " + self.test_outcome[1])
-            self.test_failed = self.test_outcome[2] != "halloy_test_noaccess"
+            self.test_failed = self.test_outcome[2] not in ("halloy_test_noaccess", "halloy_test_nogh_win")
         self.run_halloy()
 
     def run_halloy(self):

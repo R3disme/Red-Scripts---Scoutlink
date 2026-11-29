@@ -234,7 +234,9 @@ def test_installer():
     check("halloy test section", sec, {"language": "da", "servers": ["scoutlink"]})
     own = withsrv + '\n[scoutlink]\nlanguage = "sv"\n'
     check("halloy test section kept if present", setup.halloy_add_scoutlink_section(own, "da"), own)
-    check("halloy test option is linux only", setup.halloy_test_available(), sys.platform.startswith("linux"))
+    check("halloy test option platforms", setup.halloy_test_available(), sys.platform.startswith("linux") or os.name == "nt")
+    check("halloy test windows asset", setup.HAL_TEST_ASSET_WINDOWS, "halloy-scoutlink-windows-x86_64.zip")
+    check("halloy test linux asset", setup.HAL_TEST_ASSET_LINUX, "halloy-scoutlink-linux-x86_64*")
     renick = setup.halloy_server_spec({"lang": "no"}, withsrv)
     check("halloy update keeps chosen nick", renick["nickname"], "OlaNordmann")
     mine = old + '\n[servers.sl]\nnickname = "me"\nserver = "CHAT.scoutlink.net"\n'
