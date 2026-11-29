@@ -7,7 +7,7 @@ import os
 import weechat
 
 NAME = "scoutlink"
-VERSION = '0.0.2'
+VERSION = '0.0.3'
 DATA = {'default_language': 'no',
  'languages': {'da': {'label': 'Dansk', 'short': 'd'},
                'no': {'label': 'Norsk', 'short': 'n'},
