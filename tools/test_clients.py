@@ -279,6 +279,11 @@ def test_installer():
     check("halloy test section kept if present", setup.halloy_add_scoutlink_section(own, "da"), own)
     check("halloy test option platforms", setup.halloy_test_available(), sys.platform.startswith("linux") or os.name == "nt")
     check("halloy test windows asset", setup.HAL_TEST_ASSET_WINDOWS, "halloy-scoutlink-windows-x86_64.zip")
+    check("halloy test linux members", setup.halloy_test_members(["x/halloy-scoutlink", "halloy-scoutlink.png"], "linux"),
+          ("x/halloy-scoutlink", "halloy-scoutlink.png"))
+    check("halloy test windows members", setup.halloy_test_members(["halloy-scoutlink.exe", "halloy-scoutlink.ico"], "windows"),
+          ("halloy-scoutlink.exe", "halloy-scoutlink.ico"))
+    check("halloy test desktop icon", "Icon=halloy-scoutlink\n" in setup.HAL_TEST_DESKTOP, True)
     check("halloy test linux asset", setup.HAL_TEST_ASSET_LINUX, "halloy-scoutlink-linux-x86_64*")
     renick = setup.halloy_server_spec({"lang": "no"}, withsrv)
     check("halloy update keeps chosen nick", renick["nickname"], "OlaNordmann")
