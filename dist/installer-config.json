@@ -85,6 +85,19 @@
    "done_uninstall": "ScoutLink er fjernet. Start klienten på nytt.",
    "failed": "Noe gikk galt. Les over og prøv igjen.",
    "start_client": "Start {c} nå",
+   "halloy_nick": "Kallenavn i Halloy",
+   "halloy_nick_desc": "Brukes når Halloy kobler til ScoutLink. La stå tomt for å bruke brukernavnet ditt på datamaskinen.",
+   "halloy_install": "Installer Halloy",
+   "halloy_install_flatpak": "Henter Halloy fra Flathub, bare for din bruker.",
+   "halloy_install_msi": "Laster ned nyeste Halloy fra GitHub og installerer den.",
+   "halloy_install_cmd": "Flatpak mangler her. Kjør denne kommandoen selv, og start så installasjonsprogrammet på nytt:",
+   "halloy_install_mac": "Last ned Halloy for macOS, og start installasjonsprogrammet på nytt etterpå.",
+   "halloy_download": "Last ned Halloy",
+   "halloy_installing": "Installerer Halloy ...",
+   "halloy_installed": "Halloy er installert",
+   "halloy_install_failed": "Fikk ikke installert Halloy: {e}",
+   "halloy_server_added": "ScoutLink-serveren er lagt til i Halloy ({chans}, kallenavn {nick})",
+   "halloy_server_kept": "Halloy har allerede en ScoutLink-server, den er ikke endret",
    "show_guide": "Vis guiden",
    "guide_title": "Slik bruker du ScoutLink",
    "guide_pick": "Hva vil du gjøre?",
@@ -180,6 +193,19 @@
    "done_uninstall": "ScoutLink er fjernet. Genstart klienten.",
    "failed": "Noget gik galt. Læs ovenfor og prøv igen.",
    "start_client": "Start {c} nu",
+   "halloy_nick": "Kaldenavn i Halloy",
+   "halloy_nick_desc": "Bruges når Halloy forbinder til ScoutLink. Lad feltet stå tomt for at bruge dit brugernavn på computeren.",
+   "halloy_install": "Installer Halloy",
+   "halloy_install_flatpak": "Henter Halloy fra Flathub, kun til din bruger.",
+   "halloy_install_msi": "Henter nyeste Halloy fra GitHub og installerer den.",
+   "halloy_install_cmd": "Flatpak mangler her. Kør denne kommando selv, og start så installationsprogrammet igen:",
+   "halloy_install_mac": "Hent Halloy til macOS, og start installationsprogrammet igen bagefter.",
+   "halloy_download": "Hent Halloy",
+   "halloy_installing": "Installerer Halloy ...",
+   "halloy_installed": "Halloy er installeret",
+   "halloy_install_failed": "Kunne ikke installere Halloy: {e}",
+   "halloy_server_added": "ScoutLink-serveren er tilføjet i Halloy ({chans}, kaldenavn {nick})",
+   "halloy_server_kept": "Halloy har allerede en ScoutLink-server, den er ikke ændret",
    "show_guide": "Vis guiden",
    "guide_title": "Sådan bruger du ScoutLink",
    "guide_pick": "Hvad vil du gøre?",
@@ -275,6 +301,19 @@
    "done_uninstall": "ScoutLink är borttaget. Starta om klienten.",
    "failed": "Något gick fel. Läs ovan och försök igen.",
    "start_client": "Starta {c} nu",
+   "halloy_nick": "Smeknamn i Halloy",
+   "halloy_nick_desc": "Används när Halloy ansluter till ScoutLink. Lämna tomt för att använda ditt användarnamn på datorn.",
+   "halloy_install": "Installera Halloy",
+   "halloy_install_flatpak": "Hämtar Halloy från Flathub, bara för din användare.",
+   "halloy_install_msi": "Laddar ner senaste Halloy från GitHub och installerar den.",
+   "halloy_install_cmd": "Flatpak saknas här. Kör det här kommandot själv och starta sedan installationsprogrammet igen:",
+   "halloy_install_mac": "Ladda ner Halloy för macOS och starta installationsprogrammet igen efteråt.",
+   "halloy_download": "Ladda ner Halloy",
+   "halloy_installing": "Installerar Halloy ...",
+   "halloy_installed": "Halloy är installerat",
+   "halloy_install_failed": "Det gick inte att installera Halloy: {e}",
+   "halloy_server_added": "ScoutLink-servern har lagts till i Halloy ({chans}, smeknamn {nick})",
+   "halloy_server_kept": "Halloy har redan en ScoutLink-server, den är inte ändrad",
    "show_guide": "Visa guiden",
    "guide_title": "Så använder du ScoutLink",
    "guide_pick": "Vad vill du göra?",
@@ -370,6 +409,19 @@
    "done_uninstall": "ScoutLink has been removed. Restart the client.",
    "failed": "Something went wrong. Read above and try again.",
    "start_client": "Start {c} now",
+   "halloy_nick": "Nickname in Halloy",
+   "halloy_nick_desc": "Used when Halloy connects to ScoutLink. Leave empty to use your username on this computer.",
+   "halloy_install": "Install Halloy",
+   "halloy_install_flatpak": "Gets Halloy from Flathub, for your user only.",
+   "halloy_install_msi": "Downloads the latest Halloy from GitHub and installs it.",
+   "halloy_install_cmd": "Flatpak is missing here. Run this command yourself, then start the installer again:",
+   "halloy_install_mac": "Download Halloy for macOS, then start the installer again afterwards.",
+   "halloy_download": "Download Halloy",
+   "halloy_installing": "Installing Halloy ...",
+   "halloy_installed": "Halloy is installed",
+   "halloy_install_failed": "Could not install Halloy: {e}",
+   "halloy_server_added": "The ScoutLink server was added to Halloy ({chans}, nickname {nick})",
+   "halloy_server_kept": "Halloy already has a ScoutLink server, it was not changed",
    "show_guide": "Show the guide",
    "guide_title": "How to use ScoutLink",
    "guide_pick": "What do you want to do?",
@@ -387,6 +439,37 @@
    "kicked": "{n} was kicked by ChanServ: {r}",
    "banned": "ChanServ bans {m} for {t} min",
    "pm_to": "private to {n}"
+  }
+ },
+ "halloy": {
+  "server": {
+   "name": "scoutlink",
+   "host": "chat.scoutlink.net",
+   "port": 6697,
+   "tls": true
+  },
+  "channels": {
+   "no": [
+    "#scandinavia",
+    "#help"
+   ],
+   "da": [
+    "#scandinavia",
+    "#help"
+   ],
+   "sv": [
+    "#scandinavia",
+    "#help"
+   ],
+   "en": [
+    "#english",
+    "#help"
+   ]
+  },
+  "install": {
+   "flatpak": "org.squidowl.halloy",
+   "release_api": "https://api.github.com/repos/squidowl/halloy/releases/latest",
+   "release_url": "https://github.com/squidowl/halloy/releases/latest"
   }
  },
  "guide": [

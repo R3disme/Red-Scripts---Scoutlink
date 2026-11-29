@@ -90,5 +90,6 @@ Finn klienten din, følg stegene, og høyreklikk på et nick (eller skriv /sl) n
 1. Kjør installasjonsprogrammet, eller lim innholdet i [scoutlink-halloy.toml](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/scoutlink-halloy.toml) inn i Halloys `config.toml`.
 2. Vil du ha ScoutLink-fargene: legg [scoutlink-dark.toml](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/scoutlink-dark.toml) og [scoutlink-light.toml](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/scoutlink-light.toml) i `themes`, og skriv `theme = { light = "scoutlink-light", dark = "scoutlink-dark" }` øverst i `config.toml`.
 3. Bruk de korte kommandoene, for eksempel `/wcapsn Ola` eller `/kspame Ola`. Ban gjør du i mIRC, ZoiteChat/HexChat, WeeChat eller irssi.
+4. Installasjonsprogrammet legger også inn serveren `chat.scoutlink.net` (port 6697, TLS) med #scandinavia og #help, uten passord, og kan installere Halloy for deg hvis du ikke har det.
 
 ![Halloy](../guide/images/11-halloy.png)

@@ -26,6 +26,8 @@ HAL = "scoutlink-halloy.toml"
 HAL_THEMES = ("scoutlink-dark.toml", "scoutlink-light.toml")
 HAL_BEGIN = "# >>> ScoutLink"
 HAL_END = "# <<< ScoutLink"
+HAL_SRV_BEGIN = "# >>> ScoutLink-server"
+HAL_SRV_END = "# <<< ScoutLink-server"
 NEW_FILES = (WEE, PL, HAL) + HAL_THEMES
 RFILE = "scripts\\scoutlink.mrc"
 MIN_MIRC = (7, 56)
@@ -529,20 +531,62 @@ def halloy_strip(lines):
             skip = True
             continue
         if skip:
-            if line.strip() == HAL_END:
+            if line.strip().startswith(HAL_END):
                 skip = False
             continue
         out.append(line)
+    while out and not out[-1].strip():
+        out.pop()
     return out
 
 
-def halloy_merge(config_text, alias_text):
+# NO: Serveren legges i en egen blokk med egne merkelinjer (HAL_SRV_*), og bare hvis ingen server peker til ScoutLink fra før.
+#     Passord skrives aldri.
+# EN: The server goes into its own block with its own marker lines (HAL_SRV_*), and only if no server already points at
+#     ScoutLink. A password is never written.
+def irc_nick(name):
+    nick = re.sub(r"[^A-Za-z0-9_\-\[\]\\`^{|}]", "", str(name or ""))
+    nick = nick.lstrip("-0123456789")
+    return nick[:30]
+
+
+def toml_str(s):
+    return json.dumps(str(s), ensure_ascii=False)
+
+
+def halloy_server_spec(settings, old_text=""):
+    cfg = CONFIG["halloy"]
+    srv = cfg["server"]
+    chans = cfg["channels"].get(settings.get("lang")) or cfg["channels"]["en"]
+    kept = re.search(r'^{}\n.*?^nickname = "([^"\n]+)"'.format(re.escape(HAL_SRV_BEGIN)), old_text or "", re.M | re.S)
+    try:
+        user = getpass.getuser()
+    except Exception:
+        user = ""
+    nick = irc_nick(settings.get("nick")) or (irc_nick(kept.group(1)) if kept else "") or irc_nick(user) or "Scout"
+    return {"name": srv["name"], "host": srv["host"], "port": int(srv["port"]), "tls": bool(srv["tls"]),
+            "nickname": nick, "channels": list(chans)}
+
+
+def halloy_server_block(spec, name):
+    return [HAL_SRV_BEGIN,
+            "[servers.{}]".format(name),
+            "nickname = {}".format(toml_str(spec["nickname"])),
+            "server = {}".format(toml_str(spec["host"])),
+            "port = {}".format(spec["port"]),
+            "use_tls = {}".format("true" if spec["tls"] else "false"),
+            "channels = [{}]".format(", ".join(toml_str(c) for c in spec["channels"])),
+            HAL_SRV_END]
+
+
+def halloy_merge(config_text, alias_text, server=None):
     import tomllib
     lines = halloy_strip(config_text.splitlines())
     try:
-        mine = tomllib.loads("\n".join(lines)).get("buffer", {}).get("commands", {}).get("aliases", {})
+        parsed = tomllib.loads("\n".join(lines))
     except tomllib.TOMLDecodeError as e:
         raise ValueError("config.toml: {}".format(e))
+    mine = parsed.get("buffer", {}).get("commands", {}).get("aliases", {})
     block, inside = [], False
     for line in alias_text.splitlines():
         if line.startswith(HAL_BEGIN):
@@ -560,9 +604,18 @@ def halloy_merge(config_text, alias_text):
         lines += ["", "[buffer.commands.aliases]"]
         head = len(lines) - 1
     lines[head + 1:head + 1] = block
+    if server and not halloy_has_server(parsed, server["host"]):
+        servers = parsed.get("servers", {})
+        name = server["name"] if server["name"] not in servers else server["name"] + "-irc"
+        lines += [""] + halloy_server_block(server, name)
     text = "\n".join(lines) + "\n"
     tomllib.loads(text)
     return text
+
+
+def halloy_has_server(parsed, host):
+    servers = parsed.get("servers", {})
+    return any(isinstance(v, dict) and str(v.get("server", "")).strip().lower() == host.lower() for v in servers.values())
 
 
 def install(client, files, settings):
@@ -582,7 +635,8 @@ def install(client, files, settings):
     if client.kind == "halloy":
         cfg = client.path / "config.toml"
         old = cfg.read_text(encoding="utf-8") if cfg.exists() else ""
-        new = halloy_merge(old, files[HAL].decode("utf-8"))
+        spec = halloy_server_spec(settings, old)
+        new = halloy_merge(old, files[HAL].decode("utf-8"), spec)
         if old and not (client.path / "config.toml.bak-scoutlink").exists():
             (client.path / "config.toml.bak-scoutlink").write_text(old, encoding="utf-8")
         client.path.mkdir(parents=True, exist_ok=True)
@@ -590,7 +644,9 @@ def install(client, files, settings):
         (client.path / "themes").mkdir(exist_ok=True)
         for t in HAL_THEMES:
             (client.path / "themes" / t).write_bytes(files[t])
-        return
+        if HAL_SRV_BEGIN in new:
+            return [("halloy_server_added", {"chans": ", ".join(spec["channels"]), "nick": spec["nickname"]})]
+        return [("halloy_server_kept", {})]
     if client.kind == "mirc":
         scripts = client.path / "scripts"
         scripts.mkdir(parents=True, exist_ok=True)
@@ -655,6 +711,66 @@ def uninstall(client):
         for f in (client.path / "addons" / PY, client.path / "scoutlink.json"):
             if f.exists():
                 f.unlink()
+
+
+# NO: Installer Halloy hvis det mangler. Linux: Flatpak (uten administrator). Windows: nyeste .msi fra GitHub. macOS: bare lenke.
+# EN: Installs Halloy if it is missing. Linux: Flatpak (no administrator). Windows: the latest .msi from GitHub. macOS: link only.
+def halloy_offer():
+    inst = CONFIG["halloy"]["install"]
+    if sys.platform == "darwin":
+        return {"mode": "mac", "url": inst["release_url"]}
+    if os.name == "nt":
+        return {"mode": "msi", "url": inst["release_url"]}
+    cmd = ["flatpak", "install", "--user", "-y", "flathub", inst["flatpak"]]
+    if shutil.which("flatpak"):
+        return {"mode": "flatpak", "cmd": cmd, "text": " ".join(cmd)}
+    return {"mode": "cmd", "cmd": cmd, "text": " ".join(cmd)}
+
+
+def halloy_present():
+    return bool(shutil.which("halloy")) or os.name == "nt" and any(
+        (Path(os.environ.get(v, "")) / "Halloy").is_dir() for v in ("ProgramFiles", "LOCALAPPDATA") if os.environ.get(v))
+
+
+def halloy_msi_asset(release, machine=None):
+    import platform
+    machine = (machine or platform.machine()).lower()
+    arm = machine in ("arm64", "aarch64")
+    msis = [a for a in release.get("assets", []) if str(a.get("name", "")).lower().endswith(".msi") and a.get("browser_download_url")]
+    if not msis:
+        raise ValueError("no .msi in the latest Halloy release")
+    want = ("aarch64", "arm64") if arm else ("x86_64", "x64", "amd64")
+    pick = next((a for a in msis if any(w in a["name"].lower() for w in want)), msis[0])
+    return pick["name"], pick["browser_download_url"]
+
+
+def install_halloy(offer):
+    import tempfile
+    inst = CONFIG["halloy"]["install"]
+    if offer["mode"] == "flatpak":
+        r = subprocess.run(offer["cmd"], capture_output=True, text=True, timeout=1800)
+        if r.returncode:
+            raise OSError((r.stderr or r.stdout or "flatpak failed").strip().splitlines()[-1])
+    elif offer["mode"] == "msi":
+        name, url = halloy_msi_asset(json.loads(fetch(inst["release_api"])))
+        if not url.startswith("https://github.com/squidowl/halloy/"):
+            raise OSError("unexpected download address")
+        folder = Path(tempfile.mkdtemp(prefix="halloy-"))
+        target = folder / Path(name).name
+        target.write_bytes(fetch(url, timeout=300))
+        r = subprocess.run(["msiexec", "/i", str(target), "/passive", "/norestart"], timeout=1800)
+        if r.returncode not in (0, 3010):
+            raise OSError("msiexec {}".format(r.returncode))
+    else:
+        raise OSError(offer["mode"])
+
+
+def halloy_client_after_install(offer):
+    want_flatpak = offer["mode"] == "flatpak"
+    for kind, label, path, flavor in candidate_dirs():
+        if kind == "halloy" and (flavor == "flatpak") == want_flatpak:
+            return Client(kind, label, path, flavor)
+    return None
 
 
 def fmt_menu(lang, key):
@@ -788,7 +904,11 @@ class Wizard(tk.Tk):
             lang = self.lang if self.lang in SCRIPTS["languages"] else SCRIPTS["default_language"]
         self.settings = {"ircop": bool(existing.get("ircop", False)), "lang": lang,
                          "autoreply": bool(existing.get("autoreply", True)),
-                         "autoreply_lines": existing.get("autoreply_lines") or []}
+                         "autoreply_lines": existing.get("autoreply_lines") or [], "nick": ""}
+        self.offer = halloy_offer()
+        self.install_halloy = False
+        self.halloy_done = False
+        self.halloy_outcome = None
         self.latest = None
         self.notes = None
         self.images = []
@@ -889,6 +1009,8 @@ class Wizard(tk.Tk):
     def save_inputs(self):
         if self.step == "settings":
             self.save_autoreply_text()
+            if hasattr(self, "nick_entry_var"):
+                self.settings["nick"] = irc_nick(self.nick_entry_var.get().strip())
         if self.step == "practice" and hasattr(self, "nick_var"):
             self.practice_state["nick"] = self.nick_var.get().strip() or "Ola"
 
@@ -1074,7 +1196,39 @@ class Wizard(tk.Tk):
                     b.pack(side="left", padx=8)
                 elif fix:
                     self.label(card, self.t(fix), 10, color="muted", bg=p["surface"], wrap=640).grid(column=1, sticky="w")
+        if self.action == "install" and not any(c.kind == "halloy" for c in self.clients) and not halloy_present():
+            self.halloy_offer_card()
         Btn(self.body, self, "+  " + self.t("add_folder"), self.add_folder, kind="secondary").pack(anchor="w", pady=14)
+
+    def halloy_offer_card(self):
+        p = self.p
+        mode = self.offer["mode"]
+        desc = self.t({"flatpak": "halloy_install_flatpak", "msi": "halloy_install_msi", "cmd": "halloy_install_cmd",
+                       "mac": "halloy_install_mac"}[mode])
+        if mode in ("flatpak", "msi"):
+            def toggle():
+                self.install_halloy = not self.install_halloy
+                card.paint()
+            card = Card(self.body, self, self.t("halloy_install"), desc, lambda: self.install_halloy, toggle, mark="check")
+            card.pack(fill="x", pady=5)
+            if mode == "flatpak":
+                tk.Label(card, text=self.offer["text"], font=("Courier", 10), bg=p["chat"], fg=p["text"], padx=8, pady=3).grid(
+                    column=1, sticky="w", pady=(4, 0))
+            return
+        box = tk.Frame(self.body, bg=p["surface"], highlightthickness=1, highlightbackground=p["border"], padx=14, pady=10)
+        box.pack(fill="x", pady=5)
+        self.label(box, self.t("halloy_install"), 12, True, bg=p["surface"]).pack(anchor="w")
+        self.label(box, desc, 10, color="muted", bg=p["surface"], wrap=640).pack(anchor="w", pady=(2, 4))
+        if mode == "cmd":
+            row = tk.Frame(box, bg=p["surface"])
+            row.pack(anchor="w")
+            tk.Label(row, text=self.offer["text"], font=("Courier", 10), bg=p["chat"], fg=p["text"], padx=8, pady=3).pack(side="left")
+            b = Btn(row, self, self.t("copy"), None, kind="secondary")
+            b.command = lambda c=self.offer["text"], btn=b: self.copy(c, btn)
+            b.configure(padx=8, pady=2, font=self.font(9))
+            b.pack(side="left", padx=8)
+        else:
+            Btn(box, self, self.t("halloy_download"), lambda: webbrowser.open(self.offer["url"]), kind="secondary").pack(anchor="w")
 
     def copy(self, text, btn):
         self.clipboard_clear()
@@ -1160,6 +1314,12 @@ class Wizard(tk.Tk):
             self.ar_text.delete("1.0", "end")
             self.ar_text.insert("1.0", self.default_autoreply())
         Btn(self.body, self, self.t("reset"), reset, kind="link").pack(anchor="w", pady=6)
+        if self.install_halloy or any(c.kind == "halloy" for c in self.selected_clients()):
+            self.label(self.body, self.t("halloy_nick"), 12, True).pack(anchor="w", pady=(14, 0))
+            self.label(self.body, self.t("halloy_nick_desc"), 10, color="muted").pack(anchor="w", pady=(0, 4))
+            self.nick_entry_var = tk.StringVar(value=self.settings.get("nick", ""))
+            tk.Entry(self.body, textvariable=self.nick_entry_var, width=28, font=self.font(11), bg=p["surface"], fg=p["text"],
+                     insertbackground=p["text"], relief="flat", highlightthickness=1, highlightbackground=p["border"]).pack(anchor="w", ipady=4)
         self.next_btn.configure(text=self.t("install"))
 
     def page_install(self):
@@ -1188,10 +1348,46 @@ class Wizard(tk.Tk):
         self.log.see("end")
         self.update_idletasks()
 
+    # NO: Installasjonen av Halloy kan ta lang tid, så den kjører i en egen tråd mens vinduet venter.
+    # EN: Installing Halloy can take long, so it runs in its own thread while the window keeps responding.
     def run_tasks(self):
+        if self.install_halloy and self.action == "install" and not self.halloy_done:
+            self.say("…  " + self.t("halloy_installing"))
+            self.halloy_outcome = None
+
+            def work():
+                try:
+                    install_halloy(self.offer)
+                    self.halloy_outcome = (True, "")
+                except Exception as e:
+                    self.halloy_outcome = (False, str(e))
+            threading.Thread(target=work, daemon=True).start()
+            self.after(300, self.poll_halloy)
+            return
+        self.run_clients()
+
+    def poll_halloy(self):
+        if self.halloy_outcome is None:
+            self.after(300, self.poll_halloy)
+            return
+        ok, err = self.halloy_outcome
+        self.halloy_done = True
+        self.halloy_failed = not ok
+        if ok:
+            self.say("✓  " + self.t("halloy_installed"))
+            c = halloy_client_after_install(self.offer)
+            if c and not any(str(x.path) == str(c.path) for x in self.clients):
+                self.clients.append(c)
+            if c:
+                self.chosen[str(c.path)] = True
+        else:
+            self.say("✕  " + self.t("halloy_install_failed", e=err))
+        self.run_clients()
+
+    def run_clients(self):
         uninstalling = self.action == "uninstall"
         chosen = self.selected_clients()
-        self.run_ok = True
+        self.run_ok = not getattr(self, "halloy_failed", False)
         for i, c in enumerate(chosen, 1):
             skip = False
             while c.kind == "mirc" and mirc_running():
@@ -1206,8 +1402,10 @@ class Wizard(tk.Tk):
                         uninstall(c)
                         self.say("✓  " + self.t("removed_from", c=c.label))
                     else:
-                        install(c, self.files, self.settings)
+                        notes = install(c, self.files, self.settings) or []
                         self.say("✓  {}  (v{})".format(self.t("installed_in", c=c.label), self.files_version))
+                        for key, kw in notes:
+                            self.say("✓  " + self.t(key, **kw))
                 except OSError as e:
                     self.run_ok = False
                     self.say("✕  " + self.t("error_in", c=c.label, e=e))

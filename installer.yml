@@ -32,6 +32,26 @@ installer:
 # SV: Stödnivå för varje klient och snabbguiden för installation (docs/install). {base} = nedladdningslänken till senaste releasen.
 # DA: Supportniveau for hver klient og hurtigguiden til installation (docs/install). {base} = downloadlinket til seneste release.
 # EN: Support level for each client and the quick install guide (docs/install). {base} = the download link of the latest release.
+# NO: Halloy-oppsettet installasjonsprogrammet legger inn: serveren, autojoin per språk (kilde: scoutlink.net/irc/channels/) og
+#     hvor Halloy kan hentes. Aldri passord. Maks tre kanaler.
+# SV: Halloy-inställningar som installationen lägger till: servern, autojoin per språk (källa: scoutlink.net/irc/channels/) och
+#     var Halloy kan hämtas. Aldrig lösenord. Högst tre kanaler.
+# DA: Halloy-opsætning som installationen tilføjer: serveren, autojoin pr. sprog (kilde: scoutlink.net/irc/channels/) og
+#     hvor Halloy kan hentes. Aldrig adgangskode. Højst tre kanaler.
+# EN: Halloy setup the installer adds: the server, autojoin per language (source: scoutlink.net/irc/channels/) and
+#     where to get Halloy. Never a password. Three channels at most.
+halloy:
+  server: { name: scoutlink, host: chat.scoutlink.net, port: 6697, tls: true }
+  channels:
+    "no": ["#scandinavia", "#help"]
+    da: ["#scandinavia", "#help"]
+    sv: ["#scandinavia", "#help"]
+    en: ["#english", "#help"]
+  install:
+    flatpak: org.squidowl.halloy
+    release_api: https://api.github.com/repos/squidowl/halloy/releases/latest
+    release_url: https://github.com/squidowl/halloy/releases/latest
+
 support:
   title:
     "no": Støttenivå
@@ -229,18 +249,22 @@ support:
           - "Kjør installasjonsprogrammet, eller lim innholdet i [scoutlink-halloy.toml]({base}/scoutlink-halloy.toml) inn i Halloys `config.toml`."
           - "Vil du ha ScoutLink-fargene: legg [scoutlink-dark.toml]({base}/scoutlink-dark.toml) og [scoutlink-light.toml]({base}/scoutlink-light.toml) i `themes`, og skriv `theme = { light = \"scoutlink-light\", dark = \"scoutlink-dark\" }` øverst i `config.toml`."
           - "Bruk de korte kommandoene, for eksempel `/wcapsn Ola` eller `/kspame Ola`. Ban gjør du i mIRC, ZoiteChat/HexChat, WeeChat eller irssi."
+          - "Installasjonsprogrammet legger også inn serveren `chat.scoutlink.net` (port 6697, TLS) med #scandinavia og #help, uten passord, og kan installere Halloy for deg hvis du ikke har det."
         da:
           - "Kør installationsprogrammet, eller indsæt indholdet af [scoutlink-halloy.toml]({base}/scoutlink-halloy.toml) i Halloys `config.toml`."
           - "Vil du have ScoutLink-farverne: læg [scoutlink-dark.toml]({base}/scoutlink-dark.toml) og [scoutlink-light.toml]({base}/scoutlink-light.toml) i `themes`, og skriv `theme = { light = \"scoutlink-light\", dark = \"scoutlink-dark\" }` øverst i `config.toml`."
           - "Brug de korte kommandoer, for eksempel `/wcapsd Ola` eller `/kspame Ola`. Ban laver du i mIRC, ZoiteChat/HexChat, WeeChat eller irssi."
+          - "Installationsprogrammet tilføjer også serveren `chat.scoutlink.net` (port 6697, TLS) med #scandinavia og #help, uden adgangskode, og kan installere Halloy for dig, hvis du ikke har det."
         sv:
           - "Kör installationsprogrammet, eller klistra in innehållet i [scoutlink-halloy.toml]({base}/scoutlink-halloy.toml) i Halloys `config.toml`."
           - "Vill du ha ScoutLink-färgerna: lägg [scoutlink-dark.toml]({base}/scoutlink-dark.toml) och [scoutlink-light.toml]({base}/scoutlink-light.toml) i `themes`, och skriv `theme = { light = \"scoutlink-light\", dark = \"scoutlink-dark\" }` överst i `config.toml`."
           - "Använd de korta kommandona, till exempel `/wcapss Ola` eller `/kspame Ola`. Ban gör du i mIRC, ZoiteChat/HexChat, WeeChat eller irssi."
+          - "Installationsprogrammet lägger också till servern `chat.scoutlink.net` (port 6697, TLS) med #scandinavia och #help, utan lösenord, och kan installera Halloy åt dig om du inte har det."
         en:
           - "Run the installer, or paste the contents of [scoutlink-halloy.toml]({base}/scoutlink-halloy.toml) into Halloy's `config.toml`."
           - "For the ScoutLink colours: put [scoutlink-dark.toml]({base}/scoutlink-dark.toml) and [scoutlink-light.toml]({base}/scoutlink-light.toml) in `themes`, and add `theme = { light = \"scoutlink-light\", dark = \"scoutlink-dark\" }` at the top of `config.toml`."
           - "Use the short commands, for example `/wcapse Ola` or `/kspame Ola`. Bans are done in mIRC, ZoiteChat/HexChat, WeeChat or irssi."
+          - "The installer also adds the server `chat.scoutlink.net` (port 6697, TLS) with #english and #help, no password, and can install Halloy for you if you do not have it."
 
 
 # NO: Funksjonslisten øverst i guiden på hvert språk
