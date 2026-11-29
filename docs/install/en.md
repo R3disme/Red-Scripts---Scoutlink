@@ -92,6 +92,4 @@ Find your client, follow the steps, and right-click a nick (or type /sl) once yo
 3. Use the short commands, for example `/wcapse Ola` or `/kspame Ola`. Bans are done in mIRC, ZoiteChat/HexChat, WeeChat or irssi.
 4. The installer also adds the server `chat.scoutlink.net` (port 6697, TLS) with #english and #help, no password, and can install Halloy for you if you do not have it.
 
-**Test version (Linux only):** the installer can also install `Halloy (ScoutLink)`, a private test build of Halloy. It needs the GitHub CLI (`gh`) with access to the private repository; without it you get a message on how to ask for access. The binary goes to `~/.local/bin/halloy-scoutlink`, a menu entry is added, and the same server and channels are set up in `~/.config/halloy/config.toml` with a `[scoutlink]` section for your language. If there is no ready-made release it is built with `cargo` (install Rust from https://rustup.rs), which can take a while.
-
 ![Halloy](../guide/images/11-halloy.png)
