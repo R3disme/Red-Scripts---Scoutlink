@@ -145,6 +145,18 @@ def load():
         for l in ui_langs:
             need(c["steps"], l, f"{where}.steps")
         check_picture(c, where, ui_langs)
+    hal = need(inst, "halloy", "installer.yml")
+    srv = need(hal, "server", "installer.yml halloy")
+    for k in ("name", "host", "port", "tls"):
+        need(srv, k, "installer.yml halloy.server")
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", str(srv["name"])) or not isinstance(srv["port"], int) or not isinstance(srv["tls"], bool):
+        raise BuildError("installer.yml halloy.server: name must be a plain word, port a number and tls true or false")
+    for l in ui_langs:
+        chans = need(need(hal, "channels", "installer.yml halloy"), l, "installer.yml halloy.channels")
+        if not isinstance(chans, list) or not 1 <= len(chans) <= 3 or not all(isinstance(c, str) and re.fullmatch(r"#[^\s,]+", c) for c in chans):
+            raise BuildError(f"installer.yml halloy.channels.{l}: one to three channels like #help")
+    for k in ("flatpak", "release_api", "release_url"):
+        need(need(hal, "install", "installer.yml halloy"), k, "installer.yml halloy.install")
     data["ui_texts"] = texts
     data["ui_langs"] = ui_langs
 
@@ -1216,6 +1228,7 @@ def build_installer_config(data):
         "title": inst["installer"]["title"],
         "publisher": inst["installer"]["publisher"],
         "texts": data["ui_texts"],
+        "halloy": inst["halloy"],
         "guide": [{"id": g["id"], "title": g["title"], "steps": g["steps"], "image": g["images"], "placeholder": g.get("placeholder")} for g in inst.get("guide", [])],
         "scripts": {
             "default_language": data["default_language"],

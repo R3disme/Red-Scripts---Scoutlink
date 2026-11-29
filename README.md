@@ -1,7 +1,7 @@
 # Red scripts - ScoutLink
 
 ChanOp- og IRCop-script for ScoutLink Scandinavia, på dansk, norsk, svensk og engelsk.<br>
-mIRC · ZoiteChat/HexChat · HexDroid · WeeChat · irssi · Halloy
+mIRC · ZoiteChat/HexChat · HexDroid · WeeChat · irssi · Halloy · halloy-scoutlink (test)
 
 **[Last ned](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest)** · [Bidra](docs/CONTRIBUTING.md) · [Plan](docs/PLAN.md)
 
@@ -11,3 +11,24 @@ mIRC · ZoiteChat/HexChat · HexDroid · WeeChat · irssi · Halloy
 | Dansk | [da](docs/install/da.md) | [da](docs/guide/da.md) | [da](docs/guide/da.md#features) | [da](docs/guide/da.md#support) |
 | Svenska | [sv](docs/install/sv.md) | [sv](docs/guide/sv.md) | [sv](docs/guide/sv.md#features) | [sv](docs/guide/sv.md#support) |
 | English | [en](docs/install/en.md) | [en](docs/guide/en.md) | [en](docs/guide/en.md#features) | [en](docs/guide/en.md#support) |
+
+<a id="halloy-scoutlink"></a>
+
+## halloy-scoutlink (testversjon)
+
+En egen versjon av [Halloy](https://halloy.chat) med ScoutLink bygget inn.
+
+**Støttenivå:** 🧪 Test · Linux · oppdateres med nye versjoner, ikke automatisk.
+
+| | halloy-scoutlink | Halloy |
+|---|---|---|
+| ScoutLink-panel ved høyreklikk | ✅ | ❌ |
+| Ban før kick, fjernes etter 10 min | ✅ | ❌ |
+| Autosvar på private meldinger (ikke til op og IRCop) | ✅ | ❌ |
+| Innstillinger bak tannhjulet (språk, autosvar, tastatur) | ✅ | ❌ |
+| Nickliste delt i IRCop, op, voice og brukere | ✅ | ❌ |
+| Kanaler og brukere hver for seg i sidepanelet | ✅ | ❌ |
+| Faller tilbake til IPv4 når IPv6 ikke virker | ✅ | ❌ |
+| Korte kommandoer (advar, kick, feil kanal) | ✅ | ✅ |
+
+> This is a private test version of Halloy. If you want access to try it, send R3d a message on either IRC (ScoutLink, nick `R3d`) or Discord (`akai_shi.`).

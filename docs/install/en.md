@@ -90,5 +90,6 @@ Find your client, follow the steps, and right-click a nick (or type /sl) once yo
 1. Run the installer, or paste the contents of [scoutlink-halloy.toml](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/scoutlink-halloy.toml) into Halloy's `config.toml`.
 2. For the ScoutLink colours: put [scoutlink-dark.toml](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/scoutlink-dark.toml) and [scoutlink-light.toml](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/scoutlink-light.toml) in `themes`, and add `theme = { light = "scoutlink-light", dark = "scoutlink-dark" }` at the top of `config.toml`.
 3. Use the short commands, for example `/wcapse Ola` or `/kspame Ola`. Bans are done in mIRC, ZoiteChat/HexChat, WeeChat or irssi.
+4. The installer also adds the server `chat.scoutlink.net` (port 6697, TLS) with #english and #help, no password, and can install Halloy for you if you do not have it.
 
 ![Halloy](../guide/images/11-halloy.png)

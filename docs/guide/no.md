@@ -32,10 +32,12 @@ Denne installasjonen er versjon 0.0.3 · [Åpne nedlastingssiden](https://github
 | [WeeChat](../install/no.md#weechat) | 🥈 Sølv | Linux, macOS |
 | [irssi](../install/no.md#irssi) | 🥈 Sølv | Linux, macOS |
 | [Halloy](../install/no.md#halloy) | 🥉 Bronse | Windows, Linux, macOS |
+| [halloy-scoutlink](../../README.md#halloy-scoutlink) | 🧪 Test | Linux |
 
 - 🥇 **Gull**: Høyreklikkmeny, alle kommandoer, ban før kick, autosvar, og scriptet oppdaterer seg selv.
 - 🥈 **Sølv**: Alle kommandoer, ban før kick, autosvar og oppdateringer, men ingen høyreklikkmeny.
 - 🥉 **Bronse**: Advar, kick, feil kanal, Start en prat og ChanServ som korte kommandoer. Ingen ban og ingen autosvar, og du oppdaterer selv.
+- 🧪 **Test**: Egen Halloy-versjon med ScoutLink-panel ved høyreklikk, ban før kick, autosvar, innstillinger bak tannhjulet og egne grupper for IRCop og op. Privat testversjon som oppdateres med nye versjoner, se [README](../../README.md#halloy-scoutlink).
 
 ## Hva vil du gjøre?
 

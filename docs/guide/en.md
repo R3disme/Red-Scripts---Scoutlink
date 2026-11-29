@@ -32,10 +32,12 @@ This installer is version 0.0.3 · [Open the download page](https://github.com/R
 | [WeeChat](../install/en.md#weechat) | 🥈 Silver | Linux, macOS |
 | [irssi](../install/en.md#irssi) | 🥈 Silver | Linux, macOS |
 | [Halloy](../install/en.md#halloy) | 🥉 Bronze | Windows, Linux, macOS |
+| [halloy-scoutlink](../../README.md#halloy-scoutlink) | 🧪 Test | Linux |
 
 - 🥇 **Gold**: Right-click menu, every command, ban before kick, auto reply, and the script updates itself.
 - 🥈 **Silver**: Every command, ban before kick, auto reply and updates, but no right-click menu.
 - 🥉 **Bronze**: Warn, kick, wrong channel, Start a chat and ChanServ as short commands. No ban and no auto reply, and you update it yourself.
+- 🧪 **Test**: Own Halloy build with the ScoutLink panel on right-click, ban before kick, auto reply, settings behind the cog and separate groups for IRCops and ops. Private test version that updates with new builds, see [README](../../README.md#halloy-scoutlink).
 
 ## What do you want to do?
 

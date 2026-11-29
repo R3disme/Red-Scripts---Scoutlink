@@ -32,10 +32,12 @@ Den här installationen är version 0.0.3 · [Öppna nedladdningssidan](https://
 | [WeeChat](../install/sv.md#weechat) | 🥈 Silver | Linux, macOS |
 | [irssi](../install/sv.md#irssi) | 🥈 Silver | Linux, macOS |
 | [Halloy](../install/sv.md#halloy) | 🥉 Brons | Windows, Linux, macOS |
+| [halloy-scoutlink](../../README.md#halloy-scoutlink) | 🧪 Test | Linux |
 
 - 🥇 **Guld**: Högerklicksmeny, alla kommandon, ban före kick, autosvar, och skriptet uppdaterar sig självt.
 - 🥈 **Silver**: Alla kommandon, ban före kick, autosvar och uppdateringar, men ingen högerklicksmeny.
 - 🥉 **Brons**: Varna, kick, fel kanal, Starta ett samtal och ChanServ som korta kommandon. Ingen ban och inget autosvar, och du uppdaterar själv.
+- 🧪 **Test**: Egen Halloy-version med ScoutLink-panel vid högerklick, ban före kick, autosvar, inställningar bakom kugghjulet och egna grupper för IRCop och op. Privat testversion som uppdateras med nya versioner, se [README](../../README.md#halloy-scoutlink).
 
 ## Vad vill du göra?
 

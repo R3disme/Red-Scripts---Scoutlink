@@ -215,8 +215,54 @@ def test_installer():
     check("halloy merge adds aliases", "wcapsn" in cfg["buffer"]["commands"]["aliases"], True)
     check("halloy merge twice is stable", setup.halloy_merge(new, alias_text), new)
     check("halloy strip", tomllib.loads("\n".join(setup.halloy_strip(new.splitlines()))), tomllib.loads(old))
+    # server block: added once, never a password, own servers and own aliases untouched
+    srv_cfg = setup.CONFIG["halloy"]["server"]
+    spec = setup.halloy_server_spec({"lang": "no", "nick": "Ola Nordmann"}, "")
+    check("halloy server nick is cleaned", spec["nickname"], "OlaNordmann")
+    check("halloy server channels", spec["channels"], setup.CONFIG["halloy"]["channels"]["no"])
+    check("halloy english channels", setup.halloy_server_spec({"lang": "en"}, "")["channels"][0], "#english")
+    check("halloy nick fallback is not empty", bool(setup.halloy_server_spec({"lang": "no", "nick": "123"}, "")["nickname"]), True)
+    withsrv = setup.halloy_merge(old, alias_text, spec)
+    got = tomllib.loads(withsrv)["servers"]["scoutlink"]
+    check("halloy server block", got, {"nickname": "OlaNordmann", "server": srv_cfg["host"], "port": srv_cfg["port"],
+                                       "use_tls": srv_cfg["tls"], "channels": spec["channels"]})
+    check("halloy server has no password", any("pass" in k for k in got), False)
+    check("halloy server keeps own server", tomllib.loads(withsrv)["servers"]["a"], {"server": "x"})
+    check("halloy server merge twice is stable", setup.halloy_merge(withsrv, alias_text, spec), withsrv)
+    check("halloy server strip restores config", tomllib.loads("\n".join(setup.halloy_strip(withsrv.splitlines()))), tomllib.loads(old))
+    renick = setup.halloy_server_spec({"lang": "no"}, withsrv)
+    check("halloy update keeps chosen nick", renick["nickname"], "OlaNordmann")
+    mine = old + '\n[servers.sl]\nnickname = "me"\nserver = "CHAT.scoutlink.net"\n'
+    check("halloy own scoutlink server is kept", "[servers.scoutlink]" in setup.halloy_merge(mine, alias_text, spec), False)
+    taken = old + '\n[servers.scoutlink]\nserver = "irc.example.org"\n'
+    both = tomllib.loads(setup.halloy_merge(taken, alias_text, spec))["servers"]
+    check("halloy name conflict keeps both", (both["scoutlink"]["server"], both["scoutlink-irc"]["server"]),
+          ("irc.example.org", srv_cfg["host"]))
+    check("halloy no server without spec", "servers.scoutlink" in setup.halloy_merge(old, alias_text), False)
+    check("halloy msi asset picks x64", setup.halloy_msi_asset({"assets": [
+        {"name": "halloy-aarch64.msi", "browser_download_url": "u1"}, {"name": "halloy.zip", "browser_download_url": "z"},
+        {"name": "halloy-x86_64.msi", "browser_download_url": "u2"}]}, "AMD64"), ("halloy-x86_64.msi", "u2"))
+    try:
+        setup.halloy_msi_asset({"assets": [{"name": "a.zip", "browser_download_url": "z"}]})
+        failures.append("halloy msi asset: no .msi must raise")
+    except ValueError:
+        pass
+    check("halloy offer mode", setup.halloy_offer()["mode"] in ("flatpak", "cmd", "msi", "mac"), True)
     with tempfile.TemporaryDirectory() as home:
         files = {n: setup.resource(n).read_bytes() for n in (setup.MRC, setup.PY) + setup.NEW_FILES}
+        hpath = Path(home) / "h2"
+        hpath.mkdir()
+        (hpath / "config.toml").write_text(old, encoding="utf-8")
+        hc = setup.Client("halloy", "halloy", hpath)
+        notes = setup.install(hc, files, {"ircop": False, "lang": "da", "autoreply": True, "nick": "Kari"})
+        check("halloy install reports server", notes[0][0], "halloy_server_added")
+        installed = tomllib.loads((hpath / "config.toml").read_text(encoding="utf-8"))
+        check("halloy install server nick", installed["servers"]["scoutlink"]["nickname"], "Kari")
+        check("halloy install backup is the original", (hpath / "config.toml.bak-scoutlink").read_text(encoding="utf-8"), old)
+        setup.install(hc, files, {"ircop": False, "lang": "da", "autoreply": True})
+        check("halloy reinstall keeps nick", tomllib.loads((hpath / "config.toml").read_text(encoding="utf-8"))["servers"]["scoutlink"]["nickname"], "Kari")
+        setup.uninstall(hc)
+        check("halloy uninstall leaves only the user's config", tomllib.loads((hpath / "config.toml").read_text(encoding="utf-8")), tomllib.loads(old))
         for kind, sub in (("weechat", "weechat"), ("irssi", ".irssi"), ("halloy", "halloy")):
             path = Path(home) / sub
             path.mkdir()
