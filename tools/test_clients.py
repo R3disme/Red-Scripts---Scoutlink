@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import tempfile
+import subprocess
 import tomllib
 import types
 
@@ -285,6 +286,18 @@ def test_installer():
           ("halloy-scoutlink.exe", "halloy-scoutlink.ico"))
     check("halloy test desktop icon", "Icon=halloy-scoutlink\n" in setup.HAL_TEST_DESKTOP, True)
     check("halloy test linux asset", setup.HAL_TEST_ASSET_LINUX, "halloy-scoutlink-linux-x86_64*")
+    # Test builds are prereleases: the download must name the tag, plain "latest" never finds them.
+    calls = []
+    real_run = setup.halloy_test_run
+    setup.halloy_test_run = lambda cmd, timeout=None, **kw: (
+        calls.append(cmd), subprocess.CompletedProcess(cmd, 0, "v9.9.9\n" if cmd[1:3] == ["release", "list"] else "", ""))[1]
+    try:
+        check("halloy test latest tag", setup.halloy_test_latest_tag(), "v9.9.9")
+        setup.halloy_test_from_release(lambda m: None)
+        dl = next((c for c in calls if c[1:3] == ["release", "download"]), [])
+        check("halloy test download names tag", dl[3:4], ["v9.9.9"])
+    finally:
+        setup.halloy_test_run = real_run
     renick = setup.halloy_server_spec({"lang": "no"}, withsrv)
     check("halloy update keeps chosen nick", renick["nickname"], "OlaNordmann")
     mine = old + '\n[servers.sl]\nnickname = "me"\nserver = "CHAT.scoutlink.net"\n'
