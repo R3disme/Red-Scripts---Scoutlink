@@ -9,7 +9,7 @@ use Irssi;
 use JSON::PP;
 use POSIX ();
 
-our $VERSION = '0.0.7';
+our $VERSION = '0.0.8';
 our %IRSSI = (
     authors     => 'ScoutLink Scandinavia',
     name        => 'scoutlink',
