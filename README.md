@@ -1,7 +1,7 @@
 # Red scripts - ScoutLink
 
 ChanOp- og IRCop-script for ScoutLink Scandinavia, på dansk, norsk, svensk og engelsk.<br>
-mIRC · ZoiteChat/HexChat · HexDroid · WeeChat · irssi · Halloy · halloy-scoutlink (test)
+mIRC · ZoiteChat/HexChat · HexDroid · WeeChat · irssi · Halloy · Woggle (test)
 
 **[Last ned](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest)** · [Bidra](docs/CONTRIBUTING.md) · [Plan](docs/PLAN.md)
 
@@ -12,15 +12,15 @@ mIRC · ZoiteChat/HexChat · HexDroid · WeeChat · irssi · Halloy · halloy-sc
 | Svenska | [sv](docs/install/sv.md) | [sv](docs/guide/sv.md) | [sv](docs/guide/sv.md#features) | [sv](docs/guide/sv.md#support) |
 | English | [en](docs/install/en.md) | [en](docs/guide/en.md) | [en](docs/guide/en.md#features) | [en](docs/guide/en.md#support) |
 
-<a id="halloy-scoutlink"></a>
+<a id="woggle"></a><a id="halloy-scoutlink"></a>
 
-## halloy-scoutlink (testversjon)
+## Woggle (testversjon)
 
-En egen versjon av [Halloy](https://halloy.chat) med ScoutLink bygget inn.
+Woggle er basert på [Halloy](https://github.com/squidowl/halloy), men er endret så mye at den har fått sitt eget navn. ScoutLink er bygget inn.
 
-**Støttenivå:** 🧪 Test · Linux · oppdateres med nye versjoner, ikke automatisk.
+**Støttenivå:** 🧪 Test · Linux og Windows · oppdateres med nye versjoner, ikke automatisk.
 
-| | halloy-scoutlink | Halloy |
+| | Woggle | Halloy |
 |---|---|---|
 | ScoutLink-panel ved høyreklikk | ✅ | ❌ |
 | Ban før kick, fjernes etter 10 min | ✅ | ❌ |
@@ -31,4 +31,4 @@ En egen versjon av [Halloy](https://halloy.chat) med ScoutLink bygget inn.
 | Faller tilbake til IPv4 når IPv6 ikke virker | ✅ | ❌ |
 | Korte kommandoer (advar, kick, feil kanal) | ✅ | ✅ |
 
-> This is a private test version of Halloy. If you want access to try it, send R3d a message on either IRC (ScoutLink, nick `R3d`) or Discord (`akai_shi.`).
+> This is a private test version of Woggle, based on Halloy. If you want access to try it, send R3d a message on either IRC (ScoutLink, nick `R3d`) or Discord (`akai_shi.`).

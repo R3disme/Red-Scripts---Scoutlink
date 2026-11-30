@@ -279,13 +279,31 @@ def test_installer():
     own = withsrv + '\n[scoutlink]\nlanguage = "sv"\n'
     check("halloy test section kept if present", setup.halloy_add_scoutlink_section(own, "da"), own)
     check("halloy test option platforms", setup.halloy_test_available(), sys.platform.startswith("linux") or os.name == "nt")
-    check("halloy test windows asset", setup.HAL_TEST_ASSET_WINDOWS, "halloy-scoutlink-windows-x86_64.zip")
+    check("halloy test windows asset", setup.HAL_TEST_ASSET_WINDOWS[0], "woggle-windows-x86_64.zip")
     check("halloy test linux members", setup.halloy_test_members(["x/halloy-scoutlink", "halloy-scoutlink.png"], "linux"),
           ("x/halloy-scoutlink", "halloy-scoutlink.png"))
     check("halloy test windows members", setup.halloy_test_members(["halloy-scoutlink.exe", "halloy-scoutlink.ico"], "windows"),
           ("halloy-scoutlink.exe", "halloy-scoutlink.ico"))
-    check("halloy test desktop icon", "Icon=halloy-scoutlink\n" in setup.HAL_TEST_DESKTOP, True)
-    check("halloy test linux asset", setup.HAL_TEST_ASSET_LINUX, "halloy-scoutlink-linux-x86_64*")
+    check("woggle linux members", setup.halloy_test_members(["woggle", "woggle.png"], "linux"), ("woggle", "woggle.png"))
+    check("woggle windows members prefer new", setup.halloy_test_members(["halloy-scoutlink.exe", "woggle.exe", "woggle.ico"], "windows"),
+          ("woggle.exe", "woggle.ico"))
+    check("woggle desktop name", "Name=Woggle\n" in setup.HAL_TEST_DESKTOP, True)
+    with tempfile.TemporaryDirectory() as h:
+        h = Path(h)
+        old_desktop = h / ".local" / "share" / "applications" / "halloy-scoutlink.desktop"
+        old_desktop.parent.mkdir(parents=True)
+        old_desktop.write_text("[Desktop Entry]\nName=Halloy (ScoutLink)\n")
+        (h / ".local" / "bin").mkdir(parents=True)
+        (h / ".local" / "bin" / "halloy-scoutlink").write_text("x")
+        binary = h / "b"
+        binary.write_text("x")
+        setup.halloy_test_write_launcher(binary, None, home=h)
+        check("woggle replaces old launcher", (old_desktop.exists(), (h / ".local/bin/halloy-scoutlink").exists(),
+                                               (h / ".local/bin/woggle").exists(),
+                                               (h / ".local/share/applications/woggle.desktop").exists()),
+              (False, False, True, True))
+    check("halloy test desktop icon", "Icon=woggle\n" in setup.HAL_TEST_DESKTOP, True)
+    check("halloy test linux asset", setup.HAL_TEST_ASSET_LINUX, ("woggle-linux-x86_64*", "halloy-scoutlink-linux-x86_64*"))
     # Test builds are prereleases: the download must name the tag, plain "latest" never finds them.
     calls = []
     real_run = setup.halloy_test_run
