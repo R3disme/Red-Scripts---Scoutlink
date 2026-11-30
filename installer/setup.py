@@ -779,9 +779,11 @@ def halloy_client_after_install(offer):
 # EN: Private test build of Halloy (Linux and Windows). First the latest release via gh. Linux builds from source
 #     when there is no release; Windows has no source build.
 #     The configuration is written by the regular Halloy code above, plus a [scoutlink] section.
-HAL_TEST_REPO = "R3disme/halloy-scoutlink"
-HAL_TEST_ASSET_LINUX = "halloy-scoutlink-linux-x86_64*"
-HAL_TEST_ASSET_WINDOWS = "halloy-scoutlink-windows-x86_64.zip"
+HAL_TEST_REPO = "R3disme/woggle"
+# NO: Woggle het tidligere halloy-scoutlink; eldre utgivelser bruker de gamle navnene.
+# EN: Woggle used to be called halloy-scoutlink; older releases use the old names.
+HAL_TEST_ASSET_LINUX = ("woggle-linux-x86_64*", "halloy-scoutlink-linux-x86_64*")
+HAL_TEST_ASSET_WINDOWS = ("woggle-windows-x86_64.zip", "halloy-scoutlink-windows-x86_64.zip")
 HAL_SHORTCUT_PS = (
     "param($Target, $Link, $Icon)\n"
     "$s = (New-Object -ComObject WScript.Shell).CreateShortcut($Link)\n"
@@ -789,13 +791,14 @@ HAL_SHORTCUT_PS = (
     "$s.WorkingDirectory = Split-Path -Parent $Target\n"
     "if ($Icon) { $s.IconLocation = $Icon }\n"
     "$s.Save()\n")
-HAL_TEST_MEMBERS = {"linux": ("halloy-scoutlink", "halloy-scoutlink.png"), "windows": ("halloy-scoutlink.exe", "halloy-scoutlink.ico")}
+HAL_TEST_MEMBERS = {"linux": (("woggle", "halloy-scoutlink"), ("woggle.png", "halloy-scoutlink.png")),
+                    "windows": (("woggle.exe", "halloy-scoutlink.exe"), ("woggle.ico", "halloy-scoutlink.ico"))}
 HAL_TEST_SOURCE_ICON = "assets/linux/icons/hicolor/256x256/apps/org.squidowl.halloy.png"
 HAL_TEST_DESKTOP = """[Desktop Entry]
 Type=Application
-Name=Halloy (ScoutLink)
+Name=Woggle
 Exec={exe} %u
-Icon=halloy-scoutlink
+Icon=woggle
 Terminal=false
 Categories=Network;Chat;IRCClient;
 MimeType=x-scheme-handler/irc;x-scheme-handler/ircs;
@@ -841,9 +844,13 @@ def halloy_test_has_access():
 
 def halloy_test_members(names, kind):
     """Picks the program and the icon out of the archive member names."""
-    prog, icon = HAL_TEST_MEMBERS[kind]
+    progs, icons = HAL_TEST_MEMBERS[kind]
     low = {n: Path(n).name.lower() for n in names}
-    return (next((n for n, b in low.items() if b == prog), None), next((n for n, b in low.items() if b == icon), None))
+
+    def pick(wanted):
+        return next((n for w in wanted for n, b in low.items() if b == w), None)
+
+    return pick(progs), pick(icons)
 
 
 def halloy_test_latest_tag():
@@ -865,9 +872,9 @@ def halloy_test_from_release(log):
     if not tag:
         return None
     log("gh release download " + tag)
-    folder = Path(tempfile.mkdtemp(prefix="halloy-scoutlink-"))
-    r = halloy_test_run(["gh", "release", "download", tag, "--repo", HAL_TEST_REPO, "--pattern", halloy_test_asset(),
-                         "--dir", str(folder)], 600)
+    folder = Path(tempfile.mkdtemp(prefix="woggle-"))
+    patterns = [a for pattern in halloy_test_asset() for a in ("--pattern", pattern)]
+    r = halloy_test_run(["gh", "release", "download", tag, "--repo", HAL_TEST_REPO, *patterns, "--dir", str(folder)], 600)
     files = [f for f in folder.iterdir() if f.is_file()] if r.returncode == 0 else []
     if not files:
         return None
@@ -878,11 +885,11 @@ def halloy_test_from_release(log):
             prog, icon = halloy_test_members(z.namelist(), "windows")
             if prog is None:
                 return None
-            src = folder / "halloy-scoutlink.exe"
+            src = folder / "woggle.exe"
             src.write_bytes(z.read(prog))
             ico = None
             if icon:
-                ico = folder / "halloy-scoutlink.ico"
+                ico = folder / "woggle.ico"
                 ico.write_bytes(z.read(icon))
         return src, ico
     if f.name.endswith((".tar.gz", ".tgz")):
@@ -891,11 +898,11 @@ def halloy_test_from_release(log):
             prog, icon = halloy_test_members([m.name for m in files_in], "linux")
             if prog is None:
                 return None
-            src = folder / "halloy-scoutlink.bin"
+            src = folder / "woggle.bin"
             src.write_bytes(tar.extractfile(prog).read())
             png = None
             if icon:
-                png = folder / "halloy-scoutlink.png"
+                png = folder / "woggle.png"
                 png.write_bytes(tar.extractfile(icon).read())
         return src, png
     return f, None
@@ -906,7 +913,7 @@ def halloy_test_from_source(log):
         raise HalloyTestError("halloy_test_norelease_win")
     if not shutil.which("cargo"):
         raise HalloyTestError("halloy_test_nocargo")
-    src = Path.home() / ".local" / "src" / "halloy-scoutlink"
+    src = Path.home() / ".local" / "src" / "woggle"
     if (src / ".git").is_dir():
         log("git pull")
         halloy_test_run(["git", "-C", str(src), "pull", "--ff-only"], 600)
@@ -928,16 +935,21 @@ def halloy_test_write_launcher_windows(binary, icon=None, local=None, appdata=No
     import tempfile
     local = Path(local or os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local")
     appdata = Path(appdata or os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming")
-    exe = local / "Programs" / "halloy-scoutlink" / "halloy-scoutlink.exe"
+    old = local / "Programs" / "halloy-scoutlink"
+    if (old / "halloy-scoutlink.exe").is_file():
+        shutil.rmtree(old, ignore_errors=True)
+    exe = local / "Programs" / "woggle" / "woggle.exe"
     exe.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(binary, exe)
     ico = ""
     if icon and Path(icon).is_file():
         ico = str(exe.with_suffix(".ico"))
         shutil.copyfile(icon, ico)
-    link = appdata / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "Halloy (ScoutLink).lnk"
+    menu = appdata / "Microsoft" / "Windows" / "Start Menu" / "Programs"
+    (menu / "Halloy (ScoutLink).lnk").unlink(missing_ok=True)
+    link = menu / "Woggle.lnk"
     link.parent.mkdir(parents=True, exist_ok=True)
-    folder = Path(tempfile.mkdtemp(prefix="halloy-scoutlink-ps-"))
+    folder = Path(tempfile.mkdtemp(prefix="woggle-ps-"))
     script = folder / "shortcut.ps1"
     script.write_text(HAL_SHORTCUT_PS, encoding="utf-8")
     r = halloy_test_run(["powershell", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(script),
@@ -947,19 +959,30 @@ def halloy_test_write_launcher_windows(binary, icon=None, local=None, appdata=No
     return exe
 
 
+def halloy_test_remove_old_linux(home):
+    """Removes what earlier versions of this installer put there under the old name."""
+    share = home / ".local" / "share"
+    old_desktop = share / "applications" / "halloy-scoutlink.desktop"
+    if old_desktop.is_file() and "Name=Halloy (ScoutLink)" in old_desktop.read_text(encoding="utf-8", errors="replace"):
+        old_desktop.unlink()
+        (home / ".local" / "bin" / "halloy-scoutlink").unlink(missing_ok=True)
+        (share / "icons" / "hicolor" / "256x256" / "apps" / "halloy-scoutlink.png").unlink(missing_ok=True)
+
+
 def halloy_test_write_launcher(binary, icon=None, home=None):
     if os.name == "nt" and home is None:
         return halloy_test_write_launcher_windows(binary, icon)
     home = Path(home) if home else Path.home()
-    exe = home / ".local" / "bin" / "halloy-scoutlink"
+    halloy_test_remove_old_linux(home)
+    exe = home / ".local" / "bin" / "woggle"
     exe.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(binary, exe)
     exe.chmod(0o755)
     if icon and Path(icon).is_file():
-        png = home / ".local" / "share" / "icons" / "hicolor" / "256x256" / "apps" / "halloy-scoutlink.png"
+        png = home / ".local" / "share" / "icons" / "hicolor" / "256x256" / "apps" / "woggle.png"
         png.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(icon, png)
-    desktop = home / ".local" / "share" / "applications" / "halloy-scoutlink.desktop"
+    desktop = home / ".local" / "share" / "applications" / "woggle.desktop"
     desktop.parent.mkdir(parents=True, exist_ok=True)
     desktop.write_text(HAL_TEST_DESKTOP.format(exe=exe), encoding="utf-8")
     return exe
@@ -972,7 +995,7 @@ def halloy_test_write_config(files, settings, cfg_dir=None):
         else:
             cfg_dir = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "halloy"
     cfg_dir = Path(cfg_dir)
-    client = Client("halloy", "Halloy (ScoutLink)", cfg_dir, "halloy")
+    client = Client("halloy", "Woggle", cfg_dir, "halloy")
     install(client, files, settings)
     cfg = cfg_dir / "config.toml"
     cfg.write_text(halloy_add_scoutlink_section(cfg.read_text(encoding="utf-8"), settings.get("lang") or "en"), encoding="utf-8")
