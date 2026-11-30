@@ -846,15 +846,27 @@ def halloy_test_members(names, kind):
     return (next((n for n, b in low.items() if b == prog), None), next((n for n, b in low.items() if b == icon), None))
 
 
+def halloy_test_latest_tag():
+    """Newest published release, pre-releases included (drafts are skipped)."""
+    r = halloy_test_run(["gh", "release", "list", "--repo", HAL_TEST_REPO, "--exclude-drafts", "--limit", "1",
+                         "--json", "tagName", "--jq", ".[0].tagName // empty"], 60)
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
 def halloy_test_from_release(log):
     import platform
     import tempfile
     import tarfile
     if platform.machine().lower() not in ("x86_64", "amd64"):
         return None
-    log("gh release download")
+    # NO: Testversjonene er forhåndsutgivelser, og de telles aldri som "latest", så taggen må hentes først.
+    # EN: Test builds are pre-releases, which never count as "latest", so look up the tag first.
+    tag = halloy_test_latest_tag()
+    if not tag:
+        return None
+    log("gh release download " + tag)
     folder = Path(tempfile.mkdtemp(prefix="halloy-scoutlink-"))
-    r = halloy_test_run(["gh", "release", "download", "--repo", HAL_TEST_REPO, "--pattern", halloy_test_asset(),
+    r = halloy_test_run(["gh", "release", "download", tag, "--repo", HAL_TEST_REPO, "--pattern", halloy_test_asset(),
                          "--dir", str(folder)], 600)
     files = [f for f in folder.iterdir() if f.is_file()] if r.returncode == 0 else []
     if not files:
