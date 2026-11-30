@@ -131,8 +131,8 @@ def load():
     for key in ("title", "install_title", "install_intro", "client_word", "level_word", "runs_on_word"):
         for l in ui_langs:
             need(need(support, key, "installer.yml support"), l, f"installer.yml support.{key}")
-    for lv in ("gold", "silver", "bronze"):
-        level = need(need(support, "levels", "installer.yml support"), lv, "installer.yml support.levels")
+    for lv in dict.fromkeys(["gold", "silver", "bronze", *need(support, "levels", "installer.yml support")]):
+        level = need(support["levels"], lv, "installer.yml support.levels")
         for l in ui_langs:
             need(level["label"], l, f"support.levels.{lv}.label")
             need(level["text"], l, f"support.levels.{lv}.text")
@@ -141,7 +141,7 @@ def load():
         for k in ("name", "level", "runs_on", "steps"):
             need(c, k, where)
         if c["level"] not in support["levels"]:
-            raise BuildError(f"{where}: level must be gold, silver or bronze")
+            raise BuildError(f"{where}: level must be one of {', '.join(support['levels'])}")
         for l in ui_langs:
             need(c["steps"], l, f"{where}.steps")
         check_picture(c, where, ui_langs)
@@ -1327,8 +1327,7 @@ def support_table(data, lang, install_link):
         anchor = re.sub(r"[^a-z0-9]+", "-", c["name"].lower()).strip("-")
         L.append(f"| [{c['name']}]({install_link}#{anchor}) | {lv['icon']} {lv['label'][lang]} | {c['runs_on']} |")
     L.append("")
-    for key in ("gold", "silver", "bronze"):
-        lv = sup["levels"][key]
+    for lv in sup["levels"].values():
         L.append(f"- {lv['icon']} **{lv['label'][lang]}**: {lv['text'][lang]}")
     L.append("")
     return L
