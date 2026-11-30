@@ -28,6 +28,7 @@ Denne installasjonen er versjon 0.0.8 · [Åpne nedlastingssiden](https://github
 
 | Klient | Nivå | Kjører på |
 |---|---|---|
+| [Woggle](../install/no.md#woggle) | 💎 Diamant | Windows, Linux |
 | [mIRC](../install/no.md#mirc) | 🥇 Gull | Windows |
 | [ZoiteChat / HexChat](../install/no.md#zoitechat-hexchat) | 🥇 Gull | Windows, Linux |
 | [HexDroid](../install/no.md#hexdroid) | 🥈 Sølv | Android |
@@ -35,6 +36,7 @@ Denne installasjonen er versjon 0.0.8 · [Åpne nedlastingssiden](https://github
 | [irssi](../install/no.md#irssi) | 🥈 Sølv | Linux, macOS |
 | [Halloy](../install/no.md#halloy) | 🥉 Bronse | Windows, Linux, macOS |
 
+- 💎 **Diamant**: Alt i Gull, og ScoutLink er bygget inn i selve klienten - flagg på meldinger som bryter reglene, varsel på mobilen (ntfy) og bytte til ChanServ for alt. Privat testversjon.
 - 🥇 **Gull**: Høyreklikkmeny, alle kommandoer, ban før kick, autosvar, og scriptet oppdaterer seg selv.
 - 🥈 **Sølv**: Alle kommandoer, ban før kick, autosvar og oppdateringer, men ingen høyreklikkmeny.
 - 🥉 **Bronse**: Advar, kick, feil kanal, Start en prat og ChanServ som korte kommandoer. Ingen ban og ingen autosvar, og du oppdaterer selv.

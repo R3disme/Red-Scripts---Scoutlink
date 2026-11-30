@@ -84,6 +84,14 @@ support:
     sv: Körs på
     en: Runs on
   levels:
+    diamond:
+      icon: "💎"
+      label: { "no": Diamant, da: Diamant, sv: Diamant, en: Diamond }
+      text:
+        "no": Alt i Gull, og ScoutLink er bygget inn i selve klienten - flagg på meldinger som bryter reglene, varsel på mobilen (ntfy) og bytte til ChanServ for alt. Privat testversjon.
+        da: Alt i Guld, og ScoutLink er bygget ind i selve klienten - flag på beskeder der bryder reglerne, besked på mobilen (ntfy) og skift til ChanServ for alt. Privat testversion.
+        sv: Allt i Guld, och ScoutLink är inbyggt i själva klienten - flaggor på meddelanden som bryter mot reglerna, notiser i mobilen (ntfy) och byte till ChanServ för allt. Privat testversion.
+        en: Everything in Gold, with ScoutLink built into the client itself - flags on messages that break the rules, phone alerts (ntfy) and a switch to use ChanServ for everything. Private test version.
     gold:
       icon: "🥇"
       label: { "no": Gull, da: Guld, sv: Guld, en: Gold }
@@ -109,6 +117,24 @@ support:
         sv: Varna, kick, fel kanal, Starta ett samtal och ChanServ som korta kommandon. Ingen ban och inget autosvar, och du uppdaterar själv.
         en: Warn, kick, wrong channel, Start a chat and ChanServ as short commands. No ban and no auto reply, and you update it yourself.
   clients:
+    - name: Woggle
+      level: diamond
+      runs_on: Windows, Linux
+      image: docs/guide/images/12-woggle.png
+      note: { "no": Privat testversjon, da: Privat testversion, sv: Privat testversion, en: Private test version }
+      steps:
+        "no":
+          - "Installasjonsprogrammet kan også installere `Woggle`, en privat testversjon basert på Halloy. Den krever GitHub CLI (`gh`) med tilgang til det private arkivet. Uten tilgang får du beskjed om hvordan du ber om det. Programmet legges i `~/.local/bin/woggle`, det lages en menyoppføring, og samme server og kanaler settes opp i `~/.config/halloy/config.toml` med en `[scoutlink]`-seksjon for språket ditt. Finnes det ingen ferdig release, bygges den med `cargo` (installer Rust fra https://rustup.rs), og det kan ta en stund. På Windows laster installasjonsprogrammet bare ned den ferdige releasen (`woggle-windows-x86_64.zip`) til `%LOCALAPPDATA%\\Programs\\halloy-scoutlink`, legger til en snarvei i Start-menyen og bruker `%APPDATA%\\halloy\\config.toml`. Installer GitHub CLI fra https://cli.github.com og kjør `gh auth login` først."
+          - "Dette er en privat testversjon. Vil du prøve den, send R3d en melding på IRC (ScoutLink, nick `R3d`) eller Discord (`akai_shi.`)."
+        da:
+          - "Installationsprogrammet kan også installere `Woggle`, en privat testversion baseret på Halloy. Den kræver GitHub CLI (`gh`) med adgang til det private arkiv. Uden adgang får du besked om, hvordan du beder om det. Programmet lægges i `~/.local/bin/woggle`, der oprettes et menupunkt, og samme server og kanaler sættes op i `~/.config/halloy/config.toml` med en `[scoutlink]`-sektion til dit sprog. Findes der ingen færdig release, bygges den med `cargo` (installer Rust fra https://rustup.rs), og det kan tage et stykke tid. På Windows henter installationsprogrammet kun den færdige release (`woggle-windows-x86_64.zip`) til `%LOCALAPPDATA%\\Programs\\halloy-scoutlink`, opretter en genvej i Start-menuen og bruger `%APPDATA%\\halloy\\config.toml`. Installer GitHub CLI fra https://cli.github.com og kør `gh auth login` først."
+          - "Dette er en privat testversion. Vil du prøve den, så send R3d en besked på IRC (ScoutLink, nick `R3d`) eller Discord (`akai_shi.`)."
+        sv:
+          - "Installationsprogrammet kan också installera `Woggle`, en privat testversion baserad på Halloy. Den kräver GitHub CLI (`gh`) med åtkomst till det privata arkivet. Utan åtkomst får du ett meddelande om hur du ber om det. Programmet läggs i `~/.local/bin/woggle`, en menypost skapas, och samma server och kanaler ställs in i `~/.config/halloy/config.toml` med en `[scoutlink]`-sektion för ditt språk. Finns ingen färdig release byggs den med `cargo` (installera Rust från https://rustup.rs), och det kan ta en stund. På Windows hämtar installationsprogrammet bara den färdiga releasen (`woggle-windows-x86_64.zip`) till `%LOCALAPPDATA%\\Programs\\halloy-scoutlink`, lägger till en genväg i Startmenyn och använder `%APPDATA%\\halloy\\config.toml`. Installera GitHub CLI från https://cli.github.com och kör `gh auth login` först."
+          - "Det här är en privat testversion. Vill du prova den, skicka ett meddelande till R3d på IRC (ScoutLink, nick `R3d`) eller Discord (`akai_shi.`)."
+        en:
+          - "The installer can also install `Woggle`, a private test build based on Halloy. It needs the GitHub CLI (`gh`) with access to the private repository; without it you get a message on how to ask for access. The binary goes to `~/.local/bin/woggle`, a menu entry is added, and the same server and channels are set up in `~/.config/halloy/config.toml` with a `[scoutlink]` section for your language. If there is no ready-made release it is built with `cargo` (install Rust from https://rustup.rs), which can take a while. On Windows the installer only downloads the ready-made release (`woggle-windows-x86_64.zip`) to `%LOCALAPPDATA%\\Programs\\halloy-scoutlink`, adds a Start Menu shortcut, and uses `%APPDATA%\\halloy\\config.toml`; install GitHub CLI from https://cli.github.com and run `gh auth login` first."
+          - "This is a private test version. If you want to try it, send R3d a message on IRC (ScoutLink, nick `R3d`) or Discord (`akai_shi.`)."
     - name: mIRC
       level: gold
       runs_on: Windows
@@ -250,25 +276,21 @@ support:
           - "Vil du ha ScoutLink-fargene: legg [scoutlink-dark.toml]({base}/scoutlink-dark.toml) og [scoutlink-light.toml]({base}/scoutlink-light.toml) i `themes`, og skriv `theme = { light = \"scoutlink-light\", dark = \"scoutlink-dark\" }` øverst i `config.toml`."
           - "Bruk de korte kommandoene, for eksempel `/wcapsn Ola` eller `/kspame Ola`. Ban gjør du i mIRC, ZoiteChat/HexChat, WeeChat eller irssi."
           - "Installasjonsprogrammet legger også inn serveren `chat.scoutlink.net` (port 6697, TLS) med #scandinavia og #help, uten passord, og kan installere Halloy for deg hvis du ikke har det."
-          - "**Testversjon (Linux og Windows):** installasjonsprogrammet kan også installere `Woggle`, en privat testversjon basert på Halloy. Den krever GitHub CLI (`gh`) med tilgang til det private arkivet. Uten tilgang får du beskjed om hvordan du ber om det. Programmet legges i `~/.local/bin/woggle`, det lages en menyoppføring, og samme server og kanaler settes opp i `~/.config/halloy/config.toml` med en `[scoutlink]`-seksjon for språket ditt. Finnes det ingen ferdig release, bygges den med `cargo` (installer Rust fra https://rustup.rs), og det kan ta en stund. På Windows laster installasjonsprogrammet bare ned den ferdige releasen (`woggle-windows-x86_64.zip`) til `%LOCALAPPDATA%\\Programs\\halloy-scoutlink`, legger til en snarvei i Start-menyen og bruker `%APPDATA%\\halloy\\config.toml`. Installer GitHub CLI fra https://cli.github.com og kjør `gh auth login` først."
         da:
           - "Kør installationsprogrammet, eller indsæt indholdet af [scoutlink-halloy.toml]({base}/scoutlink-halloy.toml) i Halloys `config.toml`."
           - "Vil du have ScoutLink-farverne: læg [scoutlink-dark.toml]({base}/scoutlink-dark.toml) og [scoutlink-light.toml]({base}/scoutlink-light.toml) i `themes`, og skriv `theme = { light = \"scoutlink-light\", dark = \"scoutlink-dark\" }` øverst i `config.toml`."
           - "Brug de korte kommandoer, for eksempel `/wcapsd Ola` eller `/kspame Ola`. Ban laver du i mIRC, ZoiteChat/HexChat, WeeChat eller irssi."
           - "Installationsprogrammet tilføjer også serveren `chat.scoutlink.net` (port 6697, TLS) med #scandinavia og #help, uden adgangskode, og kan installere Halloy for dig, hvis du ikke har det."
-          - "**Testversion (Linux og Windows):** installationsprogrammet kan også installere `Woggle`, en privat testversion baseret på Halloy. Den kræver GitHub CLI (`gh`) med adgang til det private arkiv. Uden adgang får du besked om, hvordan du beder om det. Programmet lægges i `~/.local/bin/woggle`, der oprettes et menupunkt, og samme server og kanaler sættes op i `~/.config/halloy/config.toml` med en `[scoutlink]`-sektion til dit sprog. Findes der ingen færdig release, bygges den med `cargo` (installer Rust fra https://rustup.rs), og det kan tage et stykke tid. På Windows henter installationsprogrammet kun den færdige release (`woggle-windows-x86_64.zip`) til `%LOCALAPPDATA%\\Programs\\halloy-scoutlink`, opretter en genvej i Start-menuen og bruger `%APPDATA%\\halloy\\config.toml`. Installer GitHub CLI fra https://cli.github.com og kør `gh auth login` først."
         sv:
           - "Kör installationsprogrammet, eller klistra in innehållet i [scoutlink-halloy.toml]({base}/scoutlink-halloy.toml) i Halloys `config.toml`."
           - "Vill du ha ScoutLink-färgerna: lägg [scoutlink-dark.toml]({base}/scoutlink-dark.toml) och [scoutlink-light.toml]({base}/scoutlink-light.toml) i `themes`, och skriv `theme = { light = \"scoutlink-light\", dark = \"scoutlink-dark\" }` överst i `config.toml`."
           - "Använd de korta kommandona, till exempel `/wcapss Ola` eller `/kspame Ola`. Ban gör du i mIRC, ZoiteChat/HexChat, WeeChat eller irssi."
           - "Installationsprogrammet lägger också till servern `chat.scoutlink.net` (port 6697, TLS) med #scandinavia och #help, utan lösenord, och kan installera Halloy åt dig om du inte har det."
-          - "**Testversion (Linux och Windows):** installationsprogrammet kan också installera `Woggle`, en privat testversion baserad på Halloy. Den kräver GitHub CLI (`gh`) med åtkomst till det privata arkivet. Utan åtkomst får du ett meddelande om hur du ber om det. Programmet läggs i `~/.local/bin/woggle`, en menypost skapas, och samma server och kanaler ställs in i `~/.config/halloy/config.toml` med en `[scoutlink]`-sektion för ditt språk. Finns ingen färdig release byggs den med `cargo` (installera Rust från https://rustup.rs), och det kan ta en stund. På Windows hämtar installationsprogrammet bara den färdiga releasen (`woggle-windows-x86_64.zip`) till `%LOCALAPPDATA%\\Programs\\halloy-scoutlink`, lägger till en genväg i Startmenyn och använder `%APPDATA%\\halloy\\config.toml`. Installera GitHub CLI från https://cli.github.com och kör `gh auth login` först."
         en:
           - "Run the installer, or paste the contents of [scoutlink-halloy.toml]({base}/scoutlink-halloy.toml) into Halloy's `config.toml`."
           - "For the ScoutLink colours: put [scoutlink-dark.toml]({base}/scoutlink-dark.toml) and [scoutlink-light.toml]({base}/scoutlink-light.toml) in `themes`, and add `theme = { light = \"scoutlink-light\", dark = \"scoutlink-dark\" }` at the top of `config.toml`."
           - "Use the short commands, for example `/wcapse Ola` or `/kspame Ola`. Bans are done in mIRC, ZoiteChat/HexChat, WeeChat or irssi."
           - "The installer also adds the server `chat.scoutlink.net` (port 6697, TLS) with #english and #help, no password, and can install Halloy for you if you do not have it."
-          - "**Test version (Linux and Windows):** the installer can also install `Woggle`, a private test build based on Halloy. It needs the GitHub CLI (`gh`) with access to the private repository; without it you get a message on how to ask for access. The binary goes to `~/.local/bin/woggle`, a menu entry is added, and the same server and channels are set up in `~/.config/halloy/config.toml` with a `[scoutlink]` section for your language. If there is no ready-made release it is built with `cargo` (install Rust from https://rustup.rs), which can take a while. On Windows the installer only downloads the ready-made release (`woggle-windows-x86_64.zip`) to `%LOCALAPPDATA%\\Programs\\halloy-scoutlink`, adds a Start Menu shortcut, and uses `%APPDATA%\\halloy\\config.toml`; install GitHub CLI from https://cli.github.com and run `gh auth login` first."
 
 
 # NO: Funksjonslisten øverst i guiden på hvert språk
