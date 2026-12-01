@@ -18,7 +18,7 @@ Find your client, follow the steps, and right-click a nick (or type /sl) once yo
 | [irssi](#irssi) | 🥈 Silver | Linux, macOS |
 | [Halloy](#halloy) | 🥉 Bronze | Windows, Linux, macOS |
 
-- 💎 **Diamond**: Everything in Gold, with ScoutLink built into the client itself - flags on messages that break the rules, phone alerts (ntfy) and a switch to use ChanServ for everything. Private test version.
+- 💎 **Diamond**: Everything in Gold, with ScoutLink built into the client itself - flags on messages that break the rules, phone alerts (ntfy) and a switch to use ChanServ for everything. Private version.
 - 🥇 **Gold**: Right-click menu, every command, ban before kick, auto reply, and the script updates itself.
 - 🥈 **Silver**: Every command, ban before kick, auto reply and updates, but no right-click menu.
 - 🥉 **Bronze**: Warn, kick, wrong channel, Start a chat and ChanServ as short commands. No ban and no auto reply, and you update it yourself.
@@ -27,10 +27,10 @@ Find your client, follow the steps, and right-click a nick (or type /sl) once yo
 
 ## Woggle
 
-💎 Diamond · Windows, Linux · Private test version
+💎 Diamond · Windows, Linux · Private version
 
-1. The installer can also install `Woggle`, a private test build based on Halloy. It needs the GitHub CLI (`gh`) with access to the private repository; without it you get a message on how to ask for access. The binary goes to `~/.local/bin/woggle`, a menu entry is added, and the same server and channels are set up in `~/.config/halloy/config.toml` with a `[scoutlink]` section for your language. If there is no ready-made release it is built with `cargo` (install Rust from https://rustup.rs), which can take a while. On Windows the installer only downloads the ready-made release (`woggle-windows-x86_64.zip`) to `%LOCALAPPDATA%\Programs\halloy-scoutlink`, adds a Start Menu shortcut, and uses `%APPDATA%\halloy\config.toml`; install GitHub CLI from https://cli.github.com and run `gh auth login` first.
-2. This is a private test version. If you want to try it, send R3d a message on IRC (ScoutLink, nick `R3d`) or Discord (`akai_shi.`).
+1. The installer can also install `Woggle`, a private build based on Halloy. It needs the GitHub CLI (`gh`) with access to the private repository; without it you get a message on how to ask for access. The binary goes to `~/.local/bin/woggle`, a menu entry is added, and the same server and channels are set up in `~/.config/halloy/config.toml` with a `[scoutlink]` section for your language. If there is no ready-made release it is built with `cargo` (install Rust from https://rustup.rs), which can take a while. On Windows the installer only downloads the ready-made release (`woggle-windows-x86_64.zip`) to `%LOCALAPPDATA%\Programs\halloy-scoutlink`, adds a Start Menu shortcut, and uses `%APPDATA%\halloy\config.toml`; install GitHub CLI from https://cli.github.com and run `gh auth login` first.
+2. This is a private version. If you want to try it, send R3d a message on IRC (ScoutLink, nick `R3d`) or Discord (`akai_shi.`).
 
 ![Woggle](../guide/images/12-woggle.png)
 

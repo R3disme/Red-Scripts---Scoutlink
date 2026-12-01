@@ -18,7 +18,7 @@ Find din klient, følg trinnene, og højreklik på et nick (eller skriv /sl), n�
 | [irssi](#irssi) | 🥈 Sølv | Linux, macOS |
 | [Halloy](#halloy) | 🥉 Bronze | Windows, Linux, macOS |
 
-- 💎 **Diamant**: Alt i Guld, og ScoutLink er bygget ind i selve klienten - flag på beskeder der bryder reglerne, besked på mobilen (ntfy) og skift til ChanServ for alt. Privat testversion.
+- 💎 **Diamant**: Alt i Guld, og ScoutLink er bygget ind i selve klienten - flag på beskeder der bryder reglerne, besked på mobilen (ntfy) og skift til ChanServ for alt. Privat version.
 - 🥇 **Guld**: Højreklikmenu, alle kommandoer, ban før kick, autosvar, og scriptet opdaterer sig selv.
 - 🥈 **Sølv**: Alle kommandoer, ban før kick, autosvar og opdateringer, men ingen højreklikmenu.
 - 🥉 **Bronze**: Advar, kick, forkert kanal, Start en snak og ChanServ som korte kommandoer. Ingen ban og intet autosvar, og du opdaterer selv.
@@ -27,10 +27,10 @@ Find din klient, følg trinnene, og højreklik på et nick (eller skriv /sl), n�
 
 ## Woggle
 
-💎 Diamant · Windows, Linux · Privat testversion
+💎 Diamant · Windows, Linux · Privat version
 
-1. Installationsprogrammet kan også installere `Woggle`, en privat testversion baseret på Halloy. Den kræver GitHub CLI (`gh`) med adgang til det private arkiv. Uden adgang får du besked om, hvordan du beder om det. Programmet lægges i `~/.local/bin/woggle`, der oprettes et menupunkt, og samme server og kanaler sættes op i `~/.config/halloy/config.toml` med en `[scoutlink]`-sektion til dit sprog. Findes der ingen færdig release, bygges den med `cargo` (installer Rust fra https://rustup.rs), og det kan tage et stykke tid. På Windows henter installationsprogrammet kun den færdige release (`woggle-windows-x86_64.zip`) til `%LOCALAPPDATA%\Programs\halloy-scoutlink`, opretter en genvej i Start-menuen og bruger `%APPDATA%\halloy\config.toml`. Installer GitHub CLI fra https://cli.github.com og kør `gh auth login` først.
-2. Dette er en privat testversion. Vil du prøve den, så send R3d en besked på IRC (ScoutLink, nick `R3d`) eller Discord (`akai_shi.`).
+1. Installationsprogrammet kan også installere `Woggle`, en privat version baseret på Halloy. Den kræver GitHub CLI (`gh`) med adgang til det private arkiv. Uden adgang får du besked om, hvordan du beder om det. Programmet lægges i `~/.local/bin/woggle`, der oprettes et menupunkt, og samme server og kanaler sættes op i `~/.config/halloy/config.toml` med en `[scoutlink]`-sektion til dit sprog. Findes der ingen færdig release, bygges den med `cargo` (installer Rust fra https://rustup.rs), og det kan tage et stykke tid. På Windows henter installationsprogrammet kun den færdige release (`woggle-windows-x86_64.zip`) til `%LOCALAPPDATA%\Programs\halloy-scoutlink`, opretter en genvej i Start-menuen og bruger `%APPDATA%\halloy\config.toml`. Installer GitHub CLI fra https://cli.github.com og kør `gh auth login` først.
+2. Dette er en privat version. Vil du prøve den, så send R3d en besked på IRC (ScoutLink, nick `R3d`) eller Discord (`akai_shi.`).
 
 ![Woggle](../guide/images/12-woggle.png)
 

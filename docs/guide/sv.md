@@ -36,7 +36,7 @@ Den här installationen är version 0.0.9 · [Öppna nedladdningssidan](https://
 | [irssi](../install/sv.md#irssi) | 🥈 Silver | Linux, macOS |
 | [Halloy](../install/sv.md#halloy) | 🥉 Brons | Windows, Linux, macOS |
 
-- 💎 **Diamant**: Allt i Guld, och ScoutLink är inbyggt i själva klienten - flaggor på meddelanden som bryter mot reglerna, notiser i mobilen (ntfy) och byte till ChanServ för allt. Privat testversion.
+- 💎 **Diamant**: Allt i Guld, och ScoutLink är inbyggt i själva klienten - flaggor på meddelanden som bryter mot reglerna, notiser i mobilen (ntfy) och byte till ChanServ för allt. Privat version.
 - 🥇 **Guld**: Högerklicksmeny, alla kommandon, ban före kick, autosvar, och skriptet uppdaterar sig självt.
 - 🥈 **Silver**: Alla kommandon, ban före kick, autosvar och uppdateringar, men ingen högerklicksmeny.
 - 🥉 **Brons**: Varna, kick, fel kanal, Starta ett samtal och ChanServ som korta kommandon. Ingen ban och inget autosvar, och du uppdaterar själv.
