@@ -3,7 +3,7 @@
 # DA: ScoutLink til Halloy. Indsæt i config.toml. Har du allerede [buffer.commands.aliases], så kopier kun linjerne mellem >>> og <<<.
 # EN: ScoutLink for Halloy. Paste into config.toml. If you already have [buffer.commands.aliases], copy only the lines between >>> and <<<.
 [buffer.commands.aliases]
-# >>> ScoutLink 0.0.9
+# >>> ScoutLink 0.0.10
 wsweard = "/msg $channel $1 - Vær venlig at lade være med at bande. ( Læs vores regler på www.scoutlink.net/rules )"
 ksweard = "/raw PRIVMSG ChanServ :KICK $channel $1 Det er ikke tilladt at bande på ScoutLink! ( Læs vores regler på www.scoutlink.net/rules )"
 wspamd = "/msg $channel $1 - Vær venlig ikke at floode. ( Læs vores regler på www.scoutlink.net/rules )"
