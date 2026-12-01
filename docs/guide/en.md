@@ -36,7 +36,7 @@ This installer is version 0.0.9 · [Open the download page](https://github.com/R
 | [irssi](../install/en.md#irssi) | 🥈 Silver | Linux, macOS |
 | [Halloy](../install/en.md#halloy) | 🥉 Bronze | Windows, Linux, macOS |
 
-- 💎 **Diamond**: Everything in Gold, with ScoutLink built into the client itself - flags on messages that break the rules, phone alerts (ntfy) and a switch to use ChanServ for everything. Private test version.
+- 💎 **Diamond**: Everything in Gold, with ScoutLink built into the client itself - flags on messages that break the rules, phone alerts (ntfy) and a switch to use ChanServ for everything. Private version.
 - 🥇 **Gold**: Right-click menu, every command, ban before kick, auto reply, and the script updates itself.
 - 🥈 **Silver**: Every command, ban before kick, auto reply and updates, but no right-click menu.
 - 🥉 **Bronze**: Warn, kick, wrong channel, Start a chat and ChanServ as short commands. No ban and no auto reply, and you update it yourself.

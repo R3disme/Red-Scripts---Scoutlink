@@ -36,7 +36,7 @@ Denne installasjonen er versjon 0.0.9 · [Åpne nedlastingssiden](https://github
 | [irssi](../install/no.md#irssi) | 🥈 Sølv | Linux, macOS |
 | [Halloy](../install/no.md#halloy) | 🥉 Bronse | Windows, Linux, macOS |
 
-- 💎 **Diamant**: Alt i Gull, og ScoutLink er bygget inn i selve klienten - flagg på meldinger som bryter reglene, varsel på mobilen (ntfy) og bytte til ChanServ for alt. Privat testversjon.
+- 💎 **Diamant**: Alt i Gull, og ScoutLink er bygget inn i selve klienten - flagg på meldinger som bryter reglene, varsel på mobilen (ntfy) og bytte til ChanServ for alt. Privat versjon.
 - 🥇 **Gull**: Høyreklikkmeny, alle kommandoer, ban før kick, autosvar, og scriptet oppdaterer seg selv.
 - 🥈 **Sølv**: Alle kommandoer, ban før kick, autosvar og oppdateringer, men ingen høyreklikkmeny.
 - 🥉 **Bronse**: Advar, kick, feil kanal, Start en prat og ChanServ som korte kommandoer. Ingen ban og ingen autosvar, og du oppdaterer selv.

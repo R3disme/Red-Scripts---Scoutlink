@@ -1,7 +1,7 @@
 # Red scripts - ScoutLink
 
 ChanOp- og IRCop-script for ScoutLink Scandinavia, på dansk, norsk, svensk og engelsk.<br>
-mIRC · ZoiteChat/HexChat · HexDroid · WeeChat · irssi · Halloy · [Woggle (test)](docs/install/no.md#woggle)
+mIRC · ZoiteChat/HexChat · HexDroid · WeeChat · irssi · Halloy · [Woggle](docs/install/no.md#woggle)
 
 **[Last ned](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest)** · [Bidra](docs/CONTRIBUTING.md) · [Plan](docs/PLAN.md)
 
