@@ -2,7 +2,7 @@
 # SV: repository avgör varifrån installationen och skripten hämtar uppdateringar
 # DA: repository afgør hvor installationen og scripts henter opdateringer fra
 # EN: repository decides where installers and scripts download updates from
-repository: R3disme/Red-Scripts---Scoutlink
+repository: WoggleSL/woggle-scripts
 version: 0.0.10
 
 release:

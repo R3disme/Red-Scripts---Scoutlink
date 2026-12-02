@@ -356,7 +356,7 @@ class Server:
         self.numeric(user, "005", "NETWORK={} PREFIX=(ov)@+ CHANTYPES=# CHANMODES=b,k,fl,imnpst NICKLEN=30 "
                      ":are supported by this server".format(NETWORK))
         self.numeric(user, "375", ":- {} Message of the Day -".format(SERVER))
-        self.numeric(user, "372", ":- Testserver for Red scripts - ScoutLink. Ingenting her er ekte.")
+        self.numeric(user, "372", ":- Testserver for Woggle Scripts - ScoutLink. Ingenting her er ekte.")
         self.numeric(user, "376", ":End of /MOTD command.")
         self.log("server", "{} connected".format(user.mask))
 

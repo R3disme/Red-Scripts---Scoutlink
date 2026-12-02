@@ -3,7 +3,7 @@
 ; DA: Lavet ud fra scripts.yaml af tools/build.py. Ret YAML-filen, ikke denne fil.
 ; EN: Generated from scripts.yaml by tools/build.py. Edit the YAML, not this file.
 alias -l sl.ver return 0.0.10
-alias -l sl.base return https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download
+alias -l sl.base return https://github.com/WoggleSL/woggle-scripts/releases/latest/download
 alias -l sl.ini return $scriptdir $+ scoutlink.ini
 alias -l sl.ircop return $iif($readini($sl.ini,n,settings,ircop) == 1,$true,$false)
 alias -l sl.autoreply return $iif($readini($sl.ini,n,settings,autoreply) == 0,$false,$true)
