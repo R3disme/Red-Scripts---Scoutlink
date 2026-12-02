@@ -1,6 +1,6 @@
 {
  "repository": "WoggleSL/woggle-scripts",
- "version": "0.0.13",
+ "version": "0.0.14",
  "base_url": "https://github.com/WoggleSL/woggle-scripts/releases/latest/download",
  "release_url": "https://github.com/WoggleSL/woggle-scripts/releases/latest",
  "api_latest": "https://api.github.com/repos/WoggleSL/woggle-scripts/releases/latest",
