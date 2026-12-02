@@ -52,9 +52,9 @@ Finn klienten din, følg stegene, og høyreklikk på et nick (eller skriv /sl) n
 
 🥇 Gull · Windows, Linux
 
-1. Last ned [ScoutLink-Setup-Windows.exe](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/ScoutLink-Setup-Windows.exe) eller [ScoutLink-Setup-Linux](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/ScoutLink-Setup-Linux) og kjør det.
+1. Last ned [ScoutLink-Setup-Windows.exe](https://github.com/WoggleSL/woggle-scripts/releases/latest/download/ScoutLink-Setup-Windows.exe) eller [ScoutLink-Setup-Linux](https://github.com/WoggleSL/woggle-scripts/releases/latest/download/ScoutLink-Setup-Linux) og kjør det.
 2. Kryss av for klienten din og trykk Installer. Programmet sjekker at Python-tillegget er på plass.
-3. Uten programmet: legg [scoutlink.py](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/scoutlink.py) i `addons`-mappen og start klienten på nytt.
+3. Uten programmet: legg [scoutlink.py](https://github.com/WoggleSL/woggle-scripts/releases/latest/download/scoutlink.py) i `addons`-mappen og start klienten på nytt.
 
 > 📷 *Skjermbilde fra ZoiteChat kommer.*
 
@@ -64,7 +64,7 @@ Finn klienten din, følg stegene, og høyreklikk på et nick (eller skriv /sl) n
 
 🥈 Sølv · Android · Knappepanel i stedet for høyreklikk. Gir beskjed når en ny versjon er ute.
 
-1. Last ned [scoutlink.hex](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/scoutlink.hex) på telefonen.
+1. Last ned [scoutlink.hex](https://github.com/WoggleSL/woggle-scripts/releases/latest/download/scoutlink.hex) på telefonen.
 2. I HexDroid: menyen, **Scripts**, **Import file**, og velg scoutlink.hex.
 3. Skriv `/sl nick` i en kanal for å åpne panelet med knapper.
 
@@ -76,7 +76,7 @@ Finn klienten din, følg stegene, og høyreklikk på et nick (eller skriv /sl) n
 
 🥈 Sølv · Linux, macOS
 
-1. Kjør ScoutLink-Setup-Linux, eller last ned [scoutlink-weechat.py](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/scoutlink-weechat.py) og lagre den som `~/.local/share/weechat/python/scoutlink.py`.
+1. Kjør ScoutLink-Setup-Linux, eller last ned [scoutlink-weechat.py](https://github.com/WoggleSL/woggle-scripts/releases/latest/download/scoutlink-weechat.py) og lagre den som `~/.local/share/weechat/python/scoutlink.py`.
 2. Lag en lenke i `python/autoload`, så starter den av seg selv: `ln -s ../scoutlink.py ~/.local/share/weechat/python/autoload/`
 3. Skriv `/python load scoutlink.py`, og så `/sl lang no`.
 
@@ -88,7 +88,7 @@ Finn klienten din, følg stegene, og høyreklikk på et nick (eller skriv /sl) n
 
 🥈 Sølv · Linux, macOS
 
-1. Kjør ScoutLink-Setup-Linux, eller last ned [scoutlink.pl](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/scoutlink.pl) til `~/.irssi/scripts/`.
+1. Kjør ScoutLink-Setup-Linux, eller last ned [scoutlink.pl](https://github.com/WoggleSL/woggle-scripts/releases/latest/download/scoutlink.pl) til `~/.irssi/scripts/`.
 2. Lag en lenke i `autorun`, så starter den av seg selv: `ln -s ../scoutlink.pl ~/.irssi/scripts/autorun/`
 3. Skriv `/script load scoutlink`, og så `/sl lang no`.
 
@@ -100,8 +100,8 @@ Finn klienten din, følg stegene, og høyreklikk på et nick (eller skriv /sl) n
 
 🥉 Bronse · Windows, Linux, macOS · Kommer med ScoutLink-temaet (lyst og mørkt).
 
-1. Kjør installasjonsprogrammet, eller lim innholdet i [scoutlink-halloy.toml](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/scoutlink-halloy.toml) inn i Halloys `config.toml`.
-2. Vil du ha ScoutLink-fargene: legg [scoutlink-dark.toml](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/scoutlink-dark.toml) og [scoutlink-light.toml](https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/scoutlink-light.toml) i `themes`, og skriv `theme = { light = "scoutlink-light", dark = "scoutlink-dark" }` øverst i `config.toml`.
+1. Kjør installasjonsprogrammet, eller lim innholdet i [scoutlink-halloy.toml](https://github.com/WoggleSL/woggle-scripts/releases/latest/download/scoutlink-halloy.toml) inn i Halloys `config.toml`.
+2. Vil du ha ScoutLink-fargene: legg [scoutlink-dark.toml](https://github.com/WoggleSL/woggle-scripts/releases/latest/download/scoutlink-dark.toml) og [scoutlink-light.toml](https://github.com/WoggleSL/woggle-scripts/releases/latest/download/scoutlink-light.toml) i `themes`, og skriv `theme = { light = "scoutlink-light", dark = "scoutlink-dark" }` øverst i `config.toml`.
 3. Bruk de korte kommandoene, for eksempel `/wcapsn Ola` eller `/kspame Ola`. Ban gjør du i mIRC, ZoiteChat/HexChat, WeeChat eller irssi.
 4. Installasjonsprogrammet legger også inn serveren `chat.scoutlink.net` (port 6697, TLS) med #scandinavia og #help, uten passord, og kan installere Halloy for deg hvis du ikke har det.
 

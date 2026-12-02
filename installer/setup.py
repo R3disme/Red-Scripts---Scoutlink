@@ -779,7 +779,7 @@ def halloy_client_after_install(offer):
 # EN: Private test build of Halloy (Linux and Windows). First the latest release via gh. Linux builds from source
 #     when there is no release; Windows has no source build.
 #     The configuration is written by the regular Halloy code above, plus a [scoutlink] section.
-HAL_TEST_REPO = "R3disme/woggle"
+HAL_TEST_REPO = "WoggleSL/woggle"
 # NO: Woggle het tidligere halloy-scoutlink; eldre utgivelser bruker de gamle navnene.
 # EN: Woggle used to be called halloy-scoutlink; older releases use the old names.
 HAL_TEST_ASSET_LINUX = ("woggle-linux-x86_64*", "halloy-scoutlink-linux-x86_64*")
@@ -793,12 +793,16 @@ HAL_SHORTCUT_PS = (
     "$s.Save()\n")
 HAL_TEST_MEMBERS = {"linux": (("woggle", "halloy-scoutlink"), ("woggle.png", "halloy-scoutlink.png")),
                     "windows": (("woggle.exe", "halloy-scoutlink.exe"), ("woggle.ico", "halloy-scoutlink.ico"))}
-HAL_TEST_SOURCE_ICON = "assets/linux/icons/hicolor/256x256/apps/org.squidowl.halloy.png"
+# NO: Nyere kildekode bruker Woggles egen app-id; eldre bruker Halloys.
+# EN: Newer source uses Woggle's own app id; older source uses Halloy's.
+HAL_TEST_SOURCE_ICONS = ("assets/linux/icons/hicolor/256x256/apps/io.github.WoggleSL.Woggle.png",
+                         "assets/linux/icons/hicolor/256x256/apps/org.squidowl.halloy.png")
 HAL_TEST_DESKTOP = """[Desktop Entry]
 Type=Application
 Name=Woggle
 Exec={exe} %u
 Icon=woggle
+StartupWMClass=io.github.WoggleSL.Woggle
 Terminal=false
 Categories=Network;Chat;IRCClient;
 MimeType=x-scheme-handler/irc;x-scheme-handler/ircs;
@@ -927,8 +931,8 @@ def halloy_test_from_source(log):
     r = halloy_test_run(["nice", "-n", "15", "cargo", "build", "--release", "-j", "2"], 4 * 3600, cwd=str(src))
     if r.returncode:
         raise HalloyTestError("halloy_test_failed", e=(r.stderr or r.stdout or "cargo failed").strip().splitlines()[-1])
-    icon = src / HAL_TEST_SOURCE_ICON
-    return src / "target" / "release" / "halloy", icon if icon.is_file() else None
+    icon = next((src / p for p in HAL_TEST_SOURCE_ICONS if (src / p).is_file()), None)
+    return src / "target" / "release" / "halloy", icon
 
 
 def halloy_test_write_launcher_windows(binary, icon=None, local=None, appdata=None):

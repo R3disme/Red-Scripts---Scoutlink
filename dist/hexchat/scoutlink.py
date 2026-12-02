@@ -915,7 +915,7 @@ DATA = {'default_language': 'no',
                           'mask': None,
                           'index': 48},
                          {'label': 'Liste', 'raw': 'STATS G', 'ask': None, 'mask': None, 'index': 49}]}],
- 'base_url': 'https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download',
+ 'base_url': 'https://github.com/WoggleSL/woggle-scripts/releases/latest/download',
  'update_mode': 'ask',
  'update_hours': 24}
 

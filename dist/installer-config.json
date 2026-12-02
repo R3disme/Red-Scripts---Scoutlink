@@ -1,10 +1,10 @@
 {
- "repository": "R3disme/Red-Scripts---Scoutlink",
+ "repository": "WoggleSL/woggle-scripts",
  "version": "0.0.10",
- "base_url": "https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download",
- "release_url": "https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest",
- "api_latest": "https://api.github.com/repos/R3disme/Red-Scripts---Scoutlink/releases/latest",
- "guide_url": "https://github.com/R3disme/Red-Scripts---Scoutlink/blob/main/docs/guide/{lang}.md",
+ "base_url": "https://github.com/WoggleSL/woggle-scripts/releases/latest/download",
+ "release_url": "https://github.com/WoggleSL/woggle-scripts/releases/latest",
+ "api_latest": "https://api.github.com/repos/WoggleSL/woggle-scripts/releases/latest",
+ "guide_url": "https://github.com/WoggleSL/woggle-scripts/blob/main/docs/guide/{lang}.md",
  "title": "ScoutLink Scripts",
  "publisher": "ScoutLink Scandinavia",
  "texts": {

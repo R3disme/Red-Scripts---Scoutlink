@@ -422,7 +422,7 @@ on NUMERIC {
 on SIGNAL:sl_unban { raw MODE $1 -b $2 }
 
 on SIGNAL:sl_updcheck {
-  http.get https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/version.txt sl_updgot
+  http.get https://github.com/WoggleSL/woggle-scripts/releases/latest/download/version.txt sl_updgot
   timer 86400000 sl_updcheck
 }
 
@@ -434,7 +434,7 @@ on SIGNAL:sl_updgot {
   while (%i < 3) {
     if ($get(%new, %i) > $get(%old, %i)) {
       toast ScoutLink: ny versjon er klar
-      echo -s ScoutLink $trim($httpbody) er klar. Last ned https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download/scoutlink.hex og importer den i Scripts.
+      echo -s ScoutLink $trim($httpbody) er klar. Last ned https://github.com/WoggleSL/woggle-scripts/releases/latest/download/scoutlink.hex og importer den i Scripts.
       return
     }
     if ($get(%new, %i) < $get(%old, %i)) { return }

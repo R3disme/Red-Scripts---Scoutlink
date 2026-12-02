@@ -657,7 +657,7 @@ DATA = {'default_language': 'no',
                          '#help) or tell me what you need help with.',
                          'If you just want to chat, please use the channels instead of private messages (see '
                          'https://www.scoutlink.net/rules/)']},
- 'base_url': 'https://github.com/R3disme/Red-Scripts---Scoutlink/releases/latest/download',
+ 'base_url': 'https://github.com/WoggleSL/woggle-scripts/releases/latest/download',
  'update_mode': 'ask',
  'update_hours': 24}
 
