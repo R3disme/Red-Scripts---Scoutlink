@@ -24,6 +24,9 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          # Pushes the release commit with the deploy key, which the main ruleset
+          # lets through. Without the secret this falls back to the workflow token.
+          ssh-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
 
       - uses: actions/setup-python@v6
         with:
