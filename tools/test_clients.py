@@ -358,6 +358,8 @@ def test_installer():
             setup.halloy_test_write_config(files, {"ircop": False, "lang": "no", "autoreply": True})
             check("woggle config goes to woggle folder", (wdir / "config.toml").exists(), True)
             check("woggle install leaves halloy folder alone", (cfg_home / "halloy").exists(), False)
+            for tag, want in (("v1.1.0", True), ("v1.0.0", True), ("v1.2.0", False), ("v1.10.0", False), ("", False), ("nightly", False)):
+                check("woggle " + (tag or "no tag") + " reads halloy folder", setup.woggle_reads_halloy_folder(tag), want)
             check("woggle config keeps existing settings",
                   tomllib.loads((wdir / "config.toml").read_text(encoding="utf-8")).get("servers", {}).get("scoutlink") is not None, True)
         finally:
