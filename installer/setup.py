@@ -1,8 +1,10 @@
-# NO: ScoutLink-installasjon: en tkinter-veiviser som tools/build_installer.py pakker til ett program.
-# SV: ScoutLink-installation: en tkinter-guide som tools/build_installer.py paketerar till ett program.
-# DA: ScoutLink-installation: en tkinter-guide som tools/build_installer.py pakker til ét program.
-# EN: ScoutLink installer: a tkinter wizard bundled into one executable by tools/build_installer.py.
+# NO: Woggle Scripts-installasjon: en tkinter-veiviser som tools/build_installer.py pakker til ett program.
+# SV: Woggle Scripts-installation: en tkinter-guide som tools/build_installer.py paketerar till ett program.
+# DA: Woggle Scripts-installation: en tkinter-guide som tools/build_installer.py pakker til ét program.
+# EN: Woggle Scripts installer: a tkinter wizard bundled into one executable by tools/build_installer.py.
+import argparse
 import codecs
+import datetime
 import getpass
 import json
 import locale
@@ -16,7 +18,7 @@ import tkinter as tk
 import urllib.request
 import webbrowser
 from pathlib import Path
-from tkinter import filedialog, messagebox
+from tkinter import filedialog, messagebox, simpledialog
 
 MRC = "scoutlink.mrc"
 PY = "scoutlink.py"
@@ -52,23 +54,34 @@ def resource(name):
 CONFIG = json.loads(resource("installer-config.json").read_text(encoding="utf-8"))
 SCRIPTS = CONFIG["scripts"]
 
-# NO: Fargene er hentet fra scoutlink.net (logo, toppfelt og meny).
-# EN: Colours are taken from scoutlink.net (logo, header and menu bar).
-BRAND = {"navy": "#1d1756", "yellow": "#ecac00", "lime": "#bed600", "magenta": "#e2007a"}
+# NO: Fargene følger ScoutLinks merkevareveileder: lilla, gull, rosa og grønn.
+# EN: Colours follow the ScoutLink brand guidelines: purple, gold, pink and green.
+APP_NAME = "Woggle Scripts"
+BRAND = {"navy": "#1d1756", "yellow": "#ecac00", "lime": "#bed600", "magenta": "#de1c85"}
 PALETTES = {
-    "light": {"bg": "#f0f0f0", "surface": "#ffffff", "text": "#222222", "muted": "#575760", "border": "#d4d4dc",
+    "light": {"bg": "#f6f5fa", "surface": "#ffffff", "text": "#1f1d2e", "muted": "#5a5870", "border": "#dcdae8",
               "accent": "#1d1756", "accent_hover": "#2b2478", "accent_soft": "#fdf1cf", "accent_text": "#ffffff",
-              "button": "#bed600", "button_hover": "#cde33a", "button_text": "#1d1756", "link": "#1e73be",
-              "badge": "#ecac00", "badge_text": "#1d1756", "rule": "#ecac00",
-              "side": "#1d1756", "side_text": "#ffffff", "side_muted": "#a7a3d9", "side_now": "#ecac00",
-              "ok": "#5f7000", "warn": "#a86400", "err": "#c62828", "chat": "#f7f7f9"},
+              "button": "#bed600", "button_hover": "#cde33a", "button_text": "#1d1756", "link": "#1a5fa8",
+              "badge": "#ecac00", "badge_text": "#1d1756", "rule": "#ecac00", "pink": "#de1c85", "pink_text": "#ffffff",
+              "side": "#1d1756", "side_text": "#ffffff", "side_muted": "#b4b0e2", "side_now": "#ecac00",
+              "ok": "#5f7000", "warn": "#8f5400", "err": "#c62828", "chat": "#f7f7f9"},
     "dark": {"bg": "#12102e", "surface": "#1c1946", "text": "#f1f1f6", "muted": "#a9a7c8", "border": "#34306a",
              "accent": "#ecac00", "accent_hover": "#f5c040", "accent_soft": "#2c2754", "accent_text": "#1d1756",
              "button": "#bed600", "button_hover": "#cde33a", "button_text": "#1d1756", "link": "#6fb1f0",
-             "badge": "#ecac00", "badge_text": "#1d1756", "rule": "#ecac00",
-             "side": "#0c0a24", "side_text": "#ffffff", "side_muted": "#8f8bc4", "side_now": "#ecac00",
+             "badge": "#ecac00", "badge_text": "#1d1756", "rule": "#ecac00", "pink": "#de1c85", "pink_text": "#ffffff",
+             "side": "#0c0a24", "side_text": "#ffffff", "side_muted": "#9a96cc", "side_now": "#ecac00",
              "ok": "#bed600", "warn": "#ecac00", "err": "#ff6b7a", "chat": "#17143a"},
 }
+
+
+# NO: mIRC 7 sine standardfarger og det grå Windows-utseendet.
+# EN: mIRC 7's default colours and the classic grey Windows look.
+MIRC = {"face": "#d4d0c8", "title1": "#0a246a", "title2": "#a6caf0", "join": "#009300", "kick": "#7f0000",
+        "action": "#9c009c", "info": "#00007f"}
+PRACTICE_ME = "Ranger"
+PRACTICE_WINDOWS = ("Status", "#scandinavia", "#norge")
+PRACTICE_TOPIC = {"#scandinavia": "Welcome to #scandinavia - be kind and read the rules at www.scoutlink.net/rules",
+                  "#norge": "Velkommen til #norge"}
 
 
 def version_tuple(v):
@@ -1042,10 +1055,10 @@ def fmt_menu(lang, key):
     return SCRIPTS["menu"][lang][key].replace("{minutes}", str(SCRIPTS["kickban"]["minutes"]))
 
 
-def practice_result(action, item, lang, nick, chan="#scandinavia"):
+def practice_result(action, item, lang, nick, chan="#scandinavia", minutes=None):
     short = SCRIPTS["languages"][lang]["short"]
     endings = SCRIPTS["endings"][lang]
-    mins = SCRIPTS["kickban"]["minutes"]
+    mins = SCRIPTS["kickban"]["minutes"] if minutes is None else minutes
 
     def fill(s):
         return s.replace("{nick}", nick).replace("{chan}", chan)
@@ -1067,6 +1080,19 @@ def practice_result(action, item, lang, nick, chan="#scandinavia"):
         msg = ("ban", "{} ( {} )".format(fill(r["kick"][lang]), endings["ban"]), wide, mins)
         path = [fmt_menu(lang, "ban")] + ([fmt_menu(lang, "ban_wide")] if wide else []) + [label]
         return msg, "/{}{}{} {}".format("kbh" if wide else "kb", item, short, nick), path
+    if action.endswith("_other"):
+        base = action[:-6]
+        if base == "warn":
+            return ("say", "{} - {}".format(nick, item)), None, [fmt_menu(lang, "warn"), fmt_menu(lang, "other")]
+        if base == "kick":
+            return ("kick", item), None, [fmt_menu(lang, "kick"), fmt_menu(lang, "other")]
+        wide = base == "ban_wide"
+        path = [fmt_menu(lang, "ban")] + ([fmt_menu(lang, "ban_wide")] if wide else []) + [fmt_menu(lang, "other")]
+        return ("ban", item, wide, mins), None, path
+    if action == "wrong_kick":
+        w = next(x for x in SCRIPTS["wrong_channel"] if x["id"] == item)
+        return (("kick", fill(w["kick"])), "/kc{} {}".format(item, nick),
+                [fmt_menu(lang, "kick"), fmt_menu(lang, "wrong"), w["label"]])
     if action == "wrong":
         w = next(x for x in SCRIPTS["wrong_channel"] if x["id"] == item)
         return (("say", "{} - {}".format(nick, fill(w["say"]))), "/wc{} {}".format(item, nick),
@@ -1079,10 +1105,29 @@ def practice_result(action, item, lang, nick, chan="#scandinavia"):
 def pick_family(root):
     from tkinter import font as tkfont
     have = {f.lower() for f in tkfont.families(root)}
-    for name in ("Verdana", "DejaVu Sans", "Segoe UI", "Noto Sans"):
+    for name in ("Verdana", "Calibri", "Arial", "DejaVu Sans", "Segoe UI", "Noto Sans"):
         if name.lower() in have:
             return name
     return "TkDefaultFont"
+
+
+def pick_mono(root):
+    from tkinter import font as tkfont
+    have = {f.lower(): f for f in tkfont.families(root)}
+    for name in ("Fixedsys Excelsior", "Fixedsys", "Consolas", "Courier New", "DejaVu Sans Mono", "Liberation Mono"):
+        for low, real in have.items():
+            if low.startswith(name.lower()):
+                return (real, 10)
+    return ("Courier", 10)
+
+
+def pick_ui(root):
+    from tkinter import font as tkfont
+    have = {f.lower(): f for f in tkfont.families(root)}
+    for name in ("Tahoma", "MS Sans Serif", "Verdana", "DejaVu Sans", "Arial"):
+        if name.lower() in have:
+            return (have[name.lower()], 9)
+    return ("TkDefaultFont", 9)
 
 
 class Btn(tk.Label):
@@ -1150,11 +1195,15 @@ class Wizard(tk.Tk):
         self.mode = "dark" if system_dark() else "light"
         self.p = PALETTES[self.mode]
         self.family = pick_family(self)
-        self.logo = self.load_image("scoutlink-logo-96.png")
-        icon = self.load_image("scoutlink-logo-48.png")
-        if icon:
-            self.iconphoto(True, icon)
-        self.title("{} {}".format(CONFIG["title"], CONFIG["version"]))
+        self.mirc_mono = pick_mono(self)
+        self.mirc_ui = pick_ui(self)
+        self.badge = self.load_image("scoutlink-logo-48.png")
+        self.logo = self.load_image("woggle-logo-64.png")
+        icons = [i for i in (self.load_image("woggle-logo-256.png"), self.load_image("woggle-logo-128.png"),
+                             self.load_image("woggle-logo-48.png")) if i]
+        if icons:
+            self.iconphoto(True, *icons)
+        self.title(APP_NAME)
         self.geometry("1080x760")
         self.minsize(960, 660)
         self.files = {n: resource(n).read_bytes() for n in (MRC, PY) + NEW_FILES}
@@ -1184,7 +1233,7 @@ class Wizard(tk.Tk):
         self.step = "welcome"
         self.return_to = "welcome"
         self.guide_index = None
-        self.practice_state = {"action": "warn", "item": SCRIPTS["reasons"][0]["id"], "lang": lang, "nick": "Ola"}
+        self.practice_state = {"lang": lang, "nick": "Ola", "win": "#scandinavia", "hint": None, "seed": None}
         self.run_done = False
         self.run_ok = True
         self.last_log = ""
@@ -1221,24 +1270,30 @@ class Wizard(tk.Tk):
         stripe.pack(fill="x")
         for i, c in enumerate(("yellow", "magenta", "lime", "navy")):
             tk.Frame(stripe, bg=BRAND[c] if c != "navy" else "#4a43a8").place(relx=i / 4, rely=0, relwidth=0.25, relheight=1)
+        if self.badge:
+            tk.Label(side, image=self.badge, bg=p["side"]).pack(anchor="w", padx=24, pady=(20, 0))
+        head = tk.Frame(side, bg=p["side"])
+        head.pack(anchor="w", fill="x", padx=24, pady=(18, 0))
         if self.logo:
-            tk.Label(side, image=self.logo, bg=p["side"]).pack(anchor="w", padx=18, pady=(18, 0))
-        tk.Label(side, text=CONFIG["title"], font=self.font(15, True), bg=p["side"], fg=p["side_text"],
-                 anchor="w", justify="left", wraplength=200).pack(anchor="w", padx=22, pady=(10, 2))
-        tk.Label(side, text="v" + self.files_version, font=self.font(10), bg=p["side"], fg=p["side_muted"]).pack(anchor="w", padx=22)
+            tk.Label(head, image=self.logo, bg=p["side"]).pack(side="left")
+        names = tk.Frame(head, bg=p["side"])
+        names.pack(side="left", padx=(12, 0))
+        tk.Label(names, text="Woggle", font=self.font(16, True), bg=p["side"], fg=p["side_text"], anchor="w").pack(anchor="w")
+        tk.Label(names, text="Scripts", font=self.font(16), bg=p["side"], fg=p["side_now"], anchor="w").pack(anchor="w")
+        tk.Label(side, text="v" + self.files_version, font=self.font(9), bg=p["side"], fg=p["side_muted"]).pack(anchor="w", padx=24, pady=(10, 0))
         steps = self.steps()
         shown = self.return_to if self.step == "practice" else self.step
         current = steps.index(shown) if shown in steps else -1
         box = tk.Frame(side, bg=p["side"])
-        box.pack(anchor="w", padx=22, pady=(22, 10), fill="x")
+        box.pack(anchor="w", padx=24, pady=(28, 10), fill="x")
         for i, s in enumerate(steps):
             done = i < current or (self.run_done and s == "install")
             now = i == current
             mark = "✓" if done and not now else ("●" if now else "○")
             tk.Label(box, text="{}  {}".format(mark, self.t("step_" + s)), font=self.font(12, now), bg=p["side"],
-                     fg=p["side_now"] if now else (p["side_text"] if done else p["side_muted"]), anchor="w").pack(anchor="w", pady=6)
+                     fg=p["side_now"] if now else (p["side_text"] if done else p["side_muted"]), anchor="w").pack(anchor="w", pady=7)
         bottom = tk.Frame(side, bg=p["side"])
-        bottom.pack(side="bottom", anchor="w", padx=22, pady=22, fill="x")
+        bottom.pack(side="bottom", anchor="w", padx=24, pady=24, fill="x")
         tk.Label(bottom, text=self.t("ui_language"), font=self.font(9), bg=p["side"], fg=p["side_muted"]).pack(anchor="w")
         row = tk.Frame(bottom, bg=p["side"])
         row.pack(anchor="w", pady=(4, 12))
@@ -1255,9 +1310,9 @@ class Wizard(tk.Tk):
         main = tk.Frame(self, bg=p["bg"])
         main.pack(side="left", fill="both", expand=True)
         bar = tk.Frame(main, bg=p["bg"])
-        bar.pack(side="bottom", fill="x", padx=32, pady=(0, 22))
+        bar.pack(side="bottom", fill="x", padx=40, pady=(0, 26))
         self.body = tk.Frame(main, bg=p["bg"])
-        self.body.pack(fill="both", expand=True, padx=32, pady=(28, 12))
+        self.body.pack(fill="both", expand=True, padx=40, pady=(32, 12))
         self.back_btn = Btn(bar, self, self.t("back"), self.back, kind="secondary")
         self.back_btn.pack(side="left")
         self.next_btn = Btn(bar, self, self.t("next"), self.next)
@@ -1281,7 +1336,7 @@ class Wizard(tk.Tk):
             if hasattr(self, "nick_entry_var"):
                 self.settings["nick"] = irc_nick(self.nick_entry_var.get().strip())
         if self.step == "practice" and hasattr(self, "nick_var"):
-            self.practice_state["nick"] = self.nick_var.get().strip() or "Ola"
+            self.practice_state["nick"] = irc_nick(self.nick_var.get().strip()) or "Ola"
 
     def go(self, step):
         self.save_inputs()
@@ -1291,7 +1346,7 @@ class Wizard(tk.Tk):
     def next(self):
         steps = self.steps()
         if self.step == "client" and not self.selected_clients():
-            messagebox.showwarning(CONFIG["title"], self.t("pick_one"))
+            messagebox.showwarning(APP_NAME, self.t("pick_one"))
             return
         i = steps.index(self.step)
         if i + 1 < len(steps):
@@ -1309,10 +1364,10 @@ class Wizard(tk.Tk):
     def heading(self, title, sub=None):
         p = self.p
         tk.Label(self.body, text=title, font=self.font(21, True), bg=p["bg"], fg=p["text"], anchor="w").pack(anchor="w")
-        tk.Frame(self.body, bg=p["rule"], width=56, height=4).pack(anchor="w", pady=(6, 0 if sub else 14))
+        tk.Frame(self.body, bg=p["rule"], width=48, height=4).pack(anchor="w", pady=(8, 0 if sub else 16))
         if sub:
-            tk.Label(self.body, text=sub, font=self.font(11), bg=p["bg"], fg=p["muted"], wraplength=760, justify="left",
-                     anchor="w").pack(anchor="w", pady=(6, 18))
+            tk.Label(self.body, text=sub, font=self.font(11), bg=p["bg"], fg=p["muted"], wraplength=740, justify="left",
+                     anchor="w").pack(anchor="w", pady=(10, 18))
 
     def label(self, parent, text, size=11, bold=False, color="text", wrap=760, **kw):
         bg = kw.pop("bg", parent["bg"])
@@ -1410,7 +1465,7 @@ class Wizard(tk.Tk):
             self.files_version = self.latest
             self.render()
         except Exception as e:
-            messagebox.showerror(CONFIG["title"], str(e))
+            messagebox.showerror(APP_NAME, str(e))
 
     def run_checks(self):
         results = {}
@@ -1517,7 +1572,7 @@ class Wizard(tk.Tk):
             return
         c = client_from_folder(path)
         if c is None:
-            messagebox.showwarning(CONFIG["title"], self.t("not_a_client"))
+            messagebox.showwarning(APP_NAME, self.t("not_a_client"))
             return
         self.clients.append(c)
         self.chosen[str(c.path)] = True
@@ -1699,7 +1754,7 @@ class Wizard(tk.Tk):
         for i, c in enumerate(chosen, 1):
             skip = False
             while c.kind == "mirc" and mirc_running():
-                if not messagebox.askretrycancel(CONFIG["title"], self.t("mirc_running")):
+                if not messagebox.askretrycancel(APP_NAME, self.t("mirc_running")):
                     self.say("!  " + self.t("skipped", c=c.label))
                     self.run_ok = False
                     skip = True
@@ -1744,7 +1799,7 @@ class Wizard(tk.Tk):
         try:
             subprocess.Popen(cmd, cwd=str(Path(cmd[-1]).parent) if cmd[-1].lower().endswith(".exe") else None)
         except OSError as e:
-            messagebox.showerror(CONFIG["title"], str(e))
+            messagebox.showerror(APP_NAME, str(e))
 
     def load_image(self, name):
         try:
@@ -1839,17 +1894,21 @@ class Wizard(tk.Tk):
         self.step = "practice"
         self.render()
 
+    # NO: Øvelsesvinduet etterligner mIRC 7: gråt Windows-vindu, bytteliste, hvitt chatfelt og nicklist.
+    # EN: The practice window imitates mIRC 7: grey Windows chrome, switchbar, white chat area and nicklist.
     def page_practice(self):
         p = self.p
         st = self.practice_state
         lang = st["lang"]
+        self.practice_reseed()
         self.heading(self.t("practice_title"), self.t("practice_text"))
         top = tk.Frame(self.body, bg=p["bg"])
-        top.pack(fill="x")
+        top.pack(fill="x", pady=(0, 12))
         self.label(top, self.t("nick"), 10, True).pack(side="left")
         self.nick_var = tk.StringVar(value=st["nick"])
-        entry = tk.Entry(top, textvariable=self.nick_var, font=self.font(11), width=16, bg=p["surface"], fg=p["text"],
-                         insertbackground=p["text"], relief="flat", highlightthickness=1, highlightbackground=p["border"])
+        entry = tk.Entry(top, textvariable=self.nick_var, font=self.font(11), width=14, bg=p["surface"], fg=p["text"],
+                         insertbackground=p["text"], relief="flat", highlightthickness=1, highlightbackground=p["border"],
+                         highlightcolor=p["accent"])
         entry.pack(side="left", padx=(8, 24), ipady=4)
         entry.bind("<Return>", lambda e: self.practice_set())
         self.label(top, self.t("language"), 10, True).pack(side="left")
@@ -1859,57 +1918,346 @@ class Wizard(tk.Tk):
                          bg=p["accent"] if on else p["surface"], fg=p["accent_text"] if on else p["text"])
             b.pack(side="left", padx=(8, 0))
             b.bind("<Button-1>", lambda e, l=l: self.practice_set(lang=l))
-        cols = tk.Frame(self.body, bg=p["bg"])
-        cols.pack(fill="x", pady=14)
-        actions = [(a, fmt_menu(lang, a)) for a in ("warn", "kick", "ban", "ban_wide", "wrong", "chat")]
-        if st["action"] in ("warn", "kick", "ban", "ban_wide"):
-            items = [(r["id"], r["label"][lang]) for r in SCRIPTS["reasons"]]
-        elif st["action"] == "wrong":
-            items = [(w["id"], w["label"]) for w in SCRIPTS["wrong_channel"]]
-        else:
-            items = [(str(i), k) for i, k in enumerate(SCRIPTS["starters"][lang])]
-        if st["item"] not in [i for i, _ in items]:
-            st["item"] = items[0][0]
-        for title, options, key in ((self.t("action"), actions, "action"), (self.t("reason"), items, "item")):
-            col = tk.Frame(cols, bg=p["surface"], highlightthickness=1, highlightbackground=p["border"], padx=6, pady=6)
-            col.pack(side="left", fill="y", padx=(0, 12), anchor="n")
-            self.label(col, title, 10, True, color="muted", bg=p["surface"]).pack(anchor="w", padx=6, pady=(0, 4))
-            inner = tk.Frame(col, bg=p["surface"])
-            inner.pack(anchor="w")
-            for n, (value, text) in enumerate(options):
-                on = st[key] == value
-                b = tk.Label(inner, text=text, font=self.font(10, on), anchor="w", padx=10, pady=3, cursor="hand2", width=24,
-                             bg=p["accent_soft"] if on else p["surface"], fg=p["accent"] if on else p["text"])
-                b.grid(row=n % 6, column=n // 6, sticky="w")
-                b.bind("<Button-1>", lambda e, k=key, v=value: self.practice_set(**{k: v}))
-        nick = st["nick"] or "Ola"
-        msg, cmd, path = practice_result(st["action"], st["item"], lang, nick)
-        out = tk.Frame(self.body, bg=p["surface"], highlightthickness=1, highlightbackground=p["border"], padx=14, pady=10)
-        out.pack(fill="x")
-        self.label(out, self.t("preview"), 10, True, color="muted", bg=p["surface"]).pack(anchor="w")
-        chat = tk.Frame(out, bg=p["chat"], padx=10, pady=8)
-        chat.pack(fill="x", pady=6)
-        me = "<{}>".format(self.t("you"))
-        if msg[0] == "say":
-            line = "{}  {}".format(me, msg[1])
-        elif msg[0] == "pm":
-            line = "{}  [{}]  {}".format(me, self.t("pm_to", n=nick), msg[1])
-        elif msg[0] == "kick":
-            line = "*  " + self.t("kicked", n=nick, r=msg[1])
-        else:
-            mask = "*!*@host" if msg[2] else "*!ident@host"
-            line = "*  {}\n*  {}".format(self.t("banned", m=mask, t=msg[3]), self.t("kicked", n=nick, r=msg[1]))
-        self.label(chat, line, 11, bg=p["chat"], wrap=700).pack(anchor="w")
-        self.label(out, "{}:  ScoutLink › {}".format(self.t("menu_path"), " › ".join(path)), 10, bg=p["surface"]).pack(anchor="w")
-        if cmd:
-            self.label(out, "{}:  {}".format(self.t("command"), cmd), 10, True, color="accent", bg=p["surface"]).pack(anchor="w", pady=(2, 0))
+        tk.Label(top, text=self.t("practice_badge"), font=self.font(9, True), padx=10, pady=4, bg=p["pink"],
+                 fg=p["pink_text"]).pack(side="right")
+
+        face = MIRC["face"]
+        ui = self.mirc_ui
+        mono = self.mirc_mono
+        win = st["win"]
+        frame = tk.Frame(self.body, bg=face, bd=2, relief="raised")
+        frame.pack(fill="x")
+        title = tk.Canvas(frame, height=22, highlightthickness=0, bd=0, bg=MIRC["title1"])
+        title.pack(fill="x", padx=2, pady=(2, 0))
+        title.bind("<Configure>", lambda e: self.mirc_draw_title(title, win))
+        menubar = tk.Frame(frame, bg=face)
+        menubar.pack(fill="x", padx=2)
+        for name in ("File", "View", "Favorites", "Tools", "Commands", "Scripts", "Window", "Help"):
+            tk.Label(menubar, text=name, font=ui, bg=face, fg="#000000", padx=7, pady=1).pack(side="left")
+        tk.Frame(frame, bg=face, bd=1, relief="sunken", height=2).pack(fill="x", padx=2)
+        switch = tk.Frame(frame, bg=face)
+        switch.pack(fill="x", padx=3, pady=(3, 2))
+        for name in PRACTICE_WINDOWS:
+            on = name == win
+            b = tk.Label(switch, text=name, font=ui, bg=face, fg="#000000", padx=10, pady=2, bd=2,
+                         relief="sunken" if on else "raised", cursor="arrow")
+            b.pack(side="left", padx=(0, 2))
+            b.bind("<Button-1>", lambda e, n=name: self.practice_switch(n))
+        mid = tk.Frame(frame, bg=face)
+        mid.pack(fill="x", padx=3, pady=(0, 2))
+        if win != "Status":
+            tk.Label(mid, text=" " + PRACTICE_TOPIC.get(win, ""), font=mono, bg="#ffffff", fg="#000000", anchor="w", bd=2,
+                     relief="sunken").pack(fill="x", pady=(0, 2))
+        row = tk.Frame(mid, bg=face)
+        row.pack(fill="x")
+        scroll = tk.Scrollbar(row, orient="vertical")
+        scroll.pack(side="right", fill="y")
+        self.chat = tk.Text(row, height=13, width=40, wrap="word", font=mono, bg="#ffffff", fg="#000000", bd=2, relief="sunken",
+                            highlightthickness=0, padx=3, pady=2, cursor="arrow", yscrollcommand=scroll.set,
+                            selectbackground=MIRC["title1"], selectforeground="#ffffff", insertwidth=0)
+        scroll.configure(command=self.chat.yview)
+        self.chat.pack(side="left", fill="both", expand=True)
+        for tag, colour in (("own", "#000000"), ("text", "#000000"), ("join", MIRC["join"]), ("kick", MIRC["kick"]),
+                            ("mode", MIRC["kick"]), ("action", MIRC["action"]), ("info", MIRC["info"]), ("sent", MIRC["info"])):
+            self.chat.tag_configure(tag, foreground=colour)
+        for ts, tag, text in self.practice_logs[win]:
+            self.chat.insert("end", "[{}] {}\n".format(ts, text), tag)
+        self.chat.configure(state="disabled")
+        self.chat.see("end")
+        self.nicklist = None
+        if win != "Status":
+            self.nicklist = tk.Listbox(row, width=16, font=mono, bg="#ffffff", fg="#000000", bd=2, relief="sunken",
+                                       highlightthickness=0, activestyle="none", exportselection=False,
+                                       selectbackground=MIRC["title1"], selectforeground="#ffffff", cursor="arrow")
+            self.nicklist.pack(side="left", fill="y", padx=(2, 0))
+            for n in self.practice_nicks(win):
+                self.nicklist.insert("end", n)
+            for seq in ("<Button-3>", "<Button-2>", "<Control-Button-1>"):
+                self.nicklist.bind(seq, self.practice_popup)
+        self.edit_var = tk.StringVar()
+        edit = tk.Entry(mid, textvariable=self.edit_var, font=mono, bg="#ffffff", fg="#000000", bd=2, relief="sunken",
+                        insertbackground="#000000", highlightthickness=0)
+        edit.pack(fill="x", pady=(2, 0), ipady=2)
+        edit.bind("<Return>", self.practice_enter)
+        hint = tk.Frame(self.body, bg=p["bg"])
+        hint.pack(fill="x", pady=(12, 0))
+        self.hint_path = self.label(hint, "", 10, color="muted", wrap=740)
+        self.hint_path.pack(anchor="w")
+        self.hint_cmd = self.label(hint, "", 10, True, color="accent", wrap=740)
+        self.hint_cmd.pack(anchor="w", pady=(3, 0))
+        self.practice_show_hint()
         self.back_btn.set_enabled(True)
         self.next_btn.pack_forget()
 
+    def mirc_draw_title(self, canvas, win):
+        canvas.delete("all")
+        w = max(canvas.winfo_width(), 200)
+        a = [int(MIRC["title1"][i:i + 2], 16) for i in (1, 3, 5)]
+        b = [int(MIRC["title2"][i:i + 2], 16) for i in (1, 3, 5)]
+        for x in range(0, w, 2):
+            t = x / w
+            canvas.create_rectangle(x, 0, x + 2, 22, outline="", fill="#{:02x}{:02x}{:02x}".format(*[int(a[i] + (b[i] - a[i]) * t) for i in range(3)]))
+        canvas.create_oval(4, 4, 18, 18, fill="#ffd400", outline="#000000")
+        canvas.create_text(11, 9, text="‿", fill="#000000", font=("Verdana", 6, "bold"))
+        if win == "Status":
+            text = "mIRC - [Status: {} on ScoutLink]".format(PRACTICE_ME)
+        else:
+            text = "mIRC - [{} (+nt)]".format(win)
+        canvas.create_text(26, 11, text=text, anchor="w", fill="#ffffff", font=(self.mirc_ui[0], 9, "bold"))
+        for i, glyph in enumerate(("_", "□", "×")):
+            x1 = w - 3 - (3 - i) * 18 - (4 if i == 2 else 0)
+            canvas.create_rectangle(x1, 3, x1 + 16, 19, fill=MIRC["face"], outline="#ffffff")
+            canvas.create_rectangle(x1 + 1, 4, x1 + 16, 19, fill="", outline="#404040")
+            canvas.create_text(x1 + 8, 11, text=glyph, fill="#000000", font=(self.mirc_ui[0], 8, "bold"))
+
+    def practice_nicks(self, win):
+        nick = self.practice_state["nick"]
+        ops = {"Nora", PRACTICE_ME}
+        voices = {"Sven"}
+        names = {"Nora", PRACTICE_ME, "Sven", "Kari", nick}
+        if win == "#norge":
+            names.discard("Kari")
+            names.discard(nick)
+        names.add(PRACTICE_ME)
+        out = []
+        for group, mark in ((ops, "@"), (voices, "+"), (None, "")):
+            members = [n for n in names if (n in group if group else n not in ops and n not in voices)]
+            out += [mark + n for n in sorted(members, key=str.lower)]
+        return out
+
+    def practice_reseed(self):
+        st = self.practice_state
+        key = (st["nick"], st["lang"])
+        if st.get("seed") == key and hasattr(self, "practice_logs"):
+            return
+        st["seed"] = key
+        st["hint"] = None
+        tx = CONFIG["texts"][st["lang"]]
+        now = datetime.datetime.now()
+
+        def at(minutes):
+            return (now - datetime.timedelta(minutes=minutes)).strftime("%H:%M")
+
+        me, nick = PRACTICE_ME, st["nick"]
+        self.practice_logs = {
+            "Status": [(at(14), "info", "* Connecting to chat.scoutlink.net (6697)"), (at(14), "info", "* Connected OK"),
+                       (at(14), "info", "* Looking up your hostname..."), (at(13), "text", "-NickServ- You are now identified"),
+                       (at(13), "join", "* Joins: #scandinavia, #norge")],
+            "#scandinavia": [(at(12), "info", "* Now talking in #scandinavia"),
+                             (at(10), "join", "* Kari (~kari@host) has joined #scandinavia"),
+                             (at(9), "text", "<Kari> " + tx["practice_line1"]),
+                             (at(8), "text", "<@Nora> " + tx["practice_line2"]),
+                             (at(6), "action", "* Sven " + tx["practice_action"]),
+                             (at(3), "join", "* {} (~ident@host) has joined #scandinavia".format(nick)),
+                             (at(2), "text", "<{}> {}".format(nick, tx["practice_line3"]))],
+            "#norge": [(at(12), "info", "* Now talking in #norge"), (at(7), "text", "<Nora> " + tx["practice_line1"]),
+                       (at(5), "text", "<@{}> {}".format(me, tx["practice_line2"]))],
+        }
+
+    def practice_switch(self, name):
+        self.practice_state["win"] = name
+        self.render()
+
+    def practice_emit(self, tag, text):
+        win = self.practice_state["win"]
+        ts = datetime.datetime.now().strftime("%H:%M")
+        self.practice_logs[win].append((ts, tag, text))
+        if getattr(self, "chat", None) is not None and self.chat.winfo_exists():
+            self.chat.configure(state="normal")
+            self.chat.insert("end", "[{}] {}\n".format(ts, text), tag)
+            self.chat.configure(state="disabled")
+            self.chat.see("end")
+
+    def practice_show_hint(self):
+        hint = self.practice_state.get("hint")
+        if not hint:
+            self.hint_path.configure(text=self.t("practice_idle"))
+            self.hint_cmd.configure(text="")
+            return
+        path, cmd = hint
+        self.hint_path.configure(text="{}:  {}".format(self.t("menu_path"), path) if path else self.t("practice_unknown"))
+        self.hint_cmd.configure(text="{}:  {}".format(self.t("command"), cmd) if cmd else "")
+
+    def practice_do(self, action, item, nick, minutes=None, tier=None, command=None):
+        st = self.practice_state
+        lang = st["lang"]
+        chan = st["win"]
+        msg, cmd, path = practice_result(action, item, lang, nick, chan, minutes)
+        if tier:
+            path = [fmt_menu(lang, "ban_for")] + tier + path[1:]
+            cmd = command
+        kind = msg[0]
+        if kind == "say":
+            self.practice_emit("own", "<@{}> {}".format(PRACTICE_ME, msg[1]))
+        elif kind == "pm":
+            self.practice_emit("sent", "-> *{}* {}".format(nick, msg[1]))
+        else:
+            if kind == "ban":
+                mask = "*!*@host" if msg[2] else "*!ident@host"
+                self.practice_emit("mode", "* {} sets mode: +b {}".format(PRACTICE_ME, mask))
+            self.practice_emit("sent", "-> *ChanServ* KICK {} {} {}".format(chan, nick, msg[1]))
+            self.practice_emit("kick", "* {} was kicked by ChanServ ({})".format(nick, msg[1]))
+        st["hint"] = (" › ".join([fmt_menu(lang, "root")] + path), cmd)
+        self.practice_show_hint()
+
+    def practice_chanserv(self, verb, nick):
+        chan = self.practice_state["win"]
+        mode = {"OP": "+o", "DEOP": "-o", "VOICE": "+v", "DEVOICE": "-v"}[verb]
+        self.practice_emit("sent", "-> *ChanServ* {} {} {}".format(verb, chan, nick))
+        self.practice_emit("mode", "* ChanServ sets mode: {} {}".format(mode, nick))
+        lang = self.practice_state["lang"]
+        self.practice_state["hint"] = (" › ".join([fmt_menu(lang, "root"), fmt_menu(lang, "chanserv"), verb.capitalize()]),
+                                       "/msg ChanServ {} {} {}".format(verb, chan, nick))
+        self.practice_show_hint()
+
+    def practice_ban_timed(self, tier_key, minutes, rid, nick):
+        lang = self.practice_state["lang"]
+        short = "perm" if minutes == 0 else minutes
+        tier = [fmt_menu(lang, tier_key)]
+        self.practice_do("ban", rid, nick, minutes=minutes, tier=tier, command="/slban {} {} {}".format(nick, short, rid))
+
+    def practice_ban_custom(self, rid, nick):
+        minutes = simpledialog.askinteger(APP_NAME, fmt_menu(self.practice_state["lang"], "ban_min_prompt"), parent=self, minvalue=1)
+        if minutes:
+            self.practice_ban_timed("ban_custom", minutes, rid, nick)
+
+    def practice_own(self, action, nick):
+        reason = simpledialog.askstring(APP_NAME, fmt_menu(self.practice_state["lang"], "other_prompt"), parent=self)
+        if reason and reason.strip():
+            self.practice_do(action, reason.strip(), nick)
+
+    # NO: Samme oppbygging som "menu nicklist" i scoutlink.mrc: Advar, Kast ut, Ban, Ban i tid, Start en prat, ChanServ.
+    # EN: Same structure as "menu nicklist" in scoutlink.mrc: Warn, Kick, Ban, Ban for a time, Start a chat, ChanServ.
+    def practice_build_menu(self, nick):
+        lang = self.practice_state["lang"]
+        style = dict(tearoff=0, bg=MIRC["face"], fg="#000000", activebackground=MIRC["title1"], activeforeground="#ffffff",
+                     font=self.mirc_ui, bd=2, relief="raised", activeborderwidth=0)
+
+        def sub(menu, label):
+            m = tk.Menu(menu, **style)
+            menu.add_cascade(label=label, menu=m)
+            return m
+
+        def reasons(menu, fn):
+            for r in SCRIPTS["reasons"]:
+                menu.add_command(label=r["label"][lang], command=lambda r=r: fn(r["id"]))
+
+        def own(menu, action):
+            menu.add_command(label=fmt_menu(lang, "other"), command=lambda: self.practice_own(action, nick))
+
+        def wrong(menu, action):
+            m = sub(menu, fmt_menu(lang, "wrong"))
+            for w in SCRIPTS["wrong_channel"]:
+                m.add_command(label=w["label"], command=lambda w=w: self.practice_do(action, w["id"], nick))
+
+        top = tk.Menu(self, **style)
+        root = sub(top, fmt_menu(lang, "root"))
+        warn = sub(root, fmt_menu(lang, "warn"))
+        reasons(warn, lambda i: self.practice_do("warn", i, nick))
+        wrong(warn, "wrong")
+        warn.add_separator()
+        own(warn, "warn_other")
+        kick = sub(root, fmt_menu(lang, "kick"))
+        reasons(kick, lambda i: self.practice_do("kick", i, nick))
+        wrong(kick, "wrong_kick")
+        kick.add_separator()
+        own(kick, "kick_other")
+        ban = sub(root, fmt_menu(lang, "ban"))
+        reasons(ban, lambda i: self.practice_do("ban", i, nick))
+        ban.add_separator()
+        own(ban, "ban_other")
+        wide = sub(ban, fmt_menu(lang, "ban_wide"))
+        reasons(wide, lambda i: self.practice_do("ban_wide", i, nick))
+        wide.add_separator()
+        own(wide, "ban_wide_other")
+        timed = sub(root, fmt_menu(lang, "ban_for"))
+        for key, minutes in (("ban_five", 5), ("ban_thirty", 30), ("ban_hour", 60), ("ban_day", 1440)):
+            reasons(sub(timed, fmt_menu(lang, key)), lambda i, k=key, m=minutes: self.practice_ban_timed(k, m, i, nick))
+        reasons(sub(timed, fmt_menu(lang, "ban_custom")), lambda i: self.practice_ban_custom(i, nick))
+        reasons(sub(timed, fmt_menu(lang, "ban_perm")), lambda i: self.practice_ban_timed("ban_perm", 0, i, nick))
+        chat = sub(root, fmt_menu(lang, "chat"))
+        for i, key in enumerate(SCRIPTS["starters"][lang]):
+            chat.add_command(label=key, command=lambda i=i: self.practice_do("chat", str(i), nick))
+        root.add_separator()
+        cs = sub(root, fmt_menu(lang, "chanserv"))
+        for verb in ("Op", "Deop", "Voice", "Devoice"):
+            cs.add_command(label=verb, command=lambda v=verb: self.practice_chanserv(v.upper(), nick))
+        return top
+
+    def practice_popup(self, event):
+        lb = self.nicklist
+        i = lb.nearest(event.y)
+        if i < 0 or i >= lb.size():
+            return
+        lb.selection_clear(0, "end")
+        lb.selection_set(i)
+        nick = lb.get(i).lstrip("@+")
+        menu = self.practice_build_menu(nick)
+        try:
+            menu.tk_popup(event.x_root, event.y_root)
+        finally:
+            menu.grab_release()
+
+    def practice_enter(self, event=None):
+        st = self.practice_state
+        text = self.edit_var.get().strip()
+        self.edit_var.set("")
+        parts = text.split()
+        target = st["nick"]
+        if parts and parts[0].lower() == "/slban" and len(parts) >= 3:
+            rid = parts[3] if len(parts) > 3 and parts[3] in [r["id"] for r in SCRIPTS["reasons"]] else SCRIPTS["reasons"][0]["id"]
+            if parts[2] == "perm" or parts[2].isdigit():
+                self.practice_ban_timed("ban_perm" if parts[2] == "perm" else "ban_custom", 0 if parts[2] == "perm" else int(parts[2]),
+                                        rid, parts[1])
+                return
+        elif parts:
+            short = SCRIPTS["languages"][st["lang"]]["short"]
+            known = {}
+            for r in SCRIPTS["reasons"]:
+                for verb, action in (("w", "warn"), ("k", "kick"), ("kb", "ban"), ("kbh", "ban_wide")):
+                    known["/{}{}{}".format(verb, r["id"], short)] = (action, r["id"])
+            for w in SCRIPTS["wrong_channel"]:
+                known["/wc" + w["id"]] = ("wrong", w["id"])
+                known["/kc" + w["id"]] = ("wrong_kick", w["id"])
+            hit = known.get(parts[0].lower())
+            if hit:
+                self.practice_do(hit[0], hit[1], parts[1] if len(parts) > 1 else target)
+                return
+        st["hint"] = (None, None)
+        self.practice_show_hint()
+
     def practice_set(self, **kw):
-        self.practice_state["nick"] = self.nick_var.get().strip() or "Ola"
+        self.practice_state["nick"] = irc_nick(self.nick_var.get().strip()) or "Ola"
         self.practice_state.update(kw)
         self.render()
+
+    # NO: Skjult valg for skjermbilder: --screenshot-step <navn> åpner et gitt steg (kjør bare under Xvfb).
+    # EN: Hidden option for screenshots: --screenshot-step <name> opens a given step (only run it under Xvfb).
+    def shot_step(self, name):
+        if name.startswith("practice"):
+            self.open_practice()
+            if name == "practice-result":
+                self.update_idletasks()
+                self.practice_do("warn", SCRIPTS["reasons"][0]["id"], self.practice_state["nick"])
+                self.practice_do("kick", SCRIPTS["reasons"][1]["id"], self.practice_state["nick"])
+            elif name == "practice-menu":
+                self.update()
+                lb = self.nicklist
+                idx = [lb.get(i).lstrip("@+") for i in range(lb.size())].index(self.practice_state["nick"])
+                lb.selection_set(idx)
+                x, y, w, h = lb.bbox(idx)
+                menu = self.practice_build_menu(self.practice_state["nick"])
+                menu.post(lb.winfo_rootx() + w // 2, lb.winfo_rooty() + y + h)
+                self.update()
+                menu.tk.call(menu._w, "postcascade", 0)
+                self.update()
+                root_menu = menu.nametowidget(menu.entrycget(0, "menu"))
+                root_menu.tk.call(root_menu._w, "postcascade", 1)
+                self.update()
+                kick_menu = root_menu.nametowidget(root_menu.entrycget(1, "menu"))
+                kick_menu.tk.call(kick_menu._w, "postcascade", kick_menu.index("end") - 2)
+        elif name in self.steps():
+            self.go(name)
 
 
 def main():
@@ -1919,7 +2267,19 @@ def main():
             ctypes.windll.shcore.SetProcessDpiAwareness(1)
         except Exception:
             pass
-    Wizard().mainloop()
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument("--screenshot-step")
+    parser.add_argument("--mode", choices=("light", "dark"))
+    parser.add_argument("--lang")
+    args, _ = parser.parse_known_args()
+    app = Wizard()
+    if args.mode and args.mode != app.mode:
+        app.toggle_dark()
+    if args.lang in CONFIG["texts"]:
+        app.set_lang(args.lang)
+    if args.screenshot_step:
+        app.after(500, lambda: app.shot_step(args.screenshot_step))
+    app.mainloop()
 
 
 if __name__ == "__main__":
