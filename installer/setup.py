@@ -991,9 +991,9 @@ def halloy_test_write_launcher(binary, icon=None, home=None):
 def halloy_test_write_config(files, settings, cfg_dir=None):
     if not cfg_dir:
         if os.name == "nt":
-            cfg_dir = Path(os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming") / "halloy"
+            cfg_dir = Path(os.environ.get("APPDATA") or Path.home() / "AppData" / "Roaming") / "woggle"
         else:
-            cfg_dir = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "halloy"
+            cfg_dir = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "woggle"
     cfg_dir = Path(cfg_dir)
     client = Client("halloy", "Woggle", cfg_dir, "halloy")
     install(client, files, settings)
