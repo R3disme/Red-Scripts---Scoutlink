@@ -3,7 +3,7 @@
 # DA: repository afgør hvor installationen og scripts henter opdateringer fra
 # EN: repository decides where installers and scripts download updates from
 repository: WoggleSL/woggle-scripts
-version: 0.0.10
+version: 0.0.11
 
 release:
   auto: true
