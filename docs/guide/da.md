@@ -1,6 +1,6 @@
 # ScoutLink Scripts - Sådan bruger du ScoutLink
 
-Denne installation er version 0.0.11 · [Åbn downloadsiden](https://github.com/WoggleSL/woggle-scripts/releases/latest) · [Norsk](no.md) · [Svenska](sv.md) · [English](en.md)
+Denne installation er version 0.0.12 · [Åbn downloadsiden](https://github.com/WoggleSL/woggle-scripts/releases/latest) · [Norsk](no.md) · [Svenska](sv.md) · [English](en.md)
 
 <a id="features"></a>
 

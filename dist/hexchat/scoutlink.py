@@ -3,7 +3,7 @@
 # DA: Lavet ud fra scripts.yaml af tools/build.py. Ret YAML-filen, ikke denne fil.
 # EN: Generated from scripts.yaml by tools/build.py. Edit the YAML, not this file.
 __module_name__ = "ScoutLink"
-__module_version__ = '0.0.11'
+__module_version__ = '0.0.12'
 __module_description__ = "ScoutLink Scandinavia ChanOp and IRCop tools"
 
 import json
