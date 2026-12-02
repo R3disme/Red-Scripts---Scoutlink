@@ -347,6 +347,22 @@ def test_installer():
         check("halloy install backup is the original", (hpath / "config.toml.bak-scoutlink").read_text(encoding="utf-8"), old)
         setup.install(hc, files, {"ircop": False, "lang": "da", "autoreply": True})
         check("halloy reinstall keeps nick", tomllib.loads((hpath / "config.toml").read_text(encoding="utf-8"))["servers"]["scoutlink"]["nickname"], "Kari")
+        # Woggle has its own folder; the real Halloy folder stays untouched.
+        cfg_home = Path(home) / "cfg"
+        os.environ["XDG_CONFIG_HOME"] = str(cfg_home)
+        os.environ["APPDATA"] = str(cfg_home)
+        try:
+            wdir = cfg_home / "woggle"
+            wdir.mkdir(parents=True)
+            (wdir / "config.toml").write_text(old, encoding="utf-8")
+            setup.halloy_test_write_config(files, {"ircop": False, "lang": "no", "autoreply": True})
+            check("woggle config goes to woggle folder", (wdir / "config.toml").exists(), True)
+            check("woggle install leaves halloy folder alone", (cfg_home / "halloy").exists(), False)
+            check("woggle config keeps existing settings",
+                  tomllib.loads((wdir / "config.toml").read_text(encoding="utf-8")).get("servers", {}).get("scoutlink") is not None, True)
+        finally:
+            os.environ.pop("XDG_CONFIG_HOME", None)
+            os.environ.pop("APPDATA", None)
         setup.uninstall(hc)
         check("halloy uninstall leaves only the user's config", tomllib.loads((hpath / "config.toml").read_text(encoding="utf-8")), tomllib.loads(old))
         for kind, sub in (("weechat", "weechat"), ("irssi", ".irssi"), ("halloy", "halloy")):
